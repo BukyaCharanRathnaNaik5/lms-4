@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Titans</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-penn {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+    /* Hide scrollbars for a clean infinite look */
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Partner Section Styling */
+    .alumni-section {
+      background-color: #ffffff;
+      padding: 20px 0 60px 0; 
+      text-align: center;
+      width: 100%;
+    }
+
+    .partner-section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b2c70; 
+      margin-bottom: 10px;
+      padding: 0 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .marquee-container {
+      overflow: hidden;
+      background: #ffffff;
+      padding: 15px 0;
+      display: flex;
+      position: relative;
+      width: 100%;
+    }
+
+    .marquee-container::before,
+    .marquee-container::after {
+      content: "";
+      height: 100%;
+      width: 150px;
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-container::before {
+      left: 0;
+      top: 0;
+      background: linear-gradient(to right, #ffffff, transparent);
+    }
+    .marquee-container::after {
+      right: 0;
+      top: 0;
+      background: linear-gradient(to left, #ffffff, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scroll 45s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .logo-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 105px;
+      width: 300px;
+      margin: 0 15px; 
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 768px) {
+      .partner-section-title {
+        font-size: 1.6rem;
+      }
+      .logo-card {
+        height: 100px;
+        width: 250px;
+        margin: 0 10px;
+      }
+      .marquee-container::before,
+      .marquee-container::after {
+        width: 50px;
+      }
+    }
+    /* Students Placed Moving Effect */
+
+.placed-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.placed-track {
+    display: flex;
+    width: max-content;
+    gap: 25px;
+    animation: placedScroll 40s linear infinite;
+}
+
+.placed-wrapper:hover .placed-track {
+    animation-play-state: paused;
+}
+
+@keyframes placedScroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.placed-card {
+    width: 300px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: 0.4s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.placed-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.placed-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.placed-card:hover img {
+    transform: scale(1.08);
+}
+
+.placed-content {
+    padding: 20px;
+}
+
+.placed-content h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0a192f;
+}
+
+.placed-content span {
+    display: block;
+    color: #b91c1c;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+.placed-content p{
+    font-size:13px;
+    color:#6b7280;
+    line-height:1.7;
+    min-height:85px;
+}
+  </style>
+</head>
+<body class="bg-gray-100 m-0 p-0 overflow-x-hidden flex flex-col min-h-screen text-gray-800">
+
+  <header class="relative min-h-[85vh] bg-cover bg-center text-white flex flex-col justify-between" 
+          style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1920');">
+    
+    <div class="w-full max-w-7xl mx-auto px-6 py-4 flex items-center justify-between border-b border-white/20 relative z-50">
+      
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-12 bg-blue-900 border-2 border-red-600 rounded-b-md flex items-center justify-center font-bold text-lg tracking-tighter">
+          <span class="text-white">T</span>
+        </div>
+        <div class="leading-none">
+          <span class="font-serif-penn text-3xl font-medium tracking-wide block">Titans</span>
+          <span class="text-[10px] tracking-widest uppercase text-gray-300">University of Titans</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-4 md:space-x-6 text-sm font-medium">
+        <div class="relative hidden sm:block">
+          <div id="dropdownMenu" class="hidden absolute right-0 mt-2 w-48 bg-white text-gray-800 shadow-xl border border-gray-100 rounded-xs py-2 z-50">
+            <a href="#" class="block px-4 py-2 text-xs font-medium hover:bg-gray-100 transition text-gray-700">Current Students</a>
+            <a href="#" class="block px-4 py-2 text-xs font-medium hover:bg-gray-100 transition text-gray-700">Faculty & Staff</a>
+            <a href="#" class="block px-4 py-2 text-xs font-medium hover:bg-gray-100 transition text-gray-700">Alumni</a>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-2">
+  <a href="login.html" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
+    Login
+  </a>
+  <a href="{% url 'portal_select' %}" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
+  Register
+</a>
+</div>
+
+      </div>
+    </div>
+
+    <div id="searchBarOverlay" class="hidden absolute top-0 left-0 w-full bg-blue-950 border-b border-blue-900 pt-24 pb-8 z-40 transition-all duration-300">
+      <div class="w-full max-w-7xl mx-auto px-6 flex items-center relative">
+        <input id="searchInput" type="text" placeholder="Search" class="w-full bg-transparent text-white font-light text-2xl md:text-4xl border-b border-white/40 pb-3 focus:outline-none focus:border-white tracking-wide placeholder-gray-400">
+        <button class="absolute right-8 bottom-4 text-white hover:text-gray-300 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.637 10.637Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="w-full max-w-7xl mx-auto px-6 py-3 hidden md:flex items-center justify-end space-x-8 text-xs font-semibold uppercase tracking-widest text-gray-200 static z-30">
+      
+      <a href="#" class="hover:text-white transition">Home</a>
+      <span class="text-white/30">/</span>
+      
+      <div class="static">
+        <a href="#moving-courses" id="coursesBtn" class="hover:text-white transition flex items-center space-x-1 cursor-pointer focus:outline-none uppercase py-2 tracking-widest border-b-2 border-transparent">
+          <span>Courses</span>
+        </a>
+      </div>
+      
+      <span class="text-white/30">/</span>
+      <a href="#" class="hover:text-white transition">Admissions</a>
+      <span class="text-white/30">/</span>
+      <!-- Updated Contact Link -->
+      <a href="#footer-section" class="hover:text-white transition">Contact</a>
+      <span class="text-white/30">/</span>
+      
+      <!-- Updated About Link -->
+      <a href="#about-us" class="hover:text-white transition flex items-center space-x-1">
+        <span>About</span>
+      </a>
+    </nav>
+
+    <div class="w-full max-w-7xl mx-auto px-6 pt-20 pb-24 md:pb-32 mt-auto">
+      <div class="max-w-3xl">
+        <span class="text-xs uppercase tracking-widest font-bold text-gray-300 block mb-4 border-b border-white/30 pb-2 w-max">
+          Learning Management System (LMS) 
+        </span>
+        <h1 class="font-serif-penn text-4xl md:text-6xl font-normal leading-tight tracking-wide text-white drop-shadow-sm mb-8">
+         Manage Your Courses & Strengthen Your Knowledge
+        </h1>
+        
+        <div class="flex flex-wrap gap-4 items-center">
+          <a href="/courses/" class="bg-red-700 hover:bg-red-800 text-white transition px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-xs shadow-md transform active:scale-95 hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900 duration-300 cursor-pointer">
+            View all courses
+          </a>
+          <a href="#" class="bg-transparent hover:bg-white/10 text-white border border-white/50 hover:border-white transition px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-xs transform active:scale-95 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 duration-300 cursor-pointer">
+            Request a demo
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="flex-grow bg-white">
+    
+    <section id="about-us" class="w-full max-w-7xl mx-auto px-6 pt-20 pb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        
+        <!-- Left Side: Image -->
+        <div class="relative group rounded-md overflow-hidden shadow-2xl">
+          <img src="https://matchr.com/wp-content/uploads/2022/12/Depositphotos_126858788_S.jpg" alt="LMS Interface on Laptop" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition duration-500 pointer-events-none"></div>
+          
+          <!-- Decorative element -->
+          <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-red-700 rounded-sm -z-10"></div>
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="text-2xl md:text-3xl font-bold uppercase tracking-widest text-red-700 mb-4 block border-l-4 border-red-700 pl-4">About Us</span>
+          <h2 class="font-serif-penn text-4xl md:text-4xl text-[#0a192f] mb-6 leading-tight">Designed by Experts, <br/>Built for Industry</h2>
+          
+          <div class="w-16 h-[3px] bg-gray-200 mb-6"></div>
+          
+          <p class="text-gray-600 leading-relaxed text-sm md:text-base mb-8">
+            Education should be a direct pathway to your career goals. What started as an initiative to upskill the tech workforce has grown into a premier digital institution. With curriculum designed alongside our corporate partners, we ensure that every module, assignment, and live stream you complete equips you with the exact skills top employers are actively searching for.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-y-5 gap-x-4 text-sm font-medium text-[#0a192f]">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span>Industry-Aligned</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span>Expert Faculty</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span>Global Community</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </div>
+              <span>Career Driven</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="moving-courses" class="w-full max-w-7xl mx-auto px-6 pt-10 pb-16">
+      
+      <div class="w-full overflow-hidden bg-gray-50/40 border border-gray-100/80 rounded-md p-6 shadow-xs">
+        <div class="flex justify-between items-center mb-6 border-b border-gray-200/60 pb-3">
+          <span class="text-xs uppercase tracking-wider font-bold text-gray-400">Live Course Stream Tracker</span>
+          <span class="inline-flex items-center text-[10px] text-red-700 font-semibold bg-red-50 px-2 py-0.5 rounded-xs animate-pulse">● Live Carousel</span>
+        </div>
+
+        <div id="scroll-container" class="custom-scrollbar flex overflow-x-auto gap-6 pb-2 scroll-smooth">
+          
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">B.Tech CSE</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Data Structures &amp; Algorithms</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Master runtime complexities, tree mappings, and graph structural pathways perfectly.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 4 months</span>
+                <span class="text-amber-500">★ 4.9</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">Programming</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Python Basics Foundation</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Understand core structural syntaxes and modern scripting techniques securely.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 3 months</span>
+                <span class="text-amber-500">★ 4.8</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">B.Tech EEE</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Digital Circuits &amp; Systems</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Evaluate combinational architectures, hardware triggers, and system registers maps.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 5 months</span>
+                <span class="text-amber-500">★ 4.7</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">B.Tech ME</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Applied Thermodynamics</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Investigate energy transformations, gas turbine cycles, and internal combustion principles.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 4 months</span>
+                <span class="text-amber-500">★ 4.6</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">Computer Science</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">AI & Prompt Engineering</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Leverage large language models, automated reasoning, and structural prompt mapping.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 2 months</span>
+                <span class="text-amber-500">★ 4.9</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">Cybersecurity</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Ethical Hacking Foundations</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Analyze vulnerabilities, deploy defensive architectures, and evaluate threat models.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 4 months</span>
+                <span class="text-amber-500">★ 4.8</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">Software Eng</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Cloud Computing Essentials</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Deploy scalable microservices, manage container orchestration, and utilize AWS.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 3 months</span>
+                <span class="text-amber-500">★ 4.7</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200/80 rounded-sm overflow-hidden flex flex-col min-w-[280px] max-w-[280px] flex-shrink-0 shadow-xs hover:border-gray-300 transition">
+            <div class="p-5 flex flex-col flex-grow">
+              <span class="text-[10px] font-bold text-red-700 uppercase tracking-widest mb-1 block">Web Dev</span>
+              <h4 class="font-serif-penn text-lg font-medium text-gray-900 mb-2">Full-Stack Architecture</h4>
+              <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow">Construct seamless integrations between React front-ends and Node.js APIs securely.</p>
+              <div class="flex items-center justify-between text-[11px] font-medium text-gray-400 pt-3 border-t border-gray-100">
+                <span>⏱ 6 months</span>
+                <span class="text-amber-500">★ 4.9</span>
+              </div>
+              <a href="#" class="mt-4 block w-full bg-blue-950 hover:bg-red-700 text-white text-center py-2 text-xs font-medium uppercase tracking-wider rounded-xs transition transform active:scale-95 duration-300">Enroll</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <section class="alumni-section">
+    <h2 class="partner-section-title">Our Partner</h2>
+    
+    <div class="marquee-container">
+        <div class="marquee-track">
+            
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cognizant_logo_2022.svg" alt="Cognizant"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Concentrix_logo.svg" alt="Concentrix"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hexaware_new_logo.svg" alt="Hexaware"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/IndusInd_Bank_SVG_Logo.svg" alt="IndusInd Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teleperformance_logo.svg" alt="Teleperformance"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/HDFC_Bank_Logo.svg" alt="HDFC Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ICICI_Bank_Logo.svg" alt="ICICI Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quess_Logo.png" alt="Quess"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/DXC_Technology_logo_(pre-2021).svg" alt="DXC Technology"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paisabazaar-logo.svg" alt="Paisabazaar"></div>
+
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cognizant_logo_2022.svg" alt="Cognizant"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Concentrix_logo.svg" alt="Concentrix"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hexaware_new_logo.svg" alt="Hexaware"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/IndusInd_Bank_SVG_Logo.svg" alt="IndusInd Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teleperformance_logo.svg" alt="Teleperformance"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/HDFC_Bank_Logo.svg" alt="HDFC Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ICICI_Bank_Logo.svg" alt="ICICI Bank"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/DXC_Technology_logo_(pre-2021).svg" alt="DXC Technology"></div>
+            <div class="logo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paisabazaar-logo.svg" alt="Paisabazaar"></div>
+
+        </div>
+    </div>
+  </section>
+
+  <!-- Student Feedbacks -->
+  <section class="bg-gray-50 w-full py-16 md:py-24 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+
+    <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-red-700 mb-2 block">
+            Testimonials
+        </span>
+
+        <h2 class="font-serif-penn text-4xl md:text-5xl text-[#0a192f] mb-4">
+            Student Feedbacks
+        </h2>
+
+        <div class="w-12 h-[2px] bg-red-700"></div>
+    </div>
+
+    <button id="viewMoreFeedback"
+        class="mt-6 md:mt-0 text-red-700 font-semibold uppercase tracking-widest text-sm hover:text-red-900 transition">
+        View More →
+    </button>
+
+</div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Feedback 1 -->
+        <div class="bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+          <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">"The Full-Stack Architecture course completely transformed my coding skills. The live streams and hands-on projects helped me land a job within two months of graduation."</p>
+          <div class="flex items-center space-x-4">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+            <div>
+              <h5 class="text-sm font-bold text-[#0a192f]">Priya Sharma</h5>
+              <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Web Dev Batch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback 2 -->
+        <div class="bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+          <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">"I started with zero cybersecurity knowledge. The faculty at Titans are industry veterans who made complex topics easy to grasp. Highly recommend their Ethical Hacking track!"</p>
+          <div class="flex items-center space-x-4">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+            <div>
+              <h5 class="text-sm font-bold text-[#0a192f]">Arjun Patel</h5>
+              <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Cybersecurity Batch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback 3 -->
+        <div class="bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+          <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">"The AI & Prompt Engineering curriculum is ahead of its time. The LMS platform is incredibly smooth, and being able to access recorded streams helped me balance work and study."</p>
+          <div class="flex items-center space-x-4">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+            <div>
+              <h5 class="text-sm font-bold text-[#0a192f]">Neha Gupta</h5>
+              <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Computer Science</span>
+            </div>
+          </div>
+        </div>
+<!-- Feedback 4 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "The mentors guided me throughout the placement journey. Their support helped me secure my first role with confidence."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Ritika Sharma</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Data Science</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 5 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "The placement training improved my communication skills and interview preparation significantly."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Siddharth Rao</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Cloud Computing</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 6 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "Hands-on projects and real-world assignments helped me gain valuable practical experience."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Kavya Menon</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Full Stack Development</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 7 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "Industry experts made complex cybersecurity concepts simple and engaging to learn."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Aditya Patel</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Cybersecurity</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 8 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "Resume reviews and mock interviews prepared me exceptionally well for recruitment drives."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Neha Reddy</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Business Analytics</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 9 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "The LMS platform allowed flexible learning and made revision much easier."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=100&q=80" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+        <div>
+            <h5 class="text-sm font-bold text-[#0a192f]">Arjun Mehta</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Machine Learning</span>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback 10 -->
+<div class="extra-feedback hidden bg-white p-8 rounded-md shadow-sm border border-gray-100 relative group hover:-translate-y-1 transition duration-300">
+    <div class="text-red-700/10 absolute top-6 right-8 transition duration-300 group-hover:text-red-700/20">
+        <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+    </div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-6 relative z-10 italic">
+        "The balance between theory and practical learning made the course highly effective."
+    </p>
+    <div class="flex items-center space-x-4">
+        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=100&q=80"
+     alt="Student"
+     class="w-12 h-12 rounded-full object-cover border-2 border-gray-100">
+            <h5 class="text-sm font-bold text-[#0a192f]">Priya Nair</h5>
+            <span class="text-[11px] text-gray-500 uppercase tracking-wider font-medium">Artificial Intelligence</span>
+        </div>
+    </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Students Placed -->
+  <section class="bg-white w-full py-16 md:py-24 border-t border-gray-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-red-700 mb-2 block">
+                Success Stories
+            </span>
+
+            <h2 class="font-serif-penn text-4xl md:text-5xl text-[#0a192f] mb-4">
+                Our Students Placed
+            </h2>
+
+            <p class="text-gray-500 max-w-2xl mx-auto text-sm">
+                Hundreds of learners transformed their careers through industry-focused learning and secured placements in leading companies.
+            </p>
+
+            <div class="w-12 h-[2px] bg-red-700 mx-auto mt-4"></div>
+        </div>
+
+        <div class="placed-wrapper">
+
+            <div class="placed-track">
+             <!-- Student 1 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Rahul Verma</h4>
+        <span>B.Tech CSE • Cognizant</span>
+        <p>Mastered full-stack technologies through hands-on projects and coding challenges. Successfully secured a Software Engineer role during campus placements.</p>
+    </div>
+</div>
+
+<!-- Student 2 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Aisha Khan</h4>
+        <span>Software Engineering • DXC</span>
+        <p>Demonstrated strong analytical thinking and teamwork during live projects. Joined DXC Technology as an Associate Consultant.</p>
+    </div>
+</div>
+
+<!-- Student 3 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Karan Singh</h4>
+        <span>Cybersecurity • Hexaware</span>
+        <p>Specialized in ethical hacking and network security practices. Earned a Security Analyst role through technical excellence.</p>
+    </div>
+</div>
+
+<!-- Student 4 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Meera Reddy</h4>
+        <span>Web Development • HDFC Bank</span>
+        <p>Built responsive applications and excelled in coding assessments. Started her career as an Application Developer.</p>
+    </div>
+</div>
+
+<!-- Student 5 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Arjun Nair</h4>
+        <span>Cloud Computing • Teleperformance</span>
+        <p>Developed expertise in cloud deployment and services. Joined as a Cloud Associate after clearing interviews.</p>
+    </div>
+</div>
+
+<!-- Student 6 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Sneha Gupta</h4>
+        <span>Artificial Intelligence • Concentrix</span>
+        <p>Worked on innovative AI solutions and prompt engineering projects. Secured an AI Specialist position.</p>
+    </div>
+</div>
+
+<!-- Student 7 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Rohit Kumar</h4>
+        <span>Data Science • ICICI Bank</span>
+        <p>Applied analytical skills to real-world datasets and business cases. Selected as a Data Analyst.</p>
+    </div>
+</div>
+
+<!-- Student 8 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Pooja Sharma</h4>
+        <span>Machine Learning • IndusInd Bank</span>
+        <p>Created predictive models and machine learning applications. Joined as an ML Associate.</p>
+    </div>
+</div>
+
+<!-- Student 9 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Vikram Joshi</h4>
+        <span>DevOps • Quess Corp</span>
+        <p>Excelled in CI/CD practices and automation workflows. Secured a DevOps Engineer role.</p>
+    </div>
+</div>
+
+<!-- Student 10 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Ananya Rao</h4>
+        <span>Business Analytics • Paisabazaar</span>
+        <p>Delivered impactful business insights using visualization tools. Started as a Business Analyst.</p>
+    </div>
+</div>
+
+<!-- Student 11 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1506795660185-9b5c4e5d4f9f?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Aditya Menon</h4>
+        <span>Software Engineering • Cognizant</span>
+        <p>Showcased exceptional coding and problem-solving abilities. Earned placement as a Programmer Analyst.</p>
+    </div>
+</div>
+
+<!-- Student 12 -->
+<div class="placed-card">
+    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80">
+    <div class="placed-content">
+        <h4>Kavya Iyer</h4>
+        <span>Cybersecurity • DXC Technology</span>
+        <p>Specialized in threat detection and vulnerability assessment. Joined DXC as a Security Associate.</p>
+    </div>
+</div>
+
+        </div>
+
+    </div>
+</section>
+  <!-- Stay Connected Section -->
+  <section class="bg-gray-50 w-full pt-12 pb-16 md:pb-24 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="text-center mb-12">
+        <h2 class="font-serif-penn text-4xl md:text-5xl text-[#0a192f] mb-4">Stay Connected</h2>
+        <div class="w-12 h-[2px] bg-red-700 mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        
+        <div class="h-80 md:h-[400px] overflow-hidden group rounded-sm">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Students Smiling Together" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+        </div>
+
+        <div class="bg-[#0a192f] text-white p-10 flex flex-col justify-between h-80 md:h-[400px] rounded-sm">
+          <p class="text-[17px] leading-relaxed font-light mt-4">
+            The ceremony may be over, but the moment they've been waiting for is just beginning. We asked family and friends: What's the first thing you're going to say to your graduate after Commencement?
+          </p>
+          <div class="flex items-center space-x-4 mt-6">
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 22a10 10 0 1 1 10-10 10.011 10.011 0 0 1-10 10Zm0-18a8 8 0 1 0 8 8 8.009 8.009 0 0 0-8-8Zm3 11a4.99 4.99 0 0 1-5 2.5A5.5 5.5 0 0 1 4.5 12a5.5 5.5 0 0 1 5.5-5.5c1.785 0 3.328.847 4.254 2.146l-1.636 1.157A3.5 3.5 0 0 0 10 8.5 3.5 3.5 0 0 0 6.5 12 3.5 3.5 0 0 0 10 15.5 2.99 2.99 0 0 0 13 13v-1h-3v-2h5v3a5.006 5.006 0 0 1-2 2Z"/>
+              </svg>
+            </div>
+            <span class="font-bold tracking-widest uppercase text-sm">@UOFTITANS</span>
+          </div>
+        </div>
+
+        <div class="h-80 md:h-[400px] overflow-hidden group rounded-sm">
+          <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="Students walking" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer-section" class="w-full bg-[#0a192f] text-gray-300 text-xs border-t-4 border-[#b91c1c] pt-16 pb-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="grid grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-white/10">
+
+        <!-- Logo and Social Info -->
+        <div class="col-span-2 space-y-4 pr-0 lg:pr-8">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-10 bg-[#1e3a8a] border border-[#b91c1c] rounded-b-sm flex items-center justify-center font-bold text-md text-white">
+              T
+            </div>
+            <span class="font-serif-penn text-2xl tracking-wide text-white">
+              University of Titans
+            </span>
+          </div>
+
+          <p class="text-gray-400 leading-relaxed max-w-sm text-[11px]">
+            Fostering groundbreaking technology, deep-tech discoveries,
+            and humanitarian milestones within our comprehensive academic
+            and research ecosystems.
+          </p>
+          <div class="flex flex-wrap justify-start gap-4">
+            <a href="https://www.instagram.com/itzz__ganesh2?igsh=MW1ocjBsZm4yczQ0Zw==" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 hover:shadow-md hover:-translate-y-1 transform active:scale-90 focus:outline-none transition-all duration-300">
+               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/share/1EGCc73gX2/" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 hover:shadow-md hover:-translate-y-1 transform active:scale-90 focus:outline-none transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+            </a>
+            <a href="https://www.threads.com/@charan_bukya_" aria-label="Threads" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 hover:shadow-md hover:-translate-y-1 transform active:scale-90 focus:outline-none transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10 10.011 10.011 0 0 1-10 10Zm0-18a8 8 0 1 0 8 8 8.009 8.009 0 0 0-8-8Zm3 11a4.99 4.99 0 0 1-5 2.5A5.5 5.5 0 0 1 4.5 12a5.5 5.5 0 0 1 5.5-5.5c1.785 0 3.328.847 4.254 2.146l-1.636 1.157A3.5 3.5 0 0 0 10 8.5 3.5 3.5 0 0 0 6.5 12 3.5 3.5 0 0 0 10 15.5 2.99 2.99 0 0 0 13 13v-1h-3v-2h5v3a5.006 5.006 0 0 1-2 2Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com" aria-label="YouTube" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 hover:shadow-md hover:-translate-y-1 transform active:scale-90 focus:outline-none transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/chandana-b-80405332b/" aria-label="LinkedIn" class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 hover:shadow-md hover:-translate-y-1 transform active:scale-90 focus:outline-none transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-[11px] uppercase tracking-widest text-white border-b border-white/10 pb-1.5">
+            Academics
+          </h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Undergraduate Study</a></li>
+            <li><a href="#" class="hover:text-white transition">Graduate Divisions</a></li>
+            <li><a href="#" class="hover:text-white transition">Continuing Education</a></li>
+            <li><a href="#" class="hover:text-white transition">Online Courses</a></li>
+            <li><a href="#" class="hover:text-white transition">Academic Calendar</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-[11px] uppercase tracking-widest text-white border-b border-white/10 pb-1.5">
+            Admissions
+          </h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Apply Online</a></li>
+            <li><a href="#" class="hover:text-white transition">Tuition Rates & Costs</a></li>
+            <li><a href="#" class="hover:text-white transition">Financial Aid Offices</a></li>
+            <li><a href="#" class="hover:text-white transition">Campus Tours Schedule</a></li>
+            <li><a href="#" class="hover:text-white transition">International Applicants</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-bold text-[11px] uppercase tracking-widest text-white border-b border-white/10 pb-1.5">
+            Visitor Resources
+          </h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition">Campus Maps & Directions</a></li>
+            <li><a href="#" class="hover:text-white transition">Parking Lot Status</a></li>
+            <li><a href="#" class="hover:text-white transition">Safety & Alert Bulletins</a></li>
+            <li><a href="#" class="hover:text-white transition">Local Accommodations</a></li>
+            <li><a href="#" class="hover:text-white transition">On-Campus Food</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Us Column -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-[11px] uppercase tracking-widest text-white border-b border-white/10 pb-1.5">
+            Contact Us
+          </h4>
+          <ul class="space-y-3 text-gray-400">
+            <li class="flex items-start space-x-2">
+              <svg class="w-4 h-4 text-[#b91c1c] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span class="leading-relaxed">123 Titan Innovation Way<br/>Tech District, CA 90210</span>
+            </li>
+            <li class="flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#b91c1c] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              <a href="tel:+18005550199" class="hover:text-white transition">+1 (800) 555-0199</a>
+            </li>
+            <li class="flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#b91c1c] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <a href="mailto:info@uoftitans.edu" class="hover:text-white transition">info@uoftitans.edu</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 space-y-4 md:space-y-0">
+        <div class="space-y-1 text-center md:text-left">
+          <p>&copy; 2026 University of Titans. All rights reserved.</p>
+          <p class="text-gray-600">
+            Maintained in alignment with strict institutional communications requirements.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-gray-400">
+          <a href="#" class="hover:text-white transition">Privacy Statement</a>
+          <a href="#" class="hover:text-white transition">Terms of Use</a>
+          <a href="#" class="hover:text-white transition">Accessibility Guidelines</a>
+          <a href="#" class="hover:text-white transition">Campus Crime Statistics</a>
+          <a href="#" class="hover:text-white transition">Careers Portal</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Safely assign elements
+    const dropdownBtn = document.getElementById('dropdownBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const dropdownArrow = document.getElementById('dropdownArrow');
+
+    const searchToggleBtn = document.getElementById('searchToggleBtn');
+    const searchIcon = document.getElementById('searchIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    const searchBarOverlay = document.getElementById('searchBarOverlay');
+    const searchInput = document.getElementById('searchInput');
+
+    function closeDropdown() {
+      if(dropdownMenu && dropdownArrow) {
+        dropdownMenu.classList.add('hidden');
+        dropdownArrow.classList.remove('rotate-180');
+      }
+    }
+
+    function closeSearchBar() {
+      if(searchBarOverlay && searchIcon && closeIcon) {
+        searchBarOverlay.classList.add('hidden');
+        searchIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    dropdownBtn?.addEventListener('click', (e) => {
+      e.stopPropagation(); 
+      closeSearchBar();
+      dropdownMenu.classList.toggle('hidden');
+      dropdownArrow.classList.toggle('rotate-180');
+    });
+
+    searchToggleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeDropdown();
+      
+      const isSearchHidden = searchBarOverlay.classList.contains('hidden');
+      if (isSearchHidden) {
+        searchBarOverlay.classList.remove('hidden');
+        searchIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        setTimeout(() => searchInput.focus(), 50);
+      } else {
+        closeSearchBar();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (dropdownBtn && !dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+        closeDropdown();
+      }
+      if (searchToggleBtn && !searchToggleBtn.contains(e.target) && !searchBarOverlay.contains(e.target)) {
+        closeSearchBar();
+      }
+    });
+
+    // --- Course Carousel Auto-Scroll Logic ---
+    const scrollContainer = document.getElementById('scroll-container');
+    
+    if (scrollContainer) {
+      // Duplicate internal content to create a seamless infinite wrapping container
+      const originalContent = scrollContainer.innerHTML;
+      scrollContainer.innerHTML += originalContent; 
+      
+      let scrollSpeed = 0.8; 
+      let isPaused = false;
+
+      function autoScrollCarousel() {
+        if (!isPaused) {
+          scrollContainer.scrollLeft += scrollSpeed;
+          
+          // Loop seamlessly back to initial position when the halfway point is met
+          if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth / 2) {
+            scrollContainer.scrollLeft = 0;
+          }
+        }
+        requestAnimationFrame(autoScrollCarousel);
+      }
+
+      // Initialize horizontal tracking loop
+      requestAnimationFrame(autoScrollCarousel);
+
+      // Event hooks to pause animation on active user engagement
+      scrollContainer.addEventListener('mouseenter', () => isPaused = true);
+      scrollContainer.addEventListener('mouseleave', () => isPaused = false);
+      scrollContainer.addEventListener('touchstart', () => isPaused = true);
+      scrollContainer.addEventListener('touchend', () => isPaused = false);
+    }
+  </script>
+    </section>
+
+    <script>
+        const viewMoreBtn = document.getElementById("viewMoreFeedback");
+        const extraFeedbacks = document.querySelectorAll(".extra-feedback");
+
+        let expanded = false;
+
+        viewMoreBtn.addEventListener("click", () => {
+            expanded = !expanded;
+
+            extraFeedbacks.forEach(card => {
+                card.classList.toggle("hidden");
+            });
+
+            viewMoreBtn.textContent = expanded
+                ? "View Less ←"
+                : "View More →";
+        });
+    </script>
+
+</body>
+</html>

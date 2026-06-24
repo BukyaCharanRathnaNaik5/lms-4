@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Titans - Available Courses</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght=0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-penn {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50/50 m-0 p-0 text-gray-800">
+
+  <section class="bg-white border-b border-gray-200/80">
+    <div class="w-full max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm font-medium text-gray-600">
+        
+        <div onclick="switchCategory('data-science')" class="border-b-2 border-blue-950 pb-3 text-blue-950 font-semibold cursor-pointer transition hover:text-blue-950 flex flex-col justify-between h-14">
+          <span class="text-base tracking-wide">Data Science</span>
+          <span class="text-[11px] text-gray-400 font-normal uppercase tracking-wider">11 Courses Available</span>
+        </div>
+
+        <div onclick="switchCategory('artificial-intelligence')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Artificial Intelligence</span>
+          <span class="text-[11px] text-gray-400 font-normal uppercase tracking-wider">Explore Stream</span>
+        </div>
+
+        <div onclick="switchCategory('machine-learning')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Machine Learning</span>
+          <span class="text-[11px] text-gray-400 font-normal uppercase tracking-wider">Explore Stream</span>
+        </div>
+
+        <div onclick="switchCategory('cybersecurity')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14 pt-2">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Cybersecurity</span>
+        </div>
+
+        <div onclick="switchCategory('neural-networks')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14 pt-2">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Neural Networks</span>
+        </div>
+
+        <div onclick="switchCategory('deep-learning')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14 pt-2">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Deep Learning</span>
+        </div>
+
+        <div onclick="switchCategory('algorithms')" class="border-b border-transparent pb-3 hover:border-gray-300 cursor-pointer transition flex flex-col justify-between h-14 pt-2">
+          <span class="text-base tracking-wide text-gray-500 hover:text-gray-900">Design and Analysis of Algorithms</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <main id="courses-view" class="w-full max-w-7xl mx-auto px-6 py-16">
+    
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3">Available Courses</h2>
+      <p id="category-subtitle" class="text-sm md:text-base text-gray-500 max-w-xl mx-auto">
+        Explore our wide range of professional courses in <span class="font-semibold text-blue-950">Data Science</span>
+      </p>
+    </div>
+
+    <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-blue-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2 font-bold tracking-tight text-amber-400">🐍 Python</span>
+            <span class="text-xs uppercase tracking-widest text-blue-200 font-semibold">Data Science</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Python</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Python for Data Science</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Learn foundational structural matrices, array parsing architectures, and library workflows.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 3 months</span>
+            <span class="text-amber-500">★ 4.8</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-slate-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">📊</span>
+            <span class="text-xs uppercase tracking-widest text-slate-300 font-semibold">Probability &amp; Stats</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-slate-50 text-slate-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Statistics</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Statistics for Data Science</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Master foundational probability setups, distribution curves, testing configurations, and modeling.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 4 months</span>
+            <span class="text-amber-500">★ 4.7</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-indigo-950 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">📈</span>
+            <span class="text-xs uppercase tracking-widest text-indigo-200 font-semibold">Visual Analytics</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-indigo-50 text-indigo-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Visualization</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Data Visualization</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Design complex multi-dimensional graphical metrics, dashboard maps, and reporting pipelines seamlessly.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 3 months</span>
+            <span class="text-amber-500">★ 4.9</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-amber-500 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2 font-bold tracking-tight text-slate-900">📊 Data Analytics</span>
+            <span class="text-xs uppercase tracking-widest text-amber-950 font-semibold">Analysis Models</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-amber-50 text-amber-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Analytics</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Data Analytics</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Analyze and visualize system data configurations using modern corporate intelligence tools.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 6 months</span>
+            <span class="text-amber-500">★ 4.8</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-teal-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">⛏️</span>
+            <span class="text-xs uppercase tracking-widest text-teal-200 font-semibold">Pattern Mining</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-teal-50 text-teal-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Data Mining</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Data Mining</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Extract hidden transactional parameters, behavioral rulesets, and structured anomalies patterns.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 4 months</span>
+            <span class="text-amber-500">★ 4.6</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-purple-950 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">🐘</span>
+            <span class="text-xs uppercase tracking-widest text-purple-200 font-semibold">Hadoop &amp; Spark</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-purple-50 text-purple-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Big Data</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Big Data Analytics</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Manage heavy scale distributed node processing setups over enterprise storage engines.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 5 months</span>
+            <span class="text-amber-500">★ 4.7</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-cyan-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">🗄️</span>
+            <span class="text-xs uppercase tracking-widest text-cyan-200 font-semibold">Query Optimization</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-cyan-50 text-cyan-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">SQL Database</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">SQL for Data Science</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Write high performance composite queries, join statements, and relational grouping filters.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 2 months</span>
+            <span class="text-amber-500">★ 4.8</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-emerald-950 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">🧱</span>
+            <span class="text-xs uppercase tracking-widest text-emerald-200 font-semibold">ETL Pipelines</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Warehousing</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Data Warehousing</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Analyze structural schemas, warehouse engineering parameters, and corporate data vault paths.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 4 months</span>
+            <span class="text-amber-500">★ 4.5</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-sky-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">💼</span>
+            <span class="text-xs uppercase tracking-widest text-sky-200 font-semibold">BI Strategy</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-sky-50 text-sky-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">BI Tools</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Business Intelligence</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Transform granular analytical tracks into strategic business decisions and executive reports.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 3 months</span>
+            <span class="text-amber-500">★ 4.7</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-rose-950 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">🔮</span>
+            <span class="text-xs uppercase tracking-widest text-rose-200 font-semibold">Forecasting Models</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-rose-50 text-rose-700 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Forecasting</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Predictive Analytics</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Deploy historical trend regression algorithms and automated time-series evaluation paths.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 5 months</span>
+            <span class="text-amber-500">★ 4.8</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200/80 rounded-xl overflow-hidden shadow-xs flex flex-col hover:shadow-md hover:border-gray-300/70 transition-all duration-200">
+        <div class="h-44 bg-zinc-900 flex items-center justify-center p-6 text-white relative">
+          <div class="text-center">
+            <span class="text-4xl block mb-2">🎯</span>
+            <span class="text-xs uppercase tracking-widest text-zinc-300 font-semibold">Core Track</span>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <span class="inline-block bg-zinc-100 text-zinc-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-3 w-max">Data Science</span>
+          <h3 class="font-serif-penn text-xl font-semibold text-gray-900 mb-2">Advanced Data Science Core</h3>
+          <p class="text-gray-500 text-xs leading-relaxed mb-6 flex-grow">Integrate statistical scaling, visualization architectures, and automated cleaning pipelines.</p>
+          <div class="flex items-center justify-between text-xs font-medium text-gray-400 pt-4 border-t border-gray-100 mb-4">
+            <span class="flex items-center gap-1">⏱ 6 months</span>
+            <span class="text-amber-500">★ 4.9</span>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg transition shadow-xs cursor-pointer">Enroll Now</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function switchCategory(categoryKey) {
+      // Get all link/tab button element references
+      const tabs = document.querySelectorAll('[onclick^="switchCategory"]');
+      const subtitleElement = document.getElementById('category-subtitle');
+      const coursesGrid = document.getElementById('courses-grid');
+      
+      // Reset layout classes on all active headings
+      tabs.forEach(tab => {
+        tab.classList.remove('border-blue-950', 'text-blue-950', 'font-semibold');
+        tab.classList.add('border-transparent');
+        
+        const mainSpan = tab.querySelector('span:first-child');
+        if(mainSpan) {
+          mainSpan.classList.remove('text-blue-950');
+          mainSpan.classList.add('text-gray-500');
+        }
+      });
+
+      // Target current active selected element
+      const activeTab = window.event.currentTarget;
+      activeTab.classList.remove('border-transparent');
+      activeTab.classList.add('border-blue-950', 'text-blue-950', 'font-semibold');
+      
+      const activeSpan = activeTab.querySelector('span:first-child');
+      if(activeSpan) {
+        activeSpan.classList.remove('text-gray-500');
+        activeSpan.classList.add('text-blue-950');
+      }
+
+      // Format visual category text label
+      let formattedTitle = categoryKey.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      if(categoryKey === 'algorithms') formattedTitle = "Design and Analysis of Algorithms";
+      
+      subtitleElement.innerHTML = `Explore our wide range of professional courses in <span class="font-semibold text-blue-950">${formattedTitle}</span>`;
+
+      // Smooth scroll viewport to focus courses layout beautifully
+      document.getElementById('courses-view').scrollIntoView({ behavior: 'smooth' });
+
+      // Simulate dynamic loading view change animation safely
+      coursesGrid.style.opacity = '0.3';
+      setTimeout(() => {
+        coursesGrid.style.opacity = '1';
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
