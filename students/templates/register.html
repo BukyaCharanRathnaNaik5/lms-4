@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In & Register | edX Cosmic Transparent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .bg-edx-blue-transparent { background-color: rgba(0, 44, 108, 0.45); }
+        .text-edx-blue-light { color: #9fb4cc; }
+        .bg-edx-crimson { background-color: #a62626; }
+        .cosmic-global-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .cosmic-input {
+            background-color: rgba(25, 25, 28, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+        }
+        .cosmic-input:focus { border-color: rgba(255, 255, 255, 0.45); outline: none; }
+        .border-error { border-color: #f87171 !important; }
+        @media (min-width: 1024px) {
+            .split-left { clip-path: polygon(0 0, 100% 0, 83% 100%, 0% 100%); }
+            .split-right { margin-left: -10%; }
+        }
+    </style>
+</head>
+<body class="cosmic-global-bg min-h-screen font-sans flex flex-col justify-between select-none">
+
+    <div class="w-full h-2 flex z-20">
+        <div class="w-1/3 bg-orange-700"></div>
+        <div class="w-1/3 bg-[#002c6c]"></div>
+        <div class="w-1/3 bg-blue-400"></div>
+    </div>
+
+    <div class="flex-grow flex flex-col lg:flex-row z-10">
+        <div class="split-left bg-edx-blue-transparent backdrop-blur-md lg:w-[52%] flex flex-col justify-between p-8 lg:p-16 text-white relative z-10 border-r border-white/5">
+            <div class="text-3xl font-black tracking-wider italic">
+                Titan<span class="text-white lowercase font-light">matriX</span>
+            </div>
+            <div class="my-auto pt-16 pb-24 max-w-md flex items-start">
+                <div class="w-1.5 h-32 bg-pink-300 rounded-full mr-6 transform rotate-12"></div>
+                <div>
+                    <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+                        Start learning <br>
+                        <span class="text-edx-blue-light">with Titans</span>
+                    </h1>
+                </div>
+            </div>
+            <div></div> 
+        </div>
+
+        <div class="split-right lg:w-[58%] flex items-center justify-center p-8 lg:py-12 lg:px-16 text-white">
+            <div class="w-full max-w-md bg-black/40 backdrop-blur-md p-6 lg:p-8 rounded-xl border border-white/10 shadow-2xl">
+                
+                <div class="flex items-center space-x-3 border-b border-white/10 mb-6 text-base lg:text-lg font-medium text-gray-400">
+                    <button id="tab-register" onclick="toggleAuthMode('register')" class="pb-2 hover:text-white transition-colors focus:outline-none">Register</button>
+                    <span class="text-white/20 pb-2">/</span>
+                    <button id="tab-signin" onclick="toggleAuthMode('signin')" class="pb-2 text-white border-b-2 border-white font-semibold focus:outline-none">Sign in</button>
+                </div>
+
+                {% if messages %}
+                    <div class="mb-4 space-y-2 text-xs font-semibold tracking-wide">
+                        {% for message in messages %}
+                            <div class="p-3 rounded bg-red-900/60 border border-red-500/30 text-red-200">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form id="identity-form" method="POST" action="{% url 'students:student_register' %}" class="space-y-4" novalidate>
+                    {% csrf_token %}
+                    
+                    <input type="hidden" name="auth_mode" id="auth-mode-field" value="register">
+
+                    <div id="reg-fullname">
+                        <input type="text" id="fullname-field" name="name" placeholder="Full name *" 
+                               class="cosmic-input w-full px-4 py-2.5 rounded-md text-sm placeholder-gray-500 transition-all">
+                        <div id="fullname-error" class="text-red-400 text-xs mt-1 hidden font-medium tracking-wide">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Full name is required.
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <input type="text" id="credential-field" name="email" placeholder="Email *" oninput="validateEmailField()"
+                               class="cosmic-input w-full px-4 py-2.5 rounded-md text-sm placeholder-gray-500 transition-all">
+                        <div id="email-error" class="text-red-400 text-xs mt-1 hidden font-medium tracking-wide">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Please enter a valid email address containing @ and ending with .com
+                        </div>
+                    </div>
+
+                    <div id="reg-contact">
+                        <input type="tel" id="contact-field" name="mobile" placeholder="Mobile Number (10 digits) *" maxlength="10" oninput="validateContactField()"
+                               class="cosmic-input w-full px-4 py-2.5 rounded-md text-sm placeholder-gray-500 transition-all">
+                        <div id="contact-error" class="text-red-400 text-xs mt-1 hidden font-medium tracking-wide">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Contact number is required and must be exactly 10 digits.
+                        </div>
+                    </div>
+                    
+                    <div id="reg-username">
+                        <input type="text" id="username-field" name="username" placeholder="Public username *" 
+                               class="cosmic-input w-full px-4 py-2.5 rounded-md text-sm placeholder-gray-500 transition-all">
+                        <div id="username-error" class="text-red-400 text-xs mt-1 hidden font-medium tracking-wide">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Public username is required.
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="relative">
+                            <input type="password" id="password-field" name="password" placeholder="Password *" oninput="validatePasswordField()"
+                                   class="cosmic-input w-full px-4 py-2.5 rounded-md text-sm placeholder-gray-500 transition-all pr-12">
+                            <div onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white transition-colors cursor-pointer select-none">
+                                <i id="eye-icon" class="fa-regular fa-eye text-base"></i>
+                            </div>
+                        </div>
+                        <div id="password-error" class="text-red-400 text-xs mt-1 hidden font-medium tracking-wide space-y-1">
+                            <div><i class="fa-solid fa-circle-exclamation mr-1"></i> Password criteria missing:</div>
+                            <ul id="password-missing-list" class="list-disc list-inside pl-2 text-[11px] opacity-90 space-y-0.5"></ul>
+                        </div>
+                    </div>
+
+                    <div id="reg-extras" class="space-y-4">
+    <div class="relative cosmic-input rounded-md px-3 py-1">
+        <label class="block text-[9px] uppercase tracking-wide text-gray-400 font-bold">Course Batch selection</label>
+        <select name="batch" class="w-full bg-transparent text-sm text-white font-medium focus:outline-none appearance-none pr-8 cursor-pointer">
+            <option value="" class="bg-zinc-900">-- Select your assigned Batch --</option>
+            
+           
+            {% for batch in batches %}
+    <option value="{{ batch.id }}" class="bg-zinc-900">{{ batch.batch_name }}</option>
+{% endfor %}
+            
+        </select>
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+        </div>
+    </div>
+</div>
+
+                    <div class="flex items-center space-x-6 pt-2">
+                        <button type="submit" id="main-submit-btn" class="bg-edx-crimson hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-full transition-all duration-200 text-sm tracking-wide">
+                            Create an account for free
+                        </button>
+                        <a href="#" id="forgot-link" class="text-gray-300 hover:text-white hover:underline text-xs font-medium transition-colors hidden">Forgot password</a>
+                    </div>
+                </form>
+
+                <div class="mt-8 border-t border-white/5 pt-6">
+                    <h2 class="text-sm font-bold text-gray-200 mb-4 tracking-wide" id="sso-label">Or register with:</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="flex items-center justify-start px-4 py-2 border border-white/20 bg-transparent text-white text-xs font-medium rounded hover:bg-white/5 transition-all">
+                            <i class="fa-brands fa-apple text-sm mr-3 w-4 text-center"></i> Apple
+                        </button>
+                        <button class="flex items-center justify-start px-4 py-2 border border-white/20 bg-transparent text-white text-xs font-medium rounded hover:bg-white/5 transition-all">
+                            <i class="fa-brands fa-google text-sm mr-3 w-4 text-center"></i> Google
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'register';
+        
+
+        function toggleAuthMode(targetMode) {
+            currentMode = targetMode;
+            const modeField = document.getElementById('auth-mode-field');
+    if (modeField) {
+        modeField.value = targetMode;
+    }
+            
+            // Sync hidden inputs for backend recognition strategy
+            document.getElementById('auth-mode-field').value = targetMode;
+            
+            const tabReg = document.getElementById('tab-register');
+            const tabSign = document.getElementById('tab-signin');
+            
+            const nameRow = document.getElementById('reg-fullname');
+            const contactRow = document.getElementById('reg-contact');
+            const userRow = document.getElementById('reg-username');
+            const extraOptions = document.getElementById('reg-extras');
+            
+            const credentialInput = document.getElementById('credential-field');
+            const submitActionBtn = document.getElementById('main-submit-btn');
+            const forgotPasswordLink = document.getElementById('forgot-link');
+            const ssoHeaderLabel = document.getElementById('sso-label');
+
+            if (targetMode === 'register') {
+                tabReg.className = "pb-2 text-white border-b-2 border-white font-semibold focus:outline-none";
+                tabSign.className = "pb-2 text-gray-400 hover:text-white transition-colors focus:outline-none";
+
+                nameRow.classList.remove('hidden');
+                contactRow.classList.remove('hidden');
+                userRow.classList.remove('hidden');
+                extraOptions.classList.remove('hidden');
+                forgotPasswordLink.classList.add('hidden');
+
+                credentialInput.placeholder = "Email *";
+                submitActionBtn.innerText = "Create an account for free";
+                ssoHeaderLabel.innerText = "Or register with:";
+            } else {
+                tabSign.className = "pb-2 text-white border-b-2 border-white font-semibold focus:outline-none";
+                tabReg.className = "pb-2 text-gray-400 hover:text-white transition-colors focus:outline-none";
+
+                nameRow.classList.add('hidden');
+                contactRow.classList.add('hidden');
+                userRow.classList.add('hidden');
+                extraOptions.classList.add('hidden');
+                forgotPasswordLink.classList.remove('hidden');
+
+                credentialInput.placeholder = "Username or email *";
+                submitActionBtn.innerText = "Sign in";
+                ssoHeaderLabel.innerText = "Or sign in with:";
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password-field');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function validateEmailField() {
+            const emailInput = document.getElementById('credential-field');
+            const errorDiv = document.getElementById('email-error');
+            const val = emailInput.value.trim();
+            if (currentMode === 'signin' && val !== "") {
+                errorDiv.classList.add('hidden');
+                emailInput.classList.remove('border-error');
+                return true;
+            }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.com$/;
+            if (val !== "" && emailRegex.test(val)) {
+                errorDiv.classList.add('hidden');
+                emailInput.classList.remove('border-error');
+                return true;
+            } else {
+                errorDiv.classList.remove('hidden');
+                emailInput.classList.add('border-error');
+                return false;
+            }
+        }
+
+        function validateContactField() {
+            const contactInput = document.getElementById('contact-field');
+            const errorDiv = document.getElementById('contact-error');
+            contactInput.value = contactInput.value.replace(/\D/g, ''); 
+            const val = contactInput.value;
+            if (val !== "" && val.length === 10) {
+                errorDiv.classList.add('hidden');
+                contactInput.classList.remove('border-error');
+                return true;
+            } else {
+                errorDiv.classList.remove('hidden');
+                contactInput.classList.add('border-error');
+                return false;
+            }
+        }
+
+        function validatePasswordField() {
+            const passInput = document.getElementById('password-field');
+            const errorDiv = document.getElementById('password-error');
+            const missingListUl = document.getElementById('password-missing-list');
+            const val = passInput.value;
+
+            missingListUl.innerHTML = "";
+            if (val === "") {
+                errorDiv.classList.remove('hidden');
+                passInput.classList.add('border-error');
+                missingListUl.innerHTML = "<li>Password is required</li>";
+                return false;
+            }
+
+            let missingItems = [];
+            if (val.length < 8) missingItems.push("At least 8 characters");
+            if (!/[A-Z]/.test(val)) missingItems.push("One uppercase letter (A-Z)");
+            if (!/[a-z]/.test(val)) missingItems.push("One lowercase letter (a-z)");
+            if (!/[0-9]/.test(val)) missingItems.push("One digit (0-9)");
+
+            if (missingItems.length === 0) {
+                errorDiv.classList.add('hidden');
+                passInput.classList.remove('border-error');
+                return true;
+            } else {
+                missingItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerText = item;
+                    missingListUl.appendChild(li);
+                });
+                errorDiv.classList.remove('hidden');
+                passInput.classList.add('border-error');
+                return false;
+            }
+        }
+
+        function validateFormOnSubmit(e) {
+            let formIsValid = true;
+            const emailValid = validateEmailField();
+            const passValid = validatePasswordField();
+            if (!emailValid || !passValid) formIsValid = false;
+
+            if (currentMode === 'register') {
+                const contactValid = validateContactField();
+                if (!contactValid) formIsValid = false;
+
+                const nameInput = document.getElementById('fullname-field');
+                const nameError = document.getElementById('fullname-error');
+                if (nameInput.value.trim() === "") {
+                    nameError.classList.remove('hidden');
+                    nameInput.classList.add('border-error');
+                    formIsValid = false;
+                } else {
+                    nameError.classList.add('hidden');
+                    nameInput.classList.remove('border-error');
+                }
+            }
+
+            if (!formIsValid) {
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+
+        // Initialize state view routing
+        toggleAuthMode('register');
+    </script>
+</body>
+</html>

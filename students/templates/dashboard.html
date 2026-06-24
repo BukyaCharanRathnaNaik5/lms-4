@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Titans - Advanced Learning Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    rgba(0,0,0,0.6) 0%,
+                    rgba(0,0,0,0.3) 50%,
+                    rgba(164, 101, 101, 0.7) 100%
+                ),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(51, 65, 85, 0.3);
+        }
+        .sidebar-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-btn:hover {
+            transform: translateX(6px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .text-slate-400 { color: #d1d5db !important; }
+        .text-slate-500 { color: #e5e7eb !important; }
+        .text-slate-600 { color: #f3f4f6 !important; }
+    </style>
+</head>
+<body class="text-slate-100 antialiased transition-colors duration-200">
+    <div class="flex min-h-screen overflow-hidden">
+
+        <aside class="w-72 bg-slate-950/60 backdrop-blur-md p-6 border-r border-slate-800/80 flex flex-col justify-between hidden md:flex shrink-0">
+            <div>
+                <div class="flex items-center space-x-3 mb-8 px-2">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-red-400"></i>
+                    <span class="text-2xl font-bold tracking-wider bg-gradient-to-r from-red-400 to-red-400 bg-clip-text text-transparent">Titan Matrix</span>
+                </div>
+
+                <nav class="space-y-1" id="sidebar-nav">
+                    <button id="btn-dashboard" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('dashboard')">
+                        <i class="fa-solid fa-chart-pie w-5"></i><span>Dashboard</span>
+                    </button>
+                    <button id="btn-courses" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('courses')">
+                        <i class="fa-solid fa-book w-5"></i><span>Courses</span>
+                    </button>
+                    <button id="btn-attendance" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('attendance')">
+                        <i class="fa-solid fa-check-circle w-5"></i><span>Attendance</span>
+                    </button>
+                    <button id="btn-timetable" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('timetable')">
+                        <i class="fa-solid fa-calendar-week w-5"></i><span>Timetable</span>
+                    </button>
+                    <button id="btn-assignments" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('assignments')">
+                        <i class="fa-solid fa-file-pen w-5"></i><span>Assignments</span>
+                    </button>
+                    <button id="btn-assessments" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('assessments')">
+                        <i class="fa-solid fa-laptop-code w-5"></i><span>Assessments</span>
+                    </button>
+                    <button id="btn-results" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('results')">
+                        <i class="fa-solid fa-square-poll-vertical w-5"></i><span>Results Matrix</span>
+                    </button>
+                    <button id="btn-certificates" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('certificates')">
+                        <i class="fa-solid fa-award w-5"></i><span>Certificates</span>
+                    </button>
+                    <button id="btn-calendar" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('calendar')">
+                        <i class="fa-solid fa-calendar-days w-5"></i><span>Academic Calendar</span>
+                    </button>
+                    <button id="btn-notifications" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white relative" onclick="showPage('notifications')">
+                        <i class="fa-solid fa-bell w-5"></i><span>Notifications</span>
+                        <span id="notif-badge" class="absolute right-4 top-3.5 bg-amber-500 text-slate-950 font-bold text-[10px] h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button id="btn-settings" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white" onclick="showPage('settings')">
+                        <i class="fa-solid fa-sliders w-5"></i><span>Settings</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div onclick="showPage('profile')" class="border-t border-slate-800/80 pt-4 flex items-center space-x-3 cursor-pointer hover:bg-slate-800/40 rounded-xl p-2 transition">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-red-500 to-red-400 flex items-center justify-center font-bold text-slate-950 uppercase">
+                    {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+                </div>
+                <div>
+                    <p class="text-sm font-semibold text-white">{{ request.user.get_full_name|default:request.user.username }}</p>
+                    <p class="text-xs text-slate-400">
+                        {% if student.batch_name %}
+                            Batch {{ student.batch_name }}
+                        {% else %}
+                            No Batch
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-screen overflow-y-auto p-4 md:p-6 lg:p-8">
+            <header class="flex justify-between items-center pb-6 border-b border-slate-800 mb-8 min-h-[4rem]">
+                <div>
+                    <h2 id="page-heading" class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white">University of Tech Titans Hub</h2>
+                    <p id="page-subheading" class="text-xs md:text-sm text-slate-400 mt-1">Real-time academic performance engine context.</p>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div id="clock" class="text-red-400 bg-slate-950/40 border border-slate-800/80 px-4 py-2 rounded-xl text-sm font-mono tracking-widest hidden sm:block">12:00:00 PM</div>
+                    <button onclick="toggleTheme()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition">
+                        <i id="theme-icon" class="fa-solid fa-sun text-lg"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="content" class="flex-1 space-y-6"></div>
+        </main>
+    </div>
+
+    <div id="calendar-day-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="glass max-w-md w-full rounded-2xl p-6 relative border border-slate-700">
+            <button onclick="closeDayModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex items-center space-x-3 mb-4 border-b border-slate-800 pb-3">
+                <i class="fa-solid fa-calendar-day text-2xl text-red-400"></i>
+                <div>
+                    <h3 id="modal-day-title" class="text-xl font-bold text-white">Day Schedule</h3>
+                    <p id="modal-day-subtitle" class="text-xs text-slate-400 font-mono"></p>
+                </div>
+            </div>
+            <div id="modal-day-body" class="space-y-4 max-h-80 overflow-y-auto pr-1"></div>
+            <div class="flex justify-end pt-4 border-t border-slate-800 mt-4">
+                <button onclick="closeDayModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm transition">Close Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notes-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="glass max-w-lg w-full rounded-2xl p-6 relative border border-slate-700">
+            <button onclick="closeNotesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg"><i class="fa-solid fa-xmark"></i></button>
+            <div class="flex items-center space-x-3 mb-4">
+                <i class="fa-solid fa-file-lines text-2xl text-red-400"></i>
+                <h3 id="modal-course-title" class="text-xl font-bold text-white">Course Notes</h3>
+            </div>
+            <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-4 max-h-60 overflow-y-auto mb-4">
+                <p id="modal-notes-content" class="text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeNotesModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm transition">Close Notes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentYear = 2026;
+        let currentMonth = 5; 
+
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        // --- NEW: FETCHED DJANGO QUIZZES DATA ---
+        const activeAssessments = [
+            {% for quiz in quizzes %}
+            {
+                id: {{ quiz.id }},
+                title: "{{ quiz.title|escapejs }}",
+                course: "{{ quiz.course.course_name|escapejs }}",
+                passing_score: {{ quiz.passing_score }},
+                url: "{% url 'take_quiz' quiz.id %}"
+            },
+            {% endfor %}
+        ];
+
+        const academicCourses = [
+            { id: "ML-401", name: "Machine Learning", faculty: "Dr. Arisara Na Ranong", progress: 84, icon: "fa-brain", morning_present: 16, morning_absent: 2, afternoon_present: 15, afternoon_absent: 2, notes: "Focus heavily on optimization pipelines for backpropagation. Key definitions: Gradient Descent variants (Stochastic, Batch, Mini-batch) and Loss landscapes. Review Regularization mechanics (L1/L2 penalties) ahead of midterms." },
+            { id: "DBMS-302", name: "Database Management System", faculty: "Prof. Vikram K. Dev", progress: 92, icon: "fa-database", morning_present: 20, morning_absent: 1, afternoon_present: 0, afternoon_absent: 0, notes: "Relational algebra query performance optimizations. Review 3NF vs BCNF matrix decompositions carefully. Index structures: ensure B+ Trees structural fan-out steps are memorized." },
+            { id: "AI-403", name: "Artificial Intelligence", faculty: "Dr. Evelyn Vance", progress: 71, icon: "fa-robot", morning_present: 12, morning_absent: 3, afternoon_present: 13, afternoon_absent: 2, notes: "Heuristic evaluation structures and Alpha-Beta minimax clipping bounds. Pay close attention to A* search admissibility criteria vs consistency criteria graphs." },
+            { id: "DSA-202", name: "Data Structures and Algorithms", faculty: "Dr. Amanda Ross", progress: 89, icon: "fa-code-branch", morning_present: 17, morning_absent: 1, afternoon_present: 15, afternoon_absent: 2, notes: "Balancing logic structures for AVL trees and multi-way B-Tree tree splitting frameworks. Understand amortized complexity metrics for dynamic allocation patterns." },
+            { id: "CPP-102", name: "C++ Programming", faculty: "Er. Nitin Sharma", progress: 95, icon: "fa-code", morning_present: 18, morning_absent: 0, afternoon_present: 16, afternoon_absent: 1, notes: "Memory pointers tracking layouts, object-oriented inheritance layouts, and virtual runtime tables. Review custom templates and STL allocation paradigms." },
+            { id: "OS-301", name: "Operating System", faculty: "Dr. Charles Osterman", progress: 78, icon: "fa-microchip", morning_present: 15, morning_absent: 2, afternoon_present: 14, afternoon_absent: 1, notes: "Process context switching models, multithreading synchronization hazards, and virtual memory paging faults. Review Bankers algorithm sequence checks for deadlock mitigation." }
+        ];
+
+        let enhancementCourses = [
+            { id: "SEC-PY", title: "Python Architecture & Scripting Core", category: "Python", completed: true, videoUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=400", duration: "14.5 Hours" },
+            { id: "SEC-FS", title: "Full Stack Advanced Development Suite", category: "Full stack development", completed: true, videoUrl: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=400", duration: "32 Hours" },
+            { id: "SEC-SF", title: "Snowflake Enterprise Cloud Data Warehouse", category: "Snowflake course", completed: false, videoUrl: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=400", duration: "18.2 Hours" }
+        ];
+
+        function getTotalPresent() { return academicCourses.reduce((sum, c) => sum + c.morning_present + c.afternoon_present, 0); }
+        function getTotalAbsent() { return academicCourses.reduce((sum, c) => sum + c.morning_absent + c.afternoon_absent, 0); }
+        function getOverallAttendancePercentage() {
+            const total = getTotalPresent() + getTotalAbsent();
+            return total > 0 ? Math.round((getTotalPresent() / total) * 100) : 0;
+        }
+
+        const operationalTimetable = {
+            "Monday": ["Machine Learning (ML-401)", "Artificial Intelligence (AI-403)", "Operating System (OS-301)", "C++ Programming (CPP-102)", "Data Structures and Algorithms (DSA-202)"],
+            "Tuesday": ["Database Management System (DBMS-302)", "Library Session", "Machine Learning (ML-401)", "Data Structures and Algorithms (DSA-202)", "Artificial Intelligence (AI-403)"],
+            "Wednesday": ["Operating System (OS-301)", "C++ Programming (CPP-102)", "Database Management System (DBMS-302)", "Library Session", "Machine Learning (ML-401)"],
+            "Thursday": ["Artificial Intelligence (AI-403)", "Data Structures and Algorithms (DSA-202)", "Library Session", "Operating System (OS-301)", "C++ Programming (CPP-102)"],
+            "Friday": ["Machine Learning (ML-401)", "Database Management System (DBMS-302)", "Artificial Intelligence (AI-403)", "Data Structures and Algorithms (DSA-202)", "Operating System (OS-301)"],
+            "Saturday": [], "Sunday": []
+        };
+
+        let assignmentLedger = [
+            { id: 1, topic: "Neural Networks Backpropagation Architecture", course: "Machine Learning", code: "ML-401", faculty: "Dr. Arisara Na Ranong", deadline: "June 18, 2026", status: "Action Required", selectedFile: null, plagiarism: null },
+            { id: 2, topic: "Relational Algebra Normalization & Matrix Models", course: "Database Management System", code: "DBMS-302", faculty: "Prof. Vikram K. Dev", deadline: "June 15, 2026", status: "Verified Submitted", selectedFile: "DBMS_Query_Schema.pdf", plagiarism: 4 },
+            { id: 3, topic: "Heuristic Search Alpha-Beta Minimax Implementation", course: "Artificial Intelligence", code: "AI-403", faculty: "Dr. Evelyn Vance", deadline: "June 22, 2026", status: "Action Required", selectedFile: null, plagiarism: null },
+            { id: 4, topic: "Balancing Metrics & Dynamic AVL Multi-Way Allocation", course: "Data Structures and Algorithms", code: "DSA-202", faculty: "Dr. Amanda Ross", deadline: "June 12, 2026", status: "Verified Submitted", selectedFile: "AVL_Tree_Framework.cpp", plagiarism: 8 },
+            { id: 5, topic: "Custom STL Paradigms & Custom Virtual Runtime Layouts", course: "C++ Programming", code: "CPP-102", faculty: "Er. Nitin Sharma", deadline: "June 20, 2026", status: "Action Required", selectedFile: null, plagiarism: null },
+            { id: 6, topic: "Process Context Switching & Paging Fault Mitigation", course: "Operating System", code: "OS-301", faculty: "Dr. Charles Osterman", deadline: "June 29, 2026", status: "Action Required", selectedFile: null, plagiarism: null }
+        ];
+
+        let activeAssignmentIdForUpload = null;
+        let selectedBrowserDirectory = 'documents';
+        
+        const virtualMockFiles = {
+            documents: ["ML_Final_Draft_v2.docx", "Database_Lab3_Script.sql", "AI_Heuristics_Paper.pdf", "OS_Paging_Report.docx"],
+            downloads: ["Module_4_Homework_Template.zip", "dsa_tree_split_logic.cpp", "cpp_inheritance_diagram.png"],
+            desktop: ["Unsaved_Code_Snippet.txt", "Wanderlust_Travel_Portal_Specs.docx"]
+        };
+
+        function updateNotificationBadge() {
+            const missingAssignments = assignmentLedger.filter(a => a.status === "Action Required").length;
+            const incompleteCerts = enhancementCourses.filter(c => !c.completed).length;
+            const pendingQuizzes = activeAssessments.length; // Count pending quizzes
+            const totalNotifications = missingAssignments + incompleteCerts + pendingQuizzes;
+            const badge = document.getElementById('notif-badge');
+            if (badge) {
+                badge.innerText = totalNotifications;
+                if (totalNotifications === 0) badge.classList.add('hidden');
+                else badge.classList.remove('hidden');
+            }
+        }
+
+        function playSECVideo(id, title) { alert(`▶️ Video Array Player triggered for: "${title}"`); }
+        function toggleSECCourseCompletion(id) {
+            const course = enhancementCourses.find(c => c.id === id);
+            if (course) {
+                course.completed = !course.completed;
+                updateNotificationBadge();
+                showPage('certificates'); 
+            }
+        }
+
+        function downloadSECCertificate(id, category) {
+            const course = enhancementCourses.find(c => c.id === id);
+            if (!course || !course.completed) { alert(`❌ Access Denied.`); return; }
+            alert(`📥 Compiling verified PDF stream...`);
+        }
+
+        function openUploadEnginePage(assignmentId) {
+            activeAssignmentIdForUpload = assignmentId;
+            selectedBrowserDirectory = 'documents';
+            showPage('file_browser_upload');
+        }
+
+        function selectMockFile(fileName) {
+            const asm = assignmentLedger.find(a => a.id === activeAssignmentIdForUpload);
+            if (asm) {
+                asm.selectedFile = fileName;
+                asm.plagiarism = Math.floor(Math.random() * 12); 
+                renderUploadInterface();
+            }
+        }
+
+        function triggerDirectoryShift(dir) { selectedBrowserDirectory = dir; renderUploadInterface(); }
+        function executeFinalSubmit(statusValue) {
+            const asm = assignmentLedger.find(a => a.id === activeAssignmentIdForUpload);
+            if (asm) {
+                if (!asm.selectedFile) { alert("Please select a file first."); return; }
+                asm.status = statusValue;
+                updateNotificationBadge();
+                showPage('assignments');
+            }
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            icon.className = document.documentElement.classList.contains('dark') ? "fa-solid fa-sun text-lg" : "fa-solid fa-moon text-lg";
+        }
+
+        function openNotesModal(index) {
+            const course = academicCourses[index];
+            document.getElementById('modal-course-title').innerText = `${course.name} - Study Notes`;
+            document.getElementById('modal-notes-content').innerText = course.notes;
+            document.getElementById('notes-modal').classList.remove('hidden');
+        }
+        function closeNotesModal() { document.getElementById('notes-modal').classList.add('hidden'); }
+        function closeDayModal() { document.getElementById('calendar-day-modal').classList.add('hidden'); }
+
+        function openDayModal(day, dayName, monthIndex, year) {
+            const monthName = monthNames[monthIndex];
+            const formattedQueryDate = `${monthName} ${day}, ${year}`;
+            document.getElementById('modal-day-title').innerText = `${dayName}, ${monthName} ${day}`;
+            document.getElementById('modal-day-subtitle').innerText = `Academic Blueprint Registry`;
+            const dayClasses = operationalTimetable[dayName] || [];
+            const dayAssignments = assignmentLedger.filter(a => a.deadline === formattedQueryDate);
+            let bodyHTML = '<div class="space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-blue-400 flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap"></i>Classes Schedule</h4>';
+            if (dayClasses.length === 0) {
+                bodyHTML += `<p class="text-xs text-slate-400 font-mono bg-slate-900/50 p-2.5 rounded-xl border border-slate-800">No core classes scheduled.</p>`;
+            } else {
+                dayClasses.forEach((cls, idx) => {
+                    let period = idx < 3 ? `Morning Period ${idx+1}` : `Afternoon Period ${idx-2}`;
+                    let badgeColor = idx < 3 ? 'text-blue-400 bg-blue-500/10' : 'text-amber-400 bg-amber-500/10';
+                    bodyHTML += `<div class="p-3 bg-slate-950/40 border border-slate-800 rounded-xl flex justify-between items-center"><div><p class="text-sm font-semibold text-white">${cls}</p><p class="text-[11px] text-slate-400 mt-0.5">${period}</p></div><span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded ${badgeColor}">${idx < 3 ? '10AM-1PM':'2PM-4PM'}</span></div>`;
+                });
+            }
+            bodyHTML += `</div><div class="space-y-2 mt-4"><h4 class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5"><i class="fa-solid fa-file-invoice"></i>Target Deadlines Matrix</h4>`;
+            if (dayAssignments.length === 0) {
+                bodyHTML += `<p class="text-xs text-slate-400 font-mono bg-slate-900/50 p-2.5 rounded-xl border border-slate-800">Clear timeline workspace.</p>`;
+            } else {
+                dayAssignments.forEach(asm => {
+                    const isDone = asm.status === "Verified Submitted";
+                    bodyHTML += `<div class="p-3 bg-slate-950/40 border ${isDone ? 'border-emerald-500/30 bg-emerald-950/5':'border-amber-500/30 bg-amber-950/5'} rounded-xl"><div class="flex justify-between items-start gap-2"><div><span class="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-slate-800 text-red-400 rounded border border-slate-700">${asm.code}</span><p class="text-xs font-bold text-white mt-1">${asm.topic}</p></div><span class="text-[9px] font-mono font-bold shrink-0 px-2 py-0.5 rounded-full ${isDone ? 'bg-emerald-500/10 text-emerald-400':'bg-amber-500/10 text-amber-400'}">${asm.status}</span></div></div>`;
+                });
+            }
+            bodyHTML += `</div>`;
+            document.getElementById('modal-day-body').innerHTML = bodyHTML;
+            document.getElementById('calendar-day-modal').classList.remove('hidden');
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            else if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            renderCalendarView();
+        }
+
+        function renderCalendarView() {
+            const container = document.getElementById('content');
+            if (!container || document.getElementById('page-heading').innerText !== "Calendar") return;
+            const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            const totalDaysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const prevMonthTotalDays = new Date(currentYear, currentMonth, 0).getDate();
+            const weekDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            let calendarGridHTML = '';
+            for (let i = firstDayIndex; i > 0; i--) {
+                calendarGridHTML += `<div class="p-3 min-h-[90px] opacity-25 bg-slate-950/20 border border-slate-900/40 rounded-xl text-xs font-mono text-slate-500 select-none">${prevMonthTotalDays - i + 1}</div>`;
+            }
+            for (let day = 1; day <= totalDaysInMonth; day++) {
+                const trackingDate = new Date(currentYear, currentMonth, day);
+                const dayNameString = weekDays[trackingDate.getDay()];
+                const currentFormattedDeadlineStr = `${monthNames[currentMonth]} ${day}, ${currentYear}`;
+                const dailyDeadlines = assignmentLedger.filter(a => a.deadline === currentFormattedDeadlineStr);
+                const standardClasses = operationalTimetable[dayNameString] || [];
+                let dot = '';
+                if (dailyDeadlines.length > 0) {
+                    dot = dailyDeadlines.every(a => a.status === "Verified Submitted") 
+                        ? `<span class="h-2 w-2 rounded-full bg-emerald-400"></span>` 
+                        : `<span class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>`;
+                }
+                calendarGridHTML += `<div onclick="openDayModal(${day}, '${dayNameString}', ${currentMonth}, ${currentYear})" class="p-3 min-h-[95px] glass hover:bg-slate-800/40 hover:border-slate-600 border border-slate-800/80 rounded-xl flex flex-col justify-between transition cursor-pointer group"><div class="flex justify-between items-center w-full"><span class="text-sm font-bold font-mono text-slate-300 group-hover:text-red-400 transition">${day}</span>${dot}</div><div class="space-y-1 mt-2 text-left w-full">${standardClasses.length > 0 ? `<p class="text-[10px] text-blue-400 truncate font-medium"><i class="fa-solid fa-graduation-cap mr-1"></i>${standardClasses.length} Lectures</p>` : ''}${dailyDeadlines.length > 0 ? `<p class="text-[10px] text-rose-400 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${dailyDeadlines.length} Tasks</p>` : ''}</div></div>`;
+            }
+            container.innerHTML = `<div class="glass p-6 rounded-2xl max-w-4xl mx-auto shadow-2xl border border-slate-800/80"><div class="flex flex-col sm:flex-row items-center justify-between border-b border-slate-800 pb-5 mb-6 gap-4"><div><h3 class="text-2xl font-extrabold text-white tracking-wide flex items-center gap-2"><i class="fa-solid fa-calendar text-red-400"></i><span>${monthNames[currentMonth]} ${currentYear}</span></h3><p class="text-xs text-slate-400 mt-0.5">Academic timeline routing mapping grid schemas.</p></div><div class="flex items-center space-x-2 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800"><button onclick="changeMonth(-1)" class="w-9 h-9 flex items-center justify-center bg-slate-900 border border-slate-800 rounded-lg"><i class="fa-solid fa-angle-left"></i></button><button onclick="currentYear=2026; currentMonth=5; renderCalendarView();" class="px-3 py-1 text-xs font-mono font-bold bg-red-600/10 text-red-400 border border-red-500/20 rounded-md">Reset June</button><button onclick="changeMonth(1)" class="w-9 h-9 flex items-center justify-center bg-slate-900 border border-slate-800 rounded-lg"><i class="fa-solid fa-angle-right"></i></button></div></div><div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold uppercase tracking-wider text-slate-400 font-mono"><div class="py-2 bg-slate-950/20 rounded-md">Sun</div><div class="py-2 bg-slate-950/20 rounded-md">Mon</div><div class="py-2 bg-slate-950/20 rounded-md">Tue</div><div class="py-2 bg-slate-950/20 rounded-md">Wed</div><div class="py-2 bg-slate-950/20 rounded-md">Thu</div><div class="py-2 bg-slate-950/20 rounded-md">Fri</div><div class="py-2 bg-slate-950/20 rounded-md">Sat</div></div><div class="grid grid-cols-7 gap-2 text-center">${calendarGridHTML}</div></div>`;
+        }
+
+        function dashboardHTML() {
+            return `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div onclick="showPage('courses')" class="glass p-5 rounded-2xl flex items-center space-x-4 cursor-pointer hover:bg-slate-800/40 transition duration-150 group">
+                    <div class="p-3 bg-red-500/10 text-red-400 rounded-xl group-hover:bg-red-500 group-hover:text-slate-950 transition duration-200"><i class="fa-solid fa-book-bookmark text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-2xl font-bold">{{ courses_count|default:0 }} Courses</h3>
+                        <p class="text-xs text-slate-400">Registered</p>
+                    </div>
+                </div>
+                
+                <div onclick="showPage('attendance')" class="glass p-5 rounded-2xl flex items-center space-x-4 cursor-pointer hover:bg-slate-800/40 transition duration-150 group">
+                    <div class="p-3 bg-red-500/10 text-red-400 rounded-xl group-hover:bg-red-500 group-hover:text-slate-950 transition duration-200"><i class="fa-solid fa-check-circle text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-2xl font-bold">{{ attendance_percentage|default:0 }}%</h3>
+                        <p class="text-xs text-slate-400">Overall Attendance</p>
+                    </div>
+                </div>
+                
+                <div onclick="showPage('results')" class="glass p-5 rounded-2xl flex items-center space-x-4 cursor-pointer hover:bg-slate-800/40 transition duration-150 group">
+                    <div class="p-3 bg-red-500/10 text-red-400 rounded-xl group-hover:bg-red-500 group-hover:text-slate-950 transition duration-200"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-2xl font-bold">{{ student.cgpa|default:"0.00" }} CGPA</h3>
+                        <p class="text-xs text-slate-400">Current Semester</p>
+                    </div>
+                </div>
+                
+                <div onclick="showPage('assessments')" class="glass p-5 rounded-2xl flex items-center space-x-4 cursor-pointer hover:bg-slate-800/40 transition duration-150 group">
+                    <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl group-hover:bg-blue-500 group-hover:text-slate-950 transition duration-200"><i class="fa-solid fa-laptop-code text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-2xl font-bold">${activeAssessments.length} Quizzes</h3>
+                        <p class="text-xs text-slate-400">Pending Assessments</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-red-950/20 to-slate-900 mt-5">
+                <h3 class="text-2xl font-bold text-white flex items-center space-x-2">
+                    <span>Welcome Back, {{ request.user.first_name|default:request.user.username }}!</span> 
+                    <span class="animate-bounce">👋</span>
+                </h3>
+                <p class="text-slate-400 mt-2 max-w-2xl">Your active engineering architectures are execution-ready. Review your Machine Learning pipelines, finalize outstanding DSA modules, and align tracking thresholds.</p>
+                <div class="mt-4 flex space-x-3">
+                    <button onclick="showPage('courses')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition">Resume Modules</button>
+                    <button onclick="showPage('timetable')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm border border-slate-700 transition">View Timetable</button>
+                </div>
+            </div>`;
+        }
+
+        function renderUploadInterface() {
+            const c = document.getElementById('content');
+            const asm = assignmentLedger.find(a => a.id === activeAssignmentIdForUpload);
+            if (!asm) return;
+            let fileListHTML = '';
+            virtualMockFiles[selectedBrowserDirectory].forEach(file => {
+                const isCurrent = asm.selectedFile === file;
+                fileListHTML += `<div onclick="selectMockFile('${file}')" class="p-3 mb-2 rounded-xl border border-slate-800/80 cursor-pointer flex items-center justify-between transition ${isCurrent ? 'bg-red-500/10 border-red-500 text-white font-semibold' : 'bg-slate-900/20 hover:bg-slate-800/40 text-slate-300'}"><div class="flex items-center space-x-3"><i class="fa-solid fa-file-invoice text-sm ${isCurrent ? 'text-red-400' : 'text-slate-400'}"></i><span class="text-xs font-mono">${file}</span></div>${isCurrent ? '<i class="fa-solid fa-circle-check text-red-400"></i>' : ''}</div>`;
+            });
+            let plagiarismWidget = '';
+            if (asm.selectedFile && asm.plagiarism !== null) {
+                plagiarismWidget = `<div class="mt-4 p-4 bg-slate-900/60 border border-slate-800 rounded-xl"><div class="flex justify-between items-center mb-1.5"><span class="text-xs font-semibold text-slate-300">Integrity Scanning Matrix</span><span class="text-xs font-mono font-bold text-emerald-400">${asm.plagiarism}% Match</span></div><div class="w-full bg-slate-800 h-1.5 rounded-full mb-1"><div class="h-1.5 rounded-full bg-emerald-500" style="width: ${asm.plagiarism}%"></div></div></div>`;
+            }
+            c.innerHTML = `<div class="glass p-6 rounded-2xl border border-slate-800/80 max-w-4xl"><div class="border-b border-slate-800 pb-4 mb-6"><span class="text-xs font-mono bg-red-400/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded">${asm.code}</span><h3 class="text-2xl font-bold text-white mt-2">${asm.topic}</h3></div><div class="grid grid-cols-1 md:grid-cols-12 gap-6"><div class="md:col-span-4 space-y-1 bg-slate-950/40 p-3 rounded-xl h-fit"><button onclick="triggerDirectoryShift('documents')" class="w-full text-left text-xs px-3 py-2.5 rounded-lg flex items-center space-x-2.5 ${selectedBrowserDirectory === 'documents' ? 'bg-slate-800 text-white':'text-slate-400'}"><i class="fa-solid fa-folder text-blue-400"></i><span>Documents</span></button><button onclick="triggerDirectoryShift('downloads')" class="w-full text-left text-xs px-3 py-2.5 rounded-lg flex items-center space-x-2.5 ${selectedBrowserDirectory === 'downloads' ? 'bg-slate-800 text-white':'text-slate-400'}"><i class="fa-solid fa-folder text-amber-400"></i><span>Downloads</span></button></div><div class="md:col-span-8 flex flex-col justify-between"><div><div class="border-2 border-dashed border-slate-800 rounded-xl p-6 text-center">${asm.selectedFile ? `<div class="px-4 py-1.5 bg-red-500/10 border border-red-500/30 rounded-lg text-xs text-white">${asm.selectedFile}</div>` : '<p class="text-xs text-slate-200">Select a mock item below</p>'}</div>${plagiarismWidget}<div class="mt-4 bg-slate-950/40 p-3 rounded-xl">${fileListHTML}</div></div><div class="mt-6 flex items-center justify-end space-x-3"><button onclick="showPage('assignments')" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs rounded-xl">Cancel</button><button onclick="executeFinalSubmit('Verified Submitted')" class="px-5 py-2 bg-red-600 text-white text-xs font-bold rounded-xl shadow-lg">Submit Asset</button></div></div></div></div>`;
+        }
+
+        // --- NEW: ASSESSMENTS VIEW RENDERING ---
+        function renderAssessmentsView(c) {
+            let HTML = `<div class="max-w-5xl mx-auto space-y-4">`;
+
+            if (activeAssessments.length === 0) {
+                HTML += `
+                <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 max-w-2xl mx-auto mt-8">
+                    <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                        <i class="fa-solid fa-laptop-code text-xl text-slate-500"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">No Pending Assessments</h4>
+                    <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">There are currently no active quizzes or examinations for your enrolled courses.</p>
+                </div>`;
+            } else {
+                HTML += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+                activeAssessments.forEach(quiz => {
+                    HTML += `
+                    <div class="glass p-6 rounded-2xl border border-slate-800/60 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] font-bold text-red-400 bg-red-400/10 px-2.5 py-1 rounded-lg uppercase">Live Quiz</span>
+                                <i class="fa-solid fa-clock text-slate-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-slate-500 uppercase tracking-wider">${quiz.course}</h4>
+                                <h4 class="text-xl font-bold text-white mt-0.5">${quiz.title}</h4>
+                            </div>
+                            <div class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+                                <span>Passing Threshold:</span>
+                                <span class="text-emerald-400 font-bold">${quiz.passing_score}%</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800/40">
+                            <a href="${quiz.url}" class="w-full block text-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-xl transition shadow-lg">
+                                Start Assessment
+                            </a>
+                        </div>
+                    </div>`;
+                });
+                HTML += `</div>`;
+            }
+
+            HTML += `</div>`;
+            c.innerHTML = HTML;
+        }
+
+        function showPage(page) {
+            const c = document.getElementById('content');
+            const heading = document.getElementById('page-heading');
+            const subheading = document.getElementById('page-subheading');
+
+            document.querySelectorAll('#sidebar-nav button').forEach(btn => {
+                btn.className = "sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/60 hover:text-white relative";
+            });
+            const activeBtn = document.getElementById(`btn-${page === 'file_browser_upload' ? 'assignments' : page}`);
+            if (activeBtn) activeBtn.className = "sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-red-600 text-white font-bold shadow-lg";
+
+            heading.innerText = page.charAt(0).toUpperCase() + page.slice(1);
+            subheading.innerText = `University of TechTitans student portal ${page} tracking metrics maps.`;
+
+            if (page === 'dashboard') { heading.innerText = "LMS Learning Hub"; c.innerHTML = dashboardHTML(); }
+            
+            else if (page === 'courses') {
+                const hasRegisteredCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+
+                let HTML = `
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <div class="flex space-x-2 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800/80 w-fit">
+                        <button id="tab-enrolled" onclick="switchCourseTab('enrolled')" class="px-4 py-2 text-xs font-bold rounded-lg transition bg-red-600 text-white shadow">
+                            Enrolled
+                        </button>
+                        <button id="tab-discover" onclick="switchCourseTab('discover')" class="px-4 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white">
+                            Discover New
+                        </button>
+                    </div>
+
+                    <div id="panel-enrolled" class="course-panel space-y-4">`;
+                        
+                        if (!hasRegisteredCourses) {
+                            HTML += `
+                            <div class="glass p-10 text-center rounded-2xl border border-slate-800/60">
+                                <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                                    <i class="fa-solid fa-book-open text-xl text-slate-500"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white">No Registered Courses</h4>
+                                <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">You haven't enrolled in any core subjects for this academic semester yet.</p>
+                                <button onclick="switchCourseTab('discover')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700/50">
+                                    Discover New Courses
+                                </button>
+                            </div>`;
+                        } else {
+                            HTML += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+                            academicCourses.forEach((course, index) => {
+                                HTML += `
+                                <div class="glass p-6 rounded-2xl border border-slate-800/60 flex flex-col justify-between">
+                                    <div class="space-y-4">
+                                        <div class="flex justify-between items-start">
+                                            <span class="text-xs font-bold text-red-400 bg-red-400/10 px-2.5 py-1 rounded-lg">${course.id}</span>
+                                            <i class="fa-solid ${course.icon} text-xl text-slate-400"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs text-slate-500 uppercase tracking-wider">Course Name</h4>
+                                            <h4 class="text-xl font-bold text-white mt-0.5">${course.name}</h4>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs text-slate-500 uppercase tracking-wider">Course Faculty</h4>
+                                            <p class="text-sm text-slate-300 font-medium mt-0.5">${course.faculty}</p>
+                                        </div>
+                                        <button onclick="openNotesModal(${index})" class="flex items-center space-x-2 text-xs bg-slate-800/80 text-red-400 px-3 py-2 rounded-xl border border-slate-700/50">
+                                            <i class="fa-solid fa-file-waveform"></i><span>View Notes Module</span>
+                                        </button>
+                                    </div>
+                                    <div class="mt-6 pt-4 border-t border-slate-800/40">
+                                        <div class="flex justify-between items-center mb-1.5">
+                                            <h4 class="text-xs text-slate-500 uppercase tracking-wider">Course Progress</h4>
+                                            <span class="text-xs font-mono text-red-400">${course.progress}%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-2 rounded-full">
+                                            <div class="bg-gradient-to-r from-red-500 to-red-400 h-2 rounded-full" style="width: ${course.progress}%"></div>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            });
+                            HTML += `</div>`;
+                        }
+
+                    HTML += `
+                    </div>
+
+                    <div id="panel-discover" class="course-panel hidden space-y-4">
+                        <div class="glass p-10 text-center rounded-2xl border border-slate-800/60">
+                            <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                                <i class="fa-solid fa-compass text-xl text-red-400"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">Course Catalog Engine</h4>
+                            <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Available elective configurations, industry specializations, and curriculum models will populate inside this context block template dynamically.</p>
+                        </div>
+                    </div>
+
+                </div>`;
+                
+                c.innerHTML = HTML;
+            }
+            else if (page === 'attendance') {
+                const hasCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+                const overallPct = parseInt("{{ attendance_percentage|default:0 }}");
+                const presentUnits = parseInt("{{ present_count|default:0 }}");
+                const absentUnits = parseInt("{{ absent_count|default:0 }}");
+
+                let HTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-4">Metrics Hub</h3>
+                            <div class="space-y-4 font-mono">
+                                <div class="flex justify-between items-center p-3 bg-slate-900/60 rounded-xl">
+                                    <span>Overall Score:</span>
+                                    <span class="text-xl font-extrabold text-red-400">${overallPct}%</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 bg-slate-900/60 rounded-xl">
+                                    <span>Present Units:</span>
+                                    <span class="text-emerald-400">${presentUnits} Classes</span>
+                                </div>
+                                <div class="flex justify-between items-center p-3 bg-slate-900/60 rounded-xl">
+                                    <span>Absent Units:</span>
+                                    <span class="text-rose-400">${absentUnits} Classes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass p-6 rounded-2xl lg:col-span-2">
+                        <h3 class="text-lg font-bold text-white mb-1">Analytical Logging Sequence</h3>
+                        <p class="text-xs text-slate-400 mb-4">Tracking metrics curve graph alignment vectors.</p>
+                        <div class="w-full h-40 bg-slate-950/40 rounded-xl border border-slate-800/60 p-2 relative flex items-end">
+                            <svg class="absolute inset-0 w-full h-full p-4" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M 0 95 Q 25 ${hasCourses ? 70 : 95}, 50 ${hasCourses ? 55 : 95} T 100 ${100 - overallPct}" 
+                                      fill="none" stroke="#f87171" stroke-width="2.5" />
+                            </svg>
+                            <div class="w-full flex justify-between text-[10px] text-slate-400 font-mono px-2 z-10">
+                                <span>Phase 1</span><span>Phase 2</span><span>Phase 3</span><span>Phase 4</span><span>Current</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+                if (!hasCourses) {
+                    HTML += `
+                    <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 mt-6 max-w-2xl mx-auto">
+                        <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                            <i class="fa-solid fa-calendar-minus text-xl text-slate-500"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">No Session Tracks Available</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Attendance logs and performance schedules will generate here dynamically after completing your curriculum configurations.</p>
+                        <button onclick="showPage('courses')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700 transition">
+                            Go to Course Enrollment
+                        </button>
+                    </div>`;
+                } else {
+                    HTML += `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="glass p-6 rounded-2xl border border-slate-800/80">
+                            <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider text-blue-400">Morning Session Attendance</h3>
+                            <div class="space-y-4">`;
+                                academicCourses.forEach(course => {
+                                    let total = course.morning_present + course.morning_absent;
+                                    let pct = total > 0 ? Math.round((course.morning_present / total) * 100) : 0;
+                                    HTML += `
+                                    <div class="p-4 bg-slate-900/40 border border-slate-800/60 rounded-xl">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <p class="text-sm font-bold text-white">${course.name}</p>
+                                            <span class="text-sm font-mono text-blue-400">${pct}%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full mb-2">
+                                            <div class="bg-blue-500 h-1.5 rounded-full" style="width: ${pct}%"></div>
+                                        </div>
+                                        <p class="text-[11px] font-mono text-slate-400 flex justify-between">
+                                            <span>Attended: <b class="text-emerald-400">${course.morning_present}</b></span>
+                                            <span>Missed: <b class="text-rose-400">${course.morning_absent}</b></span>
+                                        </p>
+                                    </div>`;
+                                });
+                            HTML += `
+                            </div>
+                        </div>
+
+                        <div class="glass p-6 rounded-2xl border border-slate-800/80">
+                            <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-wider text-amber-400">Afternoon Session Attendance</h3>
+                            <div class="space-y-4">`;
+                                academicCourses.forEach(course => {
+                                    let total = course.afternoon_present + course.afternoon_absent;
+                                    let pct = total > 0 ? Math.round((course.afternoon_present / total) * 100) : 0;
+                                    HTML += `
+                                    <div class="p-4 bg-slate-900/40 border border-slate-800/60 rounded-xl">
+                                        <div class="flex justify-between items-start mb-2">
+                                            <p class="text-sm font-bold text-white">${course.name}</p>
+                                            <span class="text-sm font-mono text-amber-400">${pct}%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 h-1.5 rounded-full mb-2">
+                                            <div class="bg-amber-500 h-1.5 rounded-full" style="width: ${pct}%"></div>
+                                        </div>
+                                        <p class="text-[11px] font-mono text-slate-400 flex justify-between">
+                                            <span>Attended: <b class="text-emerald-400">${course.afternoon_present}</b></span>
+                                            <span>Missed: <b class="text-rose-400">${course.afternoon_absent}</b></span>
+                                        </p>
+                                    </div>`;
+                                });
+                            HTML += `
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                c.innerHTML = HTML;
+            }
+            else if (page === 'timetable') { renderTimetable(c); }
+            else if (page === 'assessments') { renderAssessmentsView(c); }
+            else if (page === 'assignments') {
+                const hasCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+                let HTML = `<div class="max-w-5xl mx-auto space-y-4">`;
+
+                if (!hasCourses) {
+                    HTML += `
+                    <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 max-w-2xl mx-auto">
+                        <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                            <i class="fa-solid fa-file-signature text-xl text-slate-500"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">No Assignments Found</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">There are no academic evaluations, lab tasks, or milestone matrices to track since you haven't enrolled in courses yet.</p>
+                        <button onclick="showPage('courses')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700 transition">
+                            Explore Available Courses
+                        </button>
+                    </div>`;
+                } else {
+                    assignmentLedger.forEach(item => {
+                        const isSubmitted = item.status === "Verified Submitted";
+                        HTML += `
+                        <div class="glass p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between border-l-4 ${isSubmitted ? 'border-l-green-500' : 'border-l-amber-500'}">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-mono font-bold bg-slate-800 text-red-400 px-2 py-0.5 rounded border border-slate-700">${item.code}</span>
+                                    <h4 class="font-bold text-white text-base">${item.topic}</h4>
+                                </div>
+                                <div class="flex flex-wrap gap-x-4 text-xs text-slate-400">
+                                    <p>Faculty: <span class="text-slate-300">${item.faculty}</span></p>
+                                    <p>Deadline: <span class="text-rose-400 font-mono">${item.deadline}</span></p>
+                                </div>
+                                ${item.selectedFile ? `
+                                <div class="text-xs bg-slate-950/30 w-fit px-2.5 py-1 rounded-lg border border-slate-800/80 mt-1">
+                                    <i class="fa-solid fa-paperclip text-slate-500 mr-1"></i>
+                                    <span class="font-mono text-slate-300">${item.selectedFile}</span>
+                                </div>`:''}
+                            </div>
+                            <div class="mt-4 sm:mt-0 flex items-center space-x-3">
+                                <button onclick="openUploadEnginePage(${item.id})" class="text-xs ${isSubmitted ? 'text-green-400 bg-green-500/10' : 'text-amber-400 bg-amber-500/10'} px-3 py-1 rounded-full font-semibold">
+                                    ${item.status}
+                                </button>
+                                <button onclick="openUploadEnginePage(${item.id})" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-xl transition">
+                                    ${isSubmitted ? 'Resubmit' : 'Submit'}
+                                </button>
+                            </div>
+                        </div>`;
+                    });
+                }
+
+                HTML += `</div>`;
+                c.innerHTML = HTML;
+            }
+            else if (page === 'file_browser_upload') { renderUploadInterface(); }
+            else if (page === 'results') {
+                const hasCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+                const currentCGPA = "{{ student.cgpa|default:'0.00' }}";
+                let HTML = ``;
+
+                if (!hasCourses) {
+                    HTML = `
+                    <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 max-w-2xl mx-auto mt-8">
+                        <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                            <i class="fa-solid fa-square-poll-vertical text-xl text-slate-500"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Academic Ledger Clear</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Continuous internal marks assessment data, semester credit distribution matrices, and CGPA standings will generate automatically once course verification updates.</p>
+                        <button onclick="showPage('courses')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700 transition">
+                            Browse Available Catalog
+                        </button>
+                    </div>`;
+                } else {
+                    HTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+                        <div class="glass p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-slate-400">Current CGPA</span>
+                            <div class="flex items-baseline space-x-2 mt-2">
+                                <span class="text-3xl font-extrabold text-red-400">${currentCGPA}</span>
+                            </div>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-slate-400">Total Credits</span>
+                            <div class="flex items-baseline space-x-2 mt-2">
+                                <span class="text-3xl font-extrabold text-emerald-400">${academicCourses.length * 4} / ${academicCourses.length * 4}</span>
+                            </div>
+                        </div>
+                        <div class="glass p-5 rounded-xl border border-slate-800 flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-slate-400">Standing</span>
+                            <div class="text-sm font-bold text-blue-400 mt-2">
+                                ${parseFloat(currentCGPA) >= 8.5 ? 'FIRST CLASS EXEMPLAR' : (parseFloat(currentCGPA) >= 6.5 ? 'FIRST CLASS' : 'PASS CREDIT STANDING')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-2xl border border-slate-800/80 overflow-hidden">
+                        <div class="p-5 border-b border-slate-800 bg-slate-950/20 flex justify-between">
+                            <h3 class="text-lg font-bold text-white">Continuous Assessment Performance</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[700px]">
+                                <thead>
+                                    <tr class="bg-slate-950/60 text-xs text-slate-400 border-b border-slate-800">
+                                        <th class="px-6 py-4">Course Identity</th>
+                                        <th class="px-6 py-4">Progress</th>
+                                        <th class="px-6 py-4 text-center">Grade</th>
+                                        <th class="px-6 py-4 text-right">Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm divide-y divide-slate-800/40">`;
+                                
+                                academicCourses.forEach(course => {
+                                    let marks = Math.round((course.progress * 0.1) + 81);
+                                    let letter = marks >= 90 ? 'O' : (marks >= 85 ? 'A+' : 'A');
+                                    let color = marks >= 90 ? 'text-emerald-400' : 'text-blue-400';
+                                    
+                                    HTML += `
+                                    <tr>
+                                        <td class="px-6 py-4">
+                                            <p class="font-semibold text-white">${course.name}</p>
+                                            <p class="text-[11px] text-slate-400 font-mono">${course.id}</p>
+                                        </td>
+                                        <td class="px-6 py-4"><span class="text-xs font-mono">${course.progress}%</span></td>
+                                        <td class="px-6 py-4 text-center"><span class="px-2 py-0.5 font-bold ${color}">${letter}</span></td>
+                                        <td class="px-6 py-4 text-right font-bold text-red-400">${marks} <span class="text-[10px] text-slate-500">/ 100</span></td>
+                                    </tr>`;
+                                });
+                                
+                                HTML += `
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>`;
+                }
+
+                c.innerHTML = HTML;
+            }
+            else if (page === 'certificates') {
+                const hasCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+                let HTML = ``;
+
+                if (!hasCourses) {
+                    HTML = `
+                    <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 max-w-2xl mx-auto mt-8">
+                        <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                            <i class="fa-solid fa-award text-xl text-slate-500"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Enhancement Tracks Locked</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Professional skill specializations, architecture streaming portals, and PDF certificate compilation credentials unlock automatically following base domain enrollment.</p>
+                        <button onclick="showPage('courses')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700 transition">
+                            Verify Academic Core
+                        </button>
+                    </div>`;
+                } else {
+                    HTML = `<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">`;
+                    enhancementCourses.forEach(course => {
+                        HTML += `
+                        <div class="glass p-5 rounded-2xl border border-slate-800/60 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-bold text-red-400 bg-red-400/10 px-2.5 py-1 rounded-md uppercase">${course.category}</span>
+                                    <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${course.duration}</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white leading-snug">${course.title}</h3>
+                                <div class="relative rounded-xl overflow-hidden h-40 bg-cover bg-center group" style="background-image: url('${course.videoUrl}');">
+                                    <div class="absolute inset-0 bg-slate-950/50 flex items-center justify-center">
+                                        <button onclick="playSECVideo('${course.id}', '${course.title}')" class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-lg transform group-hover:scale-110 transition">
+                                            <i class="fa-solid fa-play ml-0.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-xs font-bold">
+                                    <span class="text-slate-400">Status:</span>
+                                    <span class="${course.completed ? 'text-emerald-400' : 'text-amber-400'}">${course.completed ? 'Verified Complete' : 'In Progress'}</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-800/80 space-y-2">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="playSECVideo('${course.id}', '${course.title}')" class="py-2 bg-slate-800 text-slate-200 text-xs rounded-xl hover:bg-slate-700 transition">Watch</button>
+                                    <button onclick="toggleSECCourseCompletion('${course.id}')" class="py-2 text-xs rounded-xl border border-slate-700 hover:bg-slate-800/40 text-slate-300 transition">${course.completed ? 'Completed' : 'Mark Done'}</button>
+                                </div>
+                                <button onclick="downloadSECCertificate('${course.id}', '${course.category}')" class="w-full py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-xl transition shadow-lg">Download PDF Certificate</button>
+                            </div>
+                        </div>`;
+                    });
+                    HTML += `</div>`;
+                }
+
+                c.innerHTML = HTML;
+            }
+            else if (page === 'calendar') { renderCalendarView(); }
+            else if (page === 'notifications') {
+                const hasCourses = parseInt("{{ courses_count|default:0 }}") > 0;
+                let HTML = `<div class="max-w-4xl mx-auto space-y-4">`;
+
+                if (!hasCourses) {
+                    HTML += `
+                    <div class="glass p-10 text-center rounded-2xl border border-slate-800/60 max-w-2xl mx-auto mt-8">
+                        <div class="w-16 h-16 bg-slate-900/80 rounded-full flex items-center justify-center mx-auto mb-4 border border-slate-800">
+                            <i class="fa-solid fa-bell-slash text-xl text-slate-500"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">System Logs Clear</h4>
+                        <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">You have no active alerts, pending assignments, or curriculum updates right now. Notifications will appear here as your semester gets underway.</p>
+                        <button onclick="showPage('courses')" class="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-red-400 font-semibold text-xs rounded-xl border border-slate-700 transition">
+                            Go to Course Enrollment
+                        </button>
+                    </div>`;
+                } else {
+                    const missingAssignments = assignmentLedger.filter(a => a.status === "Action Required");
+                    const incompleteCerts = enhancementCourses.filter(c => !c.completed);
+                    
+                    if (missingAssignments.length === 0 && incompleteCerts.length === 0 && activeAssessments.length === 0) {
+                        HTML += `<div class="glass p-8 text-center rounded-2xl"><h4 class="text-xl font-bold text-white">All caught up! No urgent alerts.</h4></div>`;
+                    } else {
+                        missingAssignments.forEach(asm => {
+                            HTML += `
+                            <div class="glass p-5 rounded-2xl border-l-4 border-l-amber-500 flex items-start justify-between gap-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-3 bg-amber-500/10 text-amber-400 rounded-xl">
+                                        <i class="fa-solid fa-file-circle-exclamation text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Pending Assignment</span>
+                                        <h4 class="font-bold text-white text-lg mt-1">${asm.topic}</h4>
+                                        <p class="text-xs text-rose-400 font-mono mt-1">Deadline: ${asm.deadline}</p>
+                                    </div>
+                                </div>
+                                <button onclick="openUploadEnginePage(${asm.id})" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl border border-slate-700 transition shrink-0">
+                                    Upload
+                                </button>
+                            </div>`;
+                        });
+                        
+                        incompleteCerts.forEach(cert => {
+                            HTML += `
+                            <div class="glass p-5 rounded-2xl border-l-4 border-l-red-400 flex items-start justify-between gap-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-3 bg-red-400/10 text-red-400 rounded-xl">
+                                        <i class="fa-solid fa-award text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] text-red-400 font-bold uppercase tracking-wider">Pending Certification Track</span>
+                                        <h4 class="font-bold text-white text-lg mt-1">${cert.title}</h4>
+                                        <p class="text-xs text-slate-400 mt-0.5">Category: ${cert.category}</p>
+                                    </div>
+                                </div>
+                                <button onclick="showPage('certificates')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shrink-0">
+                                    Open Track
+                                </button>
+                            </div>`;
+                        });
+
+                        activeAssessments.forEach(quiz => {
+                            HTML += `
+                            <div class="glass p-5 rounded-2xl border-l-4 border-l-blue-400 flex items-start justify-between gap-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="p-3 bg-blue-400/10 text-blue-400 rounded-xl">
+                                        <i class="fa-solid fa-laptop-code text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] text-blue-400 font-bold uppercase tracking-wider">Live Examination Active</span>
+                                        <h4 class="font-bold text-white text-lg mt-1">${quiz.title}</h4>
+                                        <p class="text-xs text-slate-400 mt-0.5">Course: ${quiz.course}</p>
+                                    </div>
+                                </div>
+                                <a href="${quiz.url}" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shrink-0">
+                                    Start Quiz
+                                </a>
+                            </div>`;
+                        });
+                    }
+                }
+
+                HTML += `</div>`;
+                c.innerHTML = HTML;
+            }
+            else if (page === 'settings') { renderSettingsView(c); }
+            else if (page === 'profile') { renderProfileView(c); }
+        }
+
+        function switchCourseTab(target) {
+            document.querySelectorAll('.course-panel').forEach(panel => panel.classList.add('hidden'));
+            
+            const btnEnrolled = document.getElementById('tab-enrolled');
+            const btnDiscover = document.getElementById('tab-discover');
+            
+            if (btnEnrolled && btnDiscover) {
+                btnEnrolled.className = "px-4 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+                btnDiscover.className = "px-4 py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white";
+            }
+
+            if (target === 'enrolled') {
+                const targetPanel = document.getElementById('panel-enrolled');
+                if (targetPanel) targetPanel.classList.remove('hidden');
+                if (btnEnrolled) btnEnrolled.className = "px-4 py-2 text-xs font-bold rounded-lg transition bg-red-600 text-white shadow";
+            } else if (target === 'discover') {
+                const targetPanel = document.getElementById('panel-discover');
+                if (targetPanel) targetPanel.classList.remove('hidden');
+                if (btnDiscover) btnDiscover.className = "px-4 py-2 text-xs font-bold rounded-lg transition bg-red-600 text-white shadow";
+            }
+        }
+
+        function renderTimetable(c) {
+            const shortNames = { "Monday": ["ML", "AI", "OS", "C++", "DSA"], "Tuesday": ["DBMS", "Lib", "ML", "DSA", "AI"], "Wednesday": ["OS", "C++", "DBMS", "Lib", "ML"], "Thursday": ["AI", "DSA", "Lib", "OS", "C++"], "Friday": ["ML", "DBMS", "AI", "DSA", "OS"] };
+            let HTML = `<div class="glass rounded-2xl overflow-hidden shadow-2xl"><div class="p-6 border-b border-slate-800/80 bg-slate-950/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"><div><h3 class="text-xl font-bold text-white">Weekly Structural Agenda Matrix</h3></div></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse min-w-[900px]"><thead><tr class="bg-slate-950/80 text-xs font-bold text-slate-400 border-b border-slate-800"><th class="px-6 py-4">Day</th><th class="px-6 py-4">10:00 - 11:00</th><th class="px-6 py-4">11:00 - 12:00</th><th class="px-6 py-4">12:00 - 01:00</th><th class="px-6 py-4 text-center">01:00 - 02:00</th><th class="px-6 py-4">02:00 - 03:00</th><th class="px-6 py-4">03:00 - 04:00</th></tr></thead><tbody class="text-sm divide-y divide-slate-800/60">`;
+            Object.keys(shortNames).forEach(day => {
+                HTML += `<tr><td class="px-6 py-4 font-bold text-red-400 bg-slate-950/40">${day}</td>`;
+                for(let i=0; i<3; i++) HTML += `<td class="px-6 py-4 text-slate-200">${shortNames[day][i]}</td>`;
+                HTML += `<td class="px-6 py-4 text-center text-slate-500 italic bg-slate-950/30">Lunch</td>`;
+                for(let i=3; i<5; i++) HTML += `<td class="px-6 py-4 text-slate-200">${shortNames[day][i]}</td>`;
+                HTML += `</tr>`;
+            });
+            c.innerHTML = HTML + `</tbody></table></div></div>`;
+        }
+
+        function renderSettingsView(c) {
+            c.innerHTML = `
+            <div class="glass p-6 rounded-2xl max-w-xl">
+                <h3 class="text-2xl font-bold text-white mb-4">Settings Management</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-900 rounded-xl">
+                        <h4 class="text-white font-semibold mb-1">Identity Verification Context</h4>
+                        <p class="text-slate-400 text-sm">Full Name: <span class="text-white">{{ user.get_full_name }}</span></p>
+                        <p class="text-slate-400 text-sm">Designated Branch Context: <span class="text-white">{% if student %}{{ student.department }}{% else %}CSE Engineering{% endif %}</span></p>
+                    </div>
+                    <div class="p-4 bg-slate-900 rounded-xl">
+                        <h4 class="text-white font-semibold">User Experience Interface Theme</h4>
+                        <button onclick="toggleTheme()" class="mt-2 px-4 py-2 bg-red-600 hover:bg-red-700 font-bold text-white text-xs rounded-xl transition">Toggle Theme</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderProfileView(c) {
+            c.innerHTML = `
+            <div class="glass p-6 rounded-2xl max-w-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-20 h-20 rounded-full bg-red-500 flex items-center justify-center text-3xl font-bold text-white uppercase">
+                        {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">{{ user.get_full_name }}</h2>
+                        <p class="text-slate-400">{% if student %}{{ student.department }}{% else %}B.Tech CSE Engineering{% endif %}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900 p-4 rounded-xl">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Student Identity Key</p>
+                        <h3 class="text-white font-bold">{% if student %}{{ student.student_id }}{% else %}TT2026-PENDING{% endif %}</h3>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Active Batch Assigned</p>
+                        <h3 class="text-white font-bold">{% if student and student.batch %}{{ student.batch.batch_name }}{% else %}No Batch Linked{% endif %}</h3>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Computed Semester CGPA</p>
+                        <h3 class="text-white font-bold">9.12 / 10.00</h3>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Primary Communications Email</p>
+                        <h3 class="text-white font-bold text-sm truncate">{{ user.email }}</h3>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl">
+                        <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Secure Contact Number</p>
+                        <h3 class="text-white font-bold">{% if student %}{{ student.mobile }}{% else %}No Active Number{% endif %}</h3>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        window.onload = function() {
+            updateNotificationBadge();
+            showPage('dashboard');
+            setInterval(() => {
+                const now = new Date();
+                const clockEl = document.getElementById('clock');
+                if(clockEl) clockEl.innerText = now.toLocaleTimeString();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
