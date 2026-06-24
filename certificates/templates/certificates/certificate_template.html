@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Excellence</title>
+    <style>
+        /* --- General Base Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0a0f1d;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* --- Adaptive Screen Wrapper --- 
+           Uses standard 4:3 landscape ratio that fills desktop screens beautifully */
+        #certificateWrapper {
+            width: 100%;
+            max-width: 850px; 
+            aspect-ratio: 4 / 3;
+            position: relative;
+        }
+
+        .certificate-container {
+            background: #ffffff;
+            width: 100%;
+            height: 100%;
+            padding: 5% 7%; /* Percentage padding scales with viewport */
+            position: relative;
+            box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.7);
+            border: 14px solid #b38728; 
+        }
+
+        .inner-thin-border {
+            border: 1px solid rgba(179, 135, 40, 0.4);
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* --- Typography Elements --- */
+        .cert-header {
+            text-align: center;
+            margin-top: 2%;
+        }
+
+        .cert-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #b38728;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .cert-title {
+            font-size: calc(1.8rem + 1vw); /* Fluid typography scales with monitor sizes */
+            font-weight: normal;
+            color: #0f172a;
+            margin: 5px 0;
+        }
+
+        .cert-divider {
+            height: 2px;
+            width: 140px;
+            background-color: #b38728;
+            margin: 15px auto;
+        }
+
+        .cert-subtitle {
+            font-style: italic;
+            font-size: calc(0.9rem + 0.3vw);
+            color: #475569;
+            margin-bottom: 3%;
+        }
+
+        .cert-name {
+            font-size: calc(2rem + 1vw);
+            font-weight: bold;
+            color: #020617;
+            margin: 2% auto;
+            border-bottom: 1px dashed #b38728;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .cert-text {
+            font-size: calc(0.9rem + 0.2vw);
+            line-height: 1.7;
+            color: #1e293b;
+            margin: 2% auto;
+            padding: 0 6%;
+            text-align: center;
+        }
+
+        .course-highlight {
+            color: #b38728;
+            font-weight: bold;
+        }
+
+        /* --- Layout Table --- */
+        .footer-table {
+            width: 100%;
+            position: absolute;
+            bottom: 5%;
+            left: 0;
+            padding: 0 5%;
+        }
+
+        .footer-item {
+            text-align: center;
+            width: 35%;
+            vertical-align: bottom;
+        }
+
+        .seal-item {
+            text-align: center;
+            width: 30%;
+            vertical-align: middle;
+        }
+
+        .display-line {
+            border-bottom: 1px solid #cbd5e1;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f172a;
+            padding-bottom: 5px;
+        }
+
+        .signature-font {
+            font-style: italic;
+            font-size: 20px;
+            color: #0f172a;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 2px;
+        }
+
+        .footer-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #475569;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .security-seal {
+            width: 75px;
+            height: 75px;
+            border: 2px double #b38728;
+            background-color: #bf953f;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+
+        .seal-text {
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding-top: 20px;
+            line-height: 1.2;
+        }
+
+        /* --- Rigid PDF Print Dimensions Overrides --- */
+        @media print {
+            body {
+                background: none !important;
+                padding: 0;
+                margin: 0;
+            }
+            #certificateWrapper {
+                width: 10.5in;
+                height: 7.5in;
+                max-width: none;
+                aspect-ratio: none;
+            }
+            .certificate-container {
+                border: 14px solid #b38728 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        @page {
+            size: letter landscape;
+            margin: 0.25in;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="certificateWrapper">
+        <div class="certificate-container">
+            <div class="inner-thin-border">
+                
+                <div class="cert-header">
+                    <span class="cert-badge">Honorable Attestation</span>
+                    <h1 class="cert-title">Certificate of Completion</h1>
+                    <div class="cert-divider"></div>
+                    <p class="cert-subtitle">This token of academic recognition proudly validates that</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div class="cert-name">{{ student_name }}</div>
+                </div>
+                
+                <div class="cert-text">
+                    has successfully fulfilled all core institutional syllabus expectations, performance milestone 
+                    matrix evaluations, and specific qualification parameters defined for the academic mastery of 
+                    <br><span class="course-highlight">{{ course_name }}</span>.
+                </div>
+
+                <table class="footer-table">
+                    <tr>
+                        <td class="footer-item">
+                            <div class="display-line">{{ completion_date }}</div>
+                            <div class="footer-label">Date of Issuance</div>
+                        </td>
+                        
+                        <td class="seal-item">
+                            <div class="security-seal">
+                                <div class="seal-text">Official<br>Verified</div>
+                            </div>
+                        </td>
+                        
+                        <td class="footer-item">
+                            <div class="signature-font">{{ trainer_name }}</div>
+                            <div class="footer-label">Authorized Signatory</div>
+                        </td>
+                    </tr>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

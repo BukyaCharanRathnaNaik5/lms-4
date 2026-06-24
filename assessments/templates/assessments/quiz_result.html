@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Evaluation Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                
+                <div class="card shadow border-0 text-center overflow-hidden">
+                    {% if attempt.is_passed %}
+                        <div class="bg-success text-white py-5">
+                            <h2 class="display-6 fw-bold mb-0">Congratulations!</h2>
+                            <small class="text-white-50">Evaluation Benchmark Achieved</small>
+                        </div>
+                    {% else %}
+                        <div class="bg-danger text-white py-5">
+                            <h2 class="display-6 fw-bold mb-0">Review Required</h2>
+                            <small class="text-white-50">Score Below Passing Threshold</small>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="card-body p-4">
+                        <span class="text-muted small uppercase d-block mb-1">Attempted Assessment</span>
+                        <h4 class="fw-bold text-dark mb-4">{{ attempt.quiz.title }}</h4>
+                        
+                        <div class="bg-light rounded p-3 mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-6 border-end">
+                                    <span class="text-muted d-block small mb-1">Your Score</span>
+                                    <h3 class="fw-bold {% if attempt.is_passed %}text-success{% else %}text-danger{% endif %} mb-0">
+                                        {{ attempt.score }}%
+                                    </h3>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted d-block small mb-1">Status Result</span>
+                                    <span class="badge {% if attempt.is_passed %}bg-success{% else %}bg-danger{% endif %} px-3 py-2 fs-6 rounded-pill">
+                                        {% if attempt.is_passed %}PASSED{% else %}FAILED{% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-4">
+                            Logged evaluation timestamp: {{ attempt.attempted_at|date:"M d, Y @ P" }}
+                        </p>
+                        
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="{% url 'course_list' %}" class="btn btn-outline-secondary w-100 fw-bold">
+                                    Return to Catalog
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                {% if attempt.is_passed %}
+                                    <a href="#" class="btn btn-success w-100 fw-bold shadow-sm">
+                                        Claim Certificate &rarr;
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'take_quiz' attempt.quiz.id %}" class="btn btn-danger w-100 fw-bold shadow-sm">
+                                        Retry Assessment
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

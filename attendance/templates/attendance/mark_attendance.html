@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-0 h4 fw-bold">Trainer Attendance Portal</h2>
+                    <small class="text-light-50">Log student attendance records seamlessly </small>
+                </div>
+                <span class="badge bg-primary px-3 py-2 fs-6">Date: {{ today }}</span>
+            </div>
+            <div class="card-body p-4">
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" style="width: 40%;">Student Name</th>
+                                    <th scope="col" class="text-center" style="width: 20%;">Present</th>
+                                    <th scope="col" class="text-center" style="width: 20%;">Absent</th>
+                                    <th scope="col" class="text-center" style="width: 20%;">Late</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">{{ student.user.username }}</div>
+                                        <small class="text-muted">{{ student.mobile }}</small>
+                                    </td>
+                                    
+                                    <td class="text-center">
+                                        <input class="form-check-input border-success" type="radio" 
+                                               name="status_{{ student.id }}" value="Present" checked>
+                                    </td>
+                                    <td class="text-center">
+                                        <input class="form-check-input border-danger" type="radio" 
+                                               name="status_{{ student.id }}" value="Absent">
+                                    </td>
+                                    <td class="text-center">
+                                        <input class="form-check-input border-warning" type="radio" 
+                                               name="status_{{ student.id }}" value="Late">
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">
+                                        No registered students found in the local system roster sheet.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if students %}
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold">
+                            Save Daily Attendance
+                        </button>
+                    </div>
+                    {% endif %}
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

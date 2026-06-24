@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ quiz.title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="p-6 border-b border-gray-100">
+            <h1 class="text-2xl font-bold text-slate-800">{{ quiz.title }}</h1>
+            <div class="mt-4 w-full bg-slate-100 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-sm text-slate-500 mt-2 font-medium">Question <span id="current-q-num">1</span> of <span id="total-q-num"></span></p>
+        </div>
+
+        <div class="p-6 md:p-8" id="quiz-container">
+            <h2 id="question-text" class="text-xl font-semibold text-slate-700 mb-6">Loading question...</h2>
+            
+            <div id="options-container" class="space-y-3">
+                </div>
+        </div>
+
+        <div class="p-6 bg-slate-50 border-t border-gray-100 flex justify-between items-center">
+            <p class="text-sm text-slate-400">Passing score: {{ quiz.passing_score }}%</p>
+            <button id="next-btn" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Next
+            </button>
+        </div>
+    </div>
+
+    {{ questions_json|json_script:"questions-data" }}
+    
+    <script>
+        const getCookie = (name) => {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        };
+        const csrftoken = getCookie('csrftoken');
+    </script>
+
+    <script>
+        const questions = JSON.parse(document.getElementById('questions-data').textContent);
+        let currentIndex = 0;
+        let userAnswers = {}; // Format: { "question_id": "A" }
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const currentQNum = document.getElementById('current-q-num');
+        const totalQNum = document.getElementById('total-q-num');
+        const progressBar = document.getElementById('progress-bar');
+
+        totalQNum.textContent = questions.length;
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            questionText.textContent = q.text;
+            currentQNum.textContent = currentIndex + 1;
+            
+            // Update progress bar
+            const progress = ((currentIndex) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach(opt => {
+                const isSelected = userAnswers[q.id] === opt.id;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${
+                    isSelected 
+                    ? 'border-blue-600 bg-blue-50 text-blue-800' 
+                    : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50 text-slate-600'
+                }`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 flex items-center justify-center rounded-full border-2 mr-3 font-semibold ${
+                            isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'
+                        }">${opt.id}</span>
+                        <span class="font-medium">${opt.text}</span>
+                    </div>
+                `;
+                
+                btn.onclick = () => selectOption(q.id, opt.id);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Handle button state
+            nextBtn.disabled = !userAnswers[q.id];
+            nextBtn.textContent = currentIndex === questions.length - 1 ? 'Submit Quiz' : 'Next';
+        }
+
+        function selectOption(questionId, optionId) {
+            userAnswers[questionId] = optionId;
+            renderQuestion(); // Re-render to show selection styling
+        }
+
+        nextBtn.onclick = () => {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                submitQuiz();
+            }
+        };
+
+        function submitQuiz() {
+            nextBtn.textContent = 'Submitting...';
+            nextBtn.disabled = true;
+            
+            fetch('', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify({ answers: userAnswers })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert('Error submitting quiz.');
+                    nextBtn.textContent = 'Submit Quiz';
+                    nextBtn.disabled = false;
+                }
+            });
+        }
+
+        // Initialize first question
+        renderQuestion();
+    </script>
+</body>
+</html>
