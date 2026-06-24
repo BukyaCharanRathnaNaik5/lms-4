@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Titans - Available Courses</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght=0,400;0,500;1,400&family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-penn {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+    /* Hide scrollbars across the navigation track */
+    .custom-nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-100/60 m-0 p-0 text-gray-800">
+
+  <section class="bg-white border-b border-gray-200/80 sticky top-0 z-50 shadow-xs">
+    <div class="w-full max-w-7xl mx-auto px-6 py-6">
+      <div id="nav-track" class="custom-nav-scroll flex items-center overflow-x-auto gap-8 border-b border-gray-100 pb-2 text-sm font-medium">
+        
+        <button onclick="filterDomain('data-science')" class="domain-tab border-b-2 border-blue-950 pb-3 text-blue-950 font-semibold cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Data Science</span>
+        </button>
+
+        <button onclick="filterDomain('artificial-intelligence')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Artificial Intelligence</span>
+        </button>
+
+        <button onclick="filterDomain('machine-learning')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Machine Learning</span>
+        </button>
+
+        <button onclick="filterDomain('cybersecurity')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Cybersecurity</span>
+        </button>
+
+        <button onclick="filterDomain('neural-networks')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Neural Networks</span>
+        </button>
+
+        <button onclick="filterDomain('deep-learning')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Deep Learning</span>
+        </button>
+
+        <button onclick="filterDomain('algorithms')" class="domain-tab border-b-2 border-transparent pb-3 text-gray-500 hover:text-gray-900 cursor-pointer transition whitespace-nowrap flex flex-col justify-between h-12">
+          <span class="text-base tracking-wide">Design and Analysis of Algorithms</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <main id="courses-view-section" class="w-full max-w-7xl mx-auto px-6 py-12 md:py-16">
+    
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3">Available Courses</h2>
+      <p id="domain-subtitle" class="text-sm md:text-base text-gray-500 max-w-xl mx-auto">
+        Explore our wide range of professional courses in <span class="font-semibold text-blue-950">Data Science</span>
+      </p>
+    </div>
+
+    <div id="master-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-opacity duration-200">
+      
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-purple-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🐍</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="{% url 'course_detail' 'pythonfordatascience' %}" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Python for Data Science</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Learn foundational structural matrices, array parsing architectures, and data cleaning workflows.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-indigo-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📊</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="statisticsfordatascience.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Statistics for Data Science</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Master foundational probability setups, distribution curves, hypothesis testing, and statistical estimation.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📈</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Datavisualization.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Data Visualization</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Design complex multi-dimensional graphical metrics, corporate dashboard systems, and reporting graphs.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-amber-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📊</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Dataanalytics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Data Analytics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Analyze, filter, and extract core pattern definitions out of structural corporate database layers.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$499</span><span class="text-center">6 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-teal-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⛏️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Datamining.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Data Mining</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Extract hidden rulesets, behavioral profiles, and structural anomalies out of raw informational repositories.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-purple-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🐘</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Bigdataanalytics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Big Data Analytics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Process high-volume distributed streams using modern enterprise engines like Apache Hadoop and Spark.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$449</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-cyan-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🗄️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Sqlfordatascience.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">SQL for Data Science</a>
+          <p class="text-gray-500 text-sm font-light leading-relaxed mb-8 flex-grow">Construct subqueries, complex structural joins, window calculations, and indexing optimization rules.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$199</span><span class="text-center">2 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-emerald-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🧱</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Datawarehousing.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Data Warehousing</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Design schemas, evaluate ETL architectural pipelines, and implement enterprise storage systems.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-sky-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">💼</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="Businessintelligence.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Business Intelligence</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Translate structural corporate analytics into charts, graphs, and tactical deployment insights.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all" data-domain="data-science">
+        <div class="h-52 bg-rose-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔮</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="predictiveanalytics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Predictive Analytics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Construct regression matrix models and run time-series projection algorithms securely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-blue-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🤖</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="introtoai.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Introduction to AI</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Explore modern search spaces, problem reduction methodologies, and state tracking structures.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🧠</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="expertsystems.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Expert Systems</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Build standard rule production chains, working memory configurations, and inference nodes.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-indigo-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">💬</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="nlp.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Natural Language Processing (NLP)</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Master token parsing models, syntax tree evaluation paths, and syntactic sequencing structures.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-violet-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">👁️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="computervision.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Computer Vision</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Analyze pixel array transforms, contour mapping lines, and key feature classification techniques.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$449</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-amber-600 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⚙️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="roboticss.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Robotics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Map forward kinematic configurations, joint vector transformations, and path calculation constraints.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-zinc-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕹️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="reinforcement.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Reinforcement Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Formulate continuous reward optimization vectors and discrete action-space policies.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$449</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-teal-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⚖️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="aiethics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">AI Ethics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Evaluate bias metrics, system alignment values, tracking constraints, and compliance protocols.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$249</span><span class="text-center">2 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-purple-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎨</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="generativeai.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Generative AI</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Understand token sequencing probabilities and hidden parametric distribution maps.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="artificial-intelligence">
+        <div class="h-52 bg-emerald-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕸️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Artificial Intelligence</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="knowledge.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Knowledge Representation</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Map logical predicates, semantic ontologies, graph nodes, and operational schemas.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📐</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="mlf.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Machine Learning Fundamentals</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Study empirical risk minimization guidelines, bias-variance tracking, and optimization.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-blue-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🏷️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="supervised.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Supervised Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy regression systems, tree classifications, hyperplane boundary configurations, and ensemble models.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-indigo-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🌌</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="unsupervisedlearning.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Unsupervised Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Run spatial clustering groups, principal component reductions, and latent distribution matrix mapping.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-cyan-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⚙️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="featureengineer.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Feature Engineering</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Apply structural normalization parameters, vector transformations, and selection pipelines.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-rose-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎯</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="modelevaluation.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Model Evaluation</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Analyze structural confusion arrays, ROC thresholds, and custom performance loss boundaries.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$199</span><span class="text-center">2 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-teal-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🚀</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="aml.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Applied Machine Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Map real-world enterprise constraints into scalable predictive system execution blocks.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-emerald-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🐍</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="mlforpython.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">ML with Python</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Leverage robust scientific tracking modules, array parsers, and data training packages.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-zinc-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕹️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="reinforcementinml.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Reinforcement Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy temporal difference calculations and value function mapping mechanisms safely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="machine-learning">
+        <div class="h-52 bg-purple-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🏭</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Machine Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="mloperations.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">ML Operations (MLOps)</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Build continuous tracking steps, artifact storage, and registry orchestration channels.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$449</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-blue-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔒</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="networksecurity.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Network Security</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy packet scanning firewalls, routing protection paths, and traffic monitoring systems.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-zinc-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕵️‍♂️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="ethicalhacking.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Ethical Hacking</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Test system boundary defenses safely by reproducing advanced configuration exploit pathways.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔑</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="cryptography.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Cryptography</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Evaluate asymmetric key ciphers, hashing configurations, and digital verification blocks.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-red-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🚨</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="cyberforensics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Cyber Forensics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Isolate runtime system registry tracks, memory dumps, and storage allocation blocks.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-indigo-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🛡️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="informationsecurity.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Information Security</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Design corporate access matrix structures, user validation tiers, and asset security maps.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-purple-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎯</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="penetrationtest.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Penetration Testing</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Construct structured vector scripts to systematically map vulnerability profiles securely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-teal-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">☁️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="cloudsecurity.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Cloud Security</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Configure tenant access boundaries, identity tracking rulesets, and bucket storage security policies.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-cyan-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🌐</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="was.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Web Application Security</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Mitigate injection paths, cross-site payload scripts, and broken configuration boundaries safely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-52 bg-rose-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📜</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="cyberlawandethics.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Cyber Laws and Ethics</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Navigate international privacy frameworks, structural audits, and legal liability constraints.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="cybersecurity">
+        <div class="h-44 bg-amber-600 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⚡</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="incidentresponse.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Incident Response</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Isolate system compromises, execute host containment, and apply forensic triage rulesets.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕸️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="https://example.com/ann-core" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950
+          <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Cybersecurity</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="incidentresponse.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Incident Response</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Isolate system compromises, execute host containment, and apply forensic triage rulesets.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕸️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="ann.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Artificial Neural Networks (ANN)</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Study layered structural activation nodes, linear weight matrices, and threshold calculations.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-blue-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">➡️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="feedforward.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Feed Forward Networks</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Track forward data flow vectors, tensor dot-products, and activation mappings seamlessly.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-indigo-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔄</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="backpropogation.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Backpropagation</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Derive multi-layer partial derivatives and compute gradient vector step updates rulesets.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-violet-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🖼️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="conven.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Convolutional Neural Networks (CNN)</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Evaluate matrix spatial kernel operations, pooling steps, and dense structural layers.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-cyan-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔁</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="recurrent.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Recurrent Neural Networks (RNN)</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Map dynamic sequence tracking steps, loop operations, and recurrent state feedback nodes.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-teal-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🚪</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="nndl.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Introduction to Neural Networks and Deep Learning with Python</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Build practical deep learning skills for Python-savvy professionals.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">8 Weeks Long</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-purple-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⚡</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="transformers.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Transformers</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Design query-key-value dot product mapping frameworks and positional matrix steps.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$499</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="neural-networks">
+        <div class="h-52 bg-rose-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎯</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Neural Networks</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="neuralnetworksoptimization.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Neural Network Optimization</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy step normalization algorithms, adaptive momentum functions, and dropout bounds.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-indigo-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🧪</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="deeplearningfundamentals.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Deep Learning Fundamentals</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy hierarchical feature structures, deep graph paths, and matrix calculation loops.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-cyan-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🖼️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="cnnforimage.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">CNN for Image Processing</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Apply spatial convolutions to isolate object edges, feature maps, and complex array labels.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-teal-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⏳</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="rnnandlstm.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">RNN and LSTM</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Handle continuous time-step loops and regulate long-range informational cell states.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-purple-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">💬</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="nlpwithdeep.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">NLP with Deep Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy self-attention structures and calculate dense text vector alignment maps.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$499</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-violet-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">👁️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="computervision.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Computer Vision</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Configure deep classification bounding boxes and system semantic parsing layers.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$449</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-amber-500 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-4xl block mb-2 font-bold text-slate-900">⚡ GenAI</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="generativeai.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Generative AI</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Understand latent distribution generation steps and mathematical tracking transforms.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$499</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-orange-700 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔥</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="tensorflow.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">TensorFlow</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Construct structured graph pipelines and compile loss blocks securely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-red-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🔥</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="pytorch.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">PyTorch</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy custom operational tensors, active autograd steps, and layered sub-modules.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="deep-learning">
+        <div class="h-52 bg-zinc-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎯</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Deep Learning</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="deeplearning.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Advanced Deep Learning</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Optimize training loss convergence metrics across dense institutional frameworks.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$499</span><span class="text-center">5 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-blue-950 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+            <img src="datastructures.jpg" alt="Data structures" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80"></span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="datastructures.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Data Structures</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Master runtime pointers, linked sequence trees, map blocks, and graph indexing formats.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-slate-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+            <img src="algorithmbanner.jpg" alt="Algorithm Design Techniques Banner" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80"></span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="algorithmdesigntechniques.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Algorithm Design Techniques</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Study structural reduction architectures, recursion guidelines, and state evaluation metrics.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-indigo-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <img src="greedy-algorithms.jpg" alt="Algorithm Design Techniques Banner" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80"></span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="greedyalgorithms.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Greedy Algorithms</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Deploy localized optimization selection metrics and minimum-spanning spanning tree setups.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$249</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-violet-955 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <img src="divideandconquer.jpg" alt="Algorithm Design Techniques Banner" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80"></span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="divideandconquer.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Divide and Conquer</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Analyze balanced split-state array sorting configurations and algorithmic recursion boundaries.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-amber-600 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <img src="dynamic.jpg" alt="Algorithm Design Techniques Banner" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80"></span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="dynamic.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Dynamic Programming</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Construct subproblem tables, memoization arrays, matrix chain configurations, and state transitions.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-cyan-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🕸️</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="graphalgorithms.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Graph Algorithms</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Run shortest-path graph traversals, adjacency metrics, and maximum network capacity flows.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-zinc-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">⏳ Big-O</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="complexityanalysis.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Complexity Analysis</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Evaluate asymptotic upper bounds, master theorem structures, and NP-hard polynomial states.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$249</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-teal-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">🎯</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="approximationalgorithms.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Approximation Algorithms</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Formulate polynomial bound solutions for complex combinational optimization tracks safely.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+      <div class="course-card bg-white rounded-xs overflow-hidden shadow-sm flex flex-col hover:shadow-md transition-all hidden" data-domain="algorithms">
+        <div class="h-52 bg-purple-900 flex items-center justify-center p-6 text-white text-center relative overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div><span class="text-5xl block mb-2 opacity-80">📐</span></div>
+        </div>
+        <div class="p-6 flex flex-col flex-grow">
+          <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Design & Analysis of Algorithms</span></div>
+          <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
+          <a href="computationalgeometry.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Computational Geometry</a>
+          <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Implement dynamic spatial geometric sweeping lines and convex hull boundary calculations.</p>
+          <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$399</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function filterDomain(targetDomainKey) {
+      const tabs = document.querySelectorAll('.domain-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('border-blue-950', 'text-blue-950', 'font-semibold');
+        tab.classList.add('border-transparent', 'text-gray-500');
+      });
+
+      const clickedTab = window.event.currentTarget;
+      clickedTab.classList.remove('border-transparent', 'text-gray-500');
+      clickedTab.classList.add('border-blue-950', 'text-blue-950', 'font-semibold');
+
+      const subtitleSpan = document.getElementById('domain-subtitle');
+      let rawTitleString = targetDomainKey.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      
+      if (targetDomainKey === 'algorithms') rawTitleString = "Design and Analysis of Algorithms";
+      if (targetDomainKey === 'artificial-intelligence') rawTitleString = "Artificial Intelligence (AI)";
+
+      subtitleSpan.innerHTML = `Explore our wide range of professional courses in <span class="font-semibold text-blue-950">${rawTitleString}</span>`;
+
+      const allCourseCards = document.querySelectorAll('.course-card');
+      const masterGrid = document.getElementById('master-courses-grid');
+
+      masterGrid.style.opacity = '0.2';
+
+      setTimeout(() => {
+        allCourseCards.forEach(card => {
+          const cardDomain = card.getAttribute('data-domain');
+          if (cardDomain === targetDomainKey) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        masterGrid.style.opacity = '1';
+      }, 150);
+
+      document.getElementById('courses-view-section').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
