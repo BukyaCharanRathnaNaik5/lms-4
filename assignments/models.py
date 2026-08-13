@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import User
 
 class Assignment(models.Model):
+    student = models.ForeignKey('students.Student', on_delete=models.CASCADE, related_name="assignments", null=True, blank=True)
+    # If related_name="assignments" is there, you MUST use s.assignments.all()
     """
     Table tracking project tasks published by trainers.
     """

@@ -8,6 +8,14 @@
 <body class="bg-light">
 
     <div class="container my-5">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <strong>Success!</strong> {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
         <div class="card shadow border-0">
             <div class="card-header bg-dark text-white p-4 d-flex justify-content-between align-items-center">
                 <div>
@@ -18,7 +26,7 @@
             </div>
             <div class="card-body p-4">
                 
-                <form method="POST">
+                <form method="POST" id="attendance-form">
                     {% csrf_token %}
                     
                     <div class="table-responsive">
@@ -65,9 +73,9 @@
 
                     {% if students %}
                     <div class="mt-4 text-end">
-                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold">
-                            Save Daily Attendance
-                        </button>
+                        <button type="submit" id="save-btn" class="btn btn-primary btn-lg px-5 shadow-sm fw-bold">
+    Save Daily Attendance
+</button>
                     </div>
                     {% endif %}
                 </form>
@@ -75,6 +83,14 @@
             </div>
         </div>
     </div>
-
+<script>
+        document.getElementById('attendance-form').addEventListener('submit', function() {
+            const btn = document.getElementById('save-btn');
+            btn.disabled = true;
+            btn.innerHTML = 'Saving...';
+        });
+    </script>
+</body>
+</html>
 </body>
 </html>

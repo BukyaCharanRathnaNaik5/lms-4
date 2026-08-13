@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+.DS_Store
+.vscode/
+test_routes.py
+server.log

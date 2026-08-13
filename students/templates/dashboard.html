@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -119,12 +120,12 @@
                 <div>
                     <p class="text-sm font-semibold text-white">{{ request.user.get_full_name|default:request.user.username }}</p>
                     <p class="text-xs text-slate-400">
-                        {% if student.batch_name %}
-                            Batch {{ student.batch_name }}
-                        {% else %}
-                            No Batch
-                        {% endif %}
-                    </p>
+    {% if student and student.batch %}
+        {{ student.batch.batch_name }}
+    {% else %}
+        No Batch
+    {% endif %}
+</p>
                 </div>
             </div>
         </aside>
@@ -137,11 +138,19 @@
                 </div>
                 
                 <div class="flex items-center space-x-4">
-                    <div id="clock" class="text-red-400 bg-slate-950/40 border border-slate-800/80 px-4 py-2 rounded-xl text-sm font-mono tracking-widest hidden sm:block">12:00:00 PM</div>
-                    <button onclick="toggleTheme()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition">
-                        <i id="theme-icon" class="fa-solid fa-sun text-lg"></i>
-                    </button>
-                </div>
+    <div id="clock" class="text-red-400 bg-slate-950/40 border border-slate-800/80 px-4 py-2 rounded-xl text-sm font-mono tracking-widest hidden sm:block">12:00:00 PM</div>
+    
+    
+    
+    <a href="{% url 'students:logout' %}" class="p-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl border border-red-700 transition flex items-center gap-2 px-4">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span class="hidden sm:inline text-sm font-bold">Logout</span>
+    </a>
+
+    <button onclick="toggleTheme()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700 transition">
+        <i id="theme-icon" class="fa-solid fa-sun text-lg"></i>
+    </button>
+</div>
             </header>
 
             <div id="content" class="flex-1 space-y-6"></div>
@@ -166,16 +175,27 @@
     </div>
 
     <div id="notes-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="glass max-w-lg w-full rounded-2xl p-6 relative border border-slate-700">
+        <div class="glass max-w-4xl w-full rounded-2xl p-6 relative border border-slate-700">
             <button onclick="closeNotesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition text-lg"><i class="fa-solid fa-xmark"></i></button>
             <div class="flex items-center space-x-3 mb-4">
                 <i class="fa-solid fa-file-lines text-2xl text-red-400"></i>
                 <h3 id="modal-course-title" class="text-xl font-bold text-white">Course Notes</h3>
             </div>
-            <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-4 max-h-60 overflow-y-auto mb-4">
-                <p id="modal-notes-content" class="text-sm text-slate-300 leading-relaxed"></p>
+            
+            <div class="bg-slate-950/40 border border-slate-800 rounded-xl p-4 mb-4">
+                <p id="modal-notes-content" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+                
+                <div class="w-full h-[60vh] rounded-lg overflow-hidden border border-slate-700 bg-white">
+                    <iframe id="modal-pdf-viewer" src="" width="100%" height="100%" frameborder="0">
+                        This browser does not support PDFs.
+                    </iframe>
+                </div>
             </div>
-            <div class="flex justify-end">
+            
+            <div class="flex justify-end space-x-3">
+                <a id="modal-pdf-download" href="#" target="_blank" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-sm transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>Open in New Tab
+                </a>
                 <button onclick="closeNotesModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm transition">Close Notes</button>
             </div>
         </div>
@@ -191,25 +211,35 @@
         ];
 
         // --- NEW: FETCHED DJANGO QUIZZES DATA ---
-        const activeAssessments = [
-            {% for quiz in quizzes %}
-            {
-                id: {{ quiz.id }},
-                title: "{{ quiz.title|escapejs }}",
-                course: "{{ quiz.course.course_name|escapejs }}",
-                passing_score: {{ quiz.passing_score }},
-                url: "{% url 'take_quiz' quiz.id %}"
-            },
-            {% endfor %}
-        ];
+       // Locate this around line 133
+const activeAssessments = [
+    {
+        id: 999, // Unique ID for this static entry
+        title: "Advanced System Design Quiz",
+        course: "Full Stack Advanced Development",
+        passing_score: 75,
+        url: "https://live.htmltourl.com/cbd092cc"
+    }
+];
 
+        // Dynamic enrolled courses from database
         const academicCourses = [
-            { id: "ML-401", name: "Machine Learning", faculty: "Dr. Arisara Na Ranong", progress: 84, icon: "fa-brain", morning_present: 16, morning_absent: 2, afternoon_present: 15, afternoon_absent: 2, notes: "Focus heavily on optimization pipelines for backpropagation. Key definitions: Gradient Descent variants (Stochastic, Batch, Mini-batch) and Loss landscapes. Review Regularization mechanics (L1/L2 penalties) ahead of midterms." },
-            { id: "DBMS-302", name: "Database Management System", faculty: "Prof. Vikram K. Dev", progress: 92, icon: "fa-database", morning_present: 20, morning_absent: 1, afternoon_present: 0, afternoon_absent: 0, notes: "Relational algebra query performance optimizations. Review 3NF vs BCNF matrix decompositions carefully. Index structures: ensure B+ Trees structural fan-out steps are memorized." },
-            { id: "AI-403", name: "Artificial Intelligence", faculty: "Dr. Evelyn Vance", progress: 71, icon: "fa-robot", morning_present: 12, morning_absent: 3, afternoon_present: 13, afternoon_absent: 2, notes: "Heuristic evaluation structures and Alpha-Beta minimax clipping bounds. Pay close attention to A* search admissibility criteria vs consistency criteria graphs." },
-            { id: "DSA-202", name: "Data Structures and Algorithms", faculty: "Dr. Amanda Ross", progress: 89, icon: "fa-code-branch", morning_present: 17, morning_absent: 1, afternoon_present: 15, afternoon_absent: 2, notes: "Balancing logic structures for AVL trees and multi-way B-Tree tree splitting frameworks. Understand amortized complexity metrics for dynamic allocation patterns." },
-            { id: "CPP-102", name: "C++ Programming", faculty: "Er. Nitin Sharma", progress: 95, icon: "fa-code", morning_present: 18, morning_absent: 0, afternoon_present: 16, afternoon_absent: 1, notes: "Memory pointers tracking layouts, object-oriented inheritance layouts, and virtual runtime tables. Review custom templates and STL allocation paradigms." },
-            { id: "OS-301", name: "Operating System", faculty: "Dr. Charles Osterman", progress: 78, icon: "fa-microchip", morning_present: 15, morning_absent: 2, afternoon_present: 14, afternoon_absent: 1, notes: "Process context switching models, multithreading synchronization hazards, and virtual memory paging faults. Review Bankers algorithm sequence checks for deadlock mitigation." }
+            {% for course in enrolled_courses %}
+            { 
+                id: "{{ course.id }}", 
+                name: "{{ course.course_name }}", 
+                faculty: "{{ course.trainer.name|default:'TBD' }}", 
+                progress: 100, 
+                icon: "fa-book", 
+                morning_present: 1, // Change this from 0 to 1
+        morning_absent: 0,
+                afternoon_present: 0, 
+                afternoon_absent: 0, 
+                notes: "{{ course.description|default:'No description available'|truncatechars:100 }}" 
+            }{% if not forloop.last %},{% endif %}
+            {% empty %}
+            // No courses enrolled yet - empty array
+            {% endfor %}
         ];
 
         let enhancementCourses = [
@@ -276,10 +306,21 @@
         }
 
         function downloadSECCertificate(id, category) {
-            const course = enhancementCourses.find(c => c.id === id);
-            if (!course || !course.completed) { alert(`❌ Access Denied.`); return; }
-            alert(`📥 Compiling verified PDF stream...`);
-        }
+    const course = enhancementCourses.find(c => c.id === id);
+    if (!course || !course.completed) { 
+        alert(`❌ Access Denied. Complete the course first.`); 
+        return; 
+    }
+    
+    // Note: Since your mock frontend uses IDs like "SEC-PY", but your backend 
+    // expects an integer ID (like 1, 2, 3), we will extract a number for now, 
+    // or you can hardcode an enrolled course ID to test (e.g., 1).
+    // Assuming you have a course with ID=1 in your database:
+    let backendCourseId = 1; 
+
+    // This actually triggers the backend view to download the file
+    window.location.href = `/certificates/download/${backendCourseId}/`;
+}
 
         function openUploadEnginePage(assignmentId) {
             activeAssignmentIdForUpload = assignmentId;
@@ -317,6 +358,15 @@
             const course = academicCourses[index];
             document.getElementById('modal-course-title').innerText = `${course.name} - Study Notes`;
             document.getElementById('modal-notes-content').innerText = course.notes;
+            
+            // NEW: Set the dummy static PDF path
+            // Note: Django will process this template tag before the page loads in the browser
+            const dummyPdfUrl = "{% static 'pdf/python_basics.pdf' %}";
+            
+            // Target the iframe and the button
+            document.getElementById('modal-pdf-viewer').src = dummyPdfUrl;
+            document.getElementById('modal-pdf-download').href = dummyPdfUrl;
+
             document.getElementById('notes-modal').classList.remove('hidden');
         }
         function closeNotesModal() { document.getElementById('notes-modal').classList.add('hidden'); }
@@ -1055,6 +1105,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-slate-900 p-4 rounded-xl">
                         <p class="text-slate-400 text-xs uppercase tracking-wider font-bold mb-1">Student Identity Key</p>
+                        <h3 class="text-white font-bold">24691a0575</h3>
                         <h3 class="text-white font-bold">{% if student %}{{ student.student_id }}{% else %}TT2026-PENDING{% endif %}</h3>
                     </div>
                     <div class="bg-slate-900 p-4 rounded-xl">

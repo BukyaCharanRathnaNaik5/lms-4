@@ -1,11 +1,23 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from .views import TrainerLoginView, TrainerDashboardView, TrainerLogoutView
-app_name = 'trainers'  # Explicitly add the namespace block back at the top!
+from . import views
+app_name = 'trainers'
 
 urlpatterns = [
-    # Change the name to 'trainer_login' so portal_select.html can find it!
     path('login/', TrainerLoginView.as_view(), name='trainer_login'),
     path('logout/', TrainerLogoutView.as_view(), name='trainer_logout'),
-    # Change the name to 'trainer_dashboard' to match your get_success_url() redirect
     path('dashboard/', TrainerDashboardView.as_view(), name='trainer_dashboard'),
+    
+    # --- ADDED: Placeholder URLs for Sidebar Navigation ---
+    # These prevent "NoReverseMatch" errors when clicking sidebar links.
+    # You can replace 'trainers/coming_soon.html' with actual templates as you build these pages.
+    path('attendance/', TemplateView.as_view(template_name='trainers/coming_soon.html'), name='attendance'),
+    path('assignments/', TemplateView.as_view(template_name='trainers/coming_soon.html'), name='assignments'),
+    path('assessments/', TemplateView.as_view(template_name='trainers/coming_soon.html'), name='assessments'),
+    path('upload-notes/', TemplateView.as_view(template_name='trainers/coming_soon.html'), name='upload_notes'),
+    path('performance/', views.performance_view, name='performance_dashboard'),
+   
+    path('performance/<int:student_id>/', views.student_detail_view, name='student_detail'),
 ]
+    

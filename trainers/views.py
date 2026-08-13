@@ -1,82 +1,113 @@
+import json
+from django.shortcuts import render, get_object_or_404
+from django.http import JsonResponse
 from django.views.generic import TemplateView
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator  
 from django.views.decorators.csrf import csrf_exempt  
-from django.db.models import Avg
+from django.db.models import Avg, Q
 
-from .models import Trainer 
-from attendance.models import Attendance 
-from assessments.models import Quiz  # <--- ADDED: Import the Quiz model
+# Models
+from .models import Trainer, Note
+from students.models import Student as EnrolledStudent
+from assessments.models import Quiz  
+from courses.models import Trainer as CourseTrainer, Course, Batch  
+from assignments.models import Assignment 
 
+# --- Trainer Dashboard View ---
 class TrainerDashboardView(TemplateView):
-    """
-    Unified Single-Page Ivy League Dashboard view for dynamic data aggregation.
-    """
     template_name = 'trainers/dashboard.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-
-        # 1. Profile Header Parsing Fallbacks
-        context['trainer_email'] = user.email.upper() if user.email else "TRAINER@UPENN.EDU"
-        context['avatar_initials'] = (user.first_name[:1] + user.last_name[:1]).upper() if (user.first_name and user.last_name) else "TR"
-
-        # --- NEW LOGIC: FETCH ACTUAL QUIZZES ---
-        # Get the trainer profile safely and fetch their specific quizzes
-        if hasattr(user, 'trainer_profile'):
-            trainer_profile = user.trainer_profile
-            # Fetch all quizzes linked to courses taught by this trainer
-            context['my_quizzes'] = Quiz.objects.filter(course__trainer=trainer_profile)
-            context['count_assessments'] = context['my_quizzes'].count()
+        
+        # Profile Data
+        if hasattr(user, 'trainer_profile') and user.trainer_profile:
+            profile = user.trainer_profile
+            context['trainer_name'] = profile.name
+            context['avatar_initials'] = "".join([part[0] for part in profile.name.split()]).upper()[:2]
         else:
-            context['my_quizzes'] = []
-            context['count_assessments'] = 0
+            context['trainer_name'] = "Trainer"
+            context['avatar_initials'] = "TR"
 
-        # 2. Setup mock data counts for other metrics counters
-        context['count_students'] = 5
-        context['count_notes'] = 3
-        context['count_assignments'] = 2
-        # (count_assessments is now calculated dynamically above)
-
-        # 3. Curriculum Timeline Pipeline Mock data
-        context['upcoming_courses'] = [
-            { 'timeline': 'Immediate Next Module', 'date': 'Starts June 18, 2026', 'title': 'Advanced Full-Stack Architectures & Next.js 16', 'type': 'Web Development' },
-            { 'timeline': 'Upcoming Block', 'date': 'Starts July 02, 2026', 'title': 'Heuristics and Cognitive Design Psychology Paradigms', 'type': 'Product Design' }
-        ]
-
-        # 4. Cohort Roster & Performance Track List
-        context['students'] = [
-            { "id": "stud-01", "name": "Jane Cooper", "email": "jane.c@upenn.edu", "grade": "94%", "attendance": "100%", "progress": 94 },
-            { "id": "stud-02", "name": "Cody Fisher", "email": "cody.f@upenn.edu", "grade": "78%", "attendance": "85%", "progress": 72 },
-            { "id": "stud-03", "name": "Jenny Wilson", "email": "jenny.w@upenn.edu", "grade": "88%", "attendance": "90%", "progress": 85 },
-            { "id": "stud-04", "name": "Esther Howard", "email": "esther.h@upenn.edu", "grade": "91%", "attendance": "95%", "progress": 90 },
-            { "id": "stud-05", "name": "Ronald Richards", "email": "ronald.r@upenn.edu", "grade": "64%", "attendance": "70%", "progress": 58 }
-        ]
-
+        # Fetch Data
+        context['enrolled_students'] = []
+        if hasattr(user, 'trainer_profile'):
+            course_trainer = CourseTrainer.objects.filter(email=user.trainer_profile.email).first()
+            if course_trainer:
+                trainer_courses = Course.objects.filter(trainer=course_trainer)
+                context['enrolled_students'] = EnrolledStudent.objects.filter(enrolled_courses__in=trainer_courses).distinct()
+                context['count_assessments'] = Quiz.objects.filter(course__trainer=course_trainer).count()
+                context['count_assignments'] = Assignment.objects.filter(course__trainer=course_trainer).count()
+                context['count_students'] = context['enrolled_students'].count()
         return context
 
+    def post(self, request, *args, **kwargs):
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            if hasattr(request.user, 'trainer_profile'):
+                Note.objects.create(
+                    trainer=request.user.trainer_profile,
+                    title=request.POST.get('title'),
+                    category=request.POST.get('category'),
+                    file=request.FILES.get('file')
+                )
+                return JsonResponse({'status': 'success'})
+        return self.get(request, *args, **kwargs)
 
+# --- Auth Views ---
 class TrainerLoginView(LoginView):
-    """
-    Standard native Django authentication framework logic view.
-    Temporarily exempt from CSRF validation to bypass persistent local browser loops.
-    """
     template_name = 'trainers/login.html'
-    
     @method_decorator(csrf_exempt)
     def dispatch(self, request, *args, **kwargs):
-        """Overrides the safety dispatcher to bypass local token mismatches."""
         return super().dispatch(request, *args, **kwargs)
-        
     def get_success_url(self):
-        # FIXED: Added 'trainers:' app namespace to resolve the NoReverseMatch error
         return reverse_lazy('trainers:trainer_dashboard')
     
-
 class TrainerLogoutView(LogoutView):
-    """
-    Handles secure termination of the current trainer workstation session context.
-    """
-    next_page = 'trainers:trainer_login'  # Redirects back to login panel automatically
+    next_page = 'trainers:trainer_login'
+
+# --- Performance Views ---
+def performance_view(request):
+    # (Keep your DummyStudent class and the student list creation)
+    class DummyStudent:
+        def __init__(self, id, name, progress):
+            self.id = id
+            self.user = type('obj', (object,), {'first_name': name})
+            self.progress = progress
+
+    students = [
+        DummyStudent(1, "Aarav", 85),
+        DummyStudent(2, "Sri", 60),
+        DummyStudent(3, "Bhavya", 92),
+        DummyStudent(4, "Anjanikumar", 45)
+    ]
+    
+    selected_student = None
+    student_id = request.GET.get('student_id')
+    
+    if student_id:
+        selected_student = get_object_or_404(EnrolledStudent, id=student_id)
+        # Pre-calculate counts safely matching AssignmentSubmission model structure
+        selected_student.submitted_count = selected_student.submissions.count()
+        total_assigned = Assignment.objects.filter(course__in=selected_student.enrolled_courses.all()).count()
+        selected_student.pending_count = max(0, total_assigned - selected_student.submitted_count)
+        selected_student.course_name = selected_student.enrolled_courses.first()
+
+    return render(request, 'trainers/performance.html', {
+        'students': students,
+        'selected_student': selected_student
+    })
+    
+
+def student_detail_view(request, student_id):
+    student = get_object_or_404(EnrolledStudent, id=student_id)
+    
+    return render(request, 'trainers/student_detail.html', {
+        'student': student,
+        'attendance': student.attendance_records.all(),
+        'assignments': student.submissions.all(),
+        'assessments': student.quizattempt_set.all(),
+    })
+

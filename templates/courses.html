@@ -77,7 +77,7 @@
 
         
 
-<a href="register.html" class="bg-red-700 hover:bg-red-800 transition px-5 py-2.5 uppercase tracking-wider text-xs font-semibold rounded-sm">
+<a href="/register/" class="bg-red-700 hover:bg-red-800 transition px-5 py-2.5 uppercase tracking-wider text-xs font-semibold rounded-sm">
   Register
 </a>
       </div>
@@ -97,7 +97,7 @@
     <nav class="w-full max-w-7xl mx-auto px-6 py-3 hidden md:flex items-center justify-end space-x-8 text-xs font-semibold uppercase tracking-widest text-gray-200 relative z-30">
     
       
-      <a href="3.html" class="hover:text-white transition">Home</a>
+      <a href="/" class="hover:text-white transition">Home</a>
       <span class="text-white/30">/</span>
       <div class="static">
   <button id="coursesBtn" class="hover:text-white transition flex items-center space-x-1 cursor-pointer focus:outline-none uppercase py-2 tracking-widest border-b-2 border-transparent">
@@ -280,7 +280,10 @@
         <div class="p-6 flex flex-col flex-grow">
           <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
           <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
-          <a href="pythonfordatascience.html" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Python for Data Science</a>
+          <a href="/courses/pythonfordatascience/" target="_self" rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Python for Data Science</a>
+          <script>
+            // No-op: keeps course cards consistent when this template is served through Django.
+          </script>
           <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Learn foundational structural matrices, array parsing architectures, and data cleaning workflows.</p>
           <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$299</span><span class="text-center">3 Months</span><span class="text-right text-gray-500">Available Now</span></div>
         </div>
@@ -294,7 +297,7 @@
         <div class="p-6 flex flex-col flex-grow">
           <div class="flex items-center gap-1.5 text-gray-500 text-[11px] font-bold tracking-wider uppercase mb-1"><span>📱</span> <span>Data Science</span></div>
           <div class="flex items-center gap-1.5 text-gray-600 text-[11px] font-bold tracking-wider uppercase mb-3"><span>💻</span> <span>ONLINE</span></div>
-          <a href="statisticsfordatascience.html"  rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Statistics for Data Science</a>
+          <a href="{% url 'course_detail' 'statisticsfordatascience' %}"  rel="noopener noreferrer" class="font-serif-penn text-2xl font-medium text-red-800 hover:text-red-950 mb-4 block leading-tight transition-colors">Statistics for Data Science</a>
           <p class="text-gray-600 text-sm font-light leading-relaxed mb-8 flex-grow">Master foundational probability setups, distribution curves, hypothesis testing, and statistical estimation.</p>
           <div class="grid grid-cols-3 text-xs font-semibold tracking-wider text-gray-600 uppercase pt-4 border-t border-gray-100"><span>$349</span><span class="text-center">4 Months</span><span class="text-right text-gray-500">Available Now</span></div>
         </div>

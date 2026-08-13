@@ -1,0 +1,2079 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentor. - Ivy League Trainer Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --penn-blue: #001432;
+        --penn-red: #990000;
+        --penn-blue-bright: #002c6c;
+        --bg-sidebar: #001432;
+        --bg-main: #f8fafc;
+        --bg-topbar: #ffffff;
+        --bg-card: #ffffff;
+        --border-color: #e2e8f0;
+        --text-primary: #0f172a;
+        --text-muted: #64748b;
+        --text-light: #ffffff;
+        --success: #059669;
+        --warning: #d97706;
+        --danger: #dc2626;
+        --info: #2563eb;
+        --font-serif: "EB Garamond", serif;
+        --font-sans: "Open Sans", sans-serif;
+        --size-h1: 2.25rem;
+        --size-h2: 1.5rem;
+        --size-body: 0.95rem;
+        --size-meta: 0.85rem;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: var(--size-body);
+        min-height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .dashboard-container {
+        display: flex;
+        width: 100%;
+        height: 100vh;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: var(--bg-sidebar);
+        color: var(--text-light);
+        display: flex;
+        flex-direction: column;
+        padding: 2.5rem 1.25rem;
+        justify-content: space-between;
+        box-shadow: 4px 0 24px rgba(0, 20, 50, 0.15);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 10;
+      }
+
+      .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .logo {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        padding-left: 0.75rem;
+        border-left: 3px solid var(--penn-red);
+      }
+
+      .logo a {
+        text-decoration: none;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: opacity 0.2s;
+      }
+
+      .logo a:hover {
+        opacity: 0.9;
+      }
+      .logo span {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1rem;
+        color: #ffffff !important;
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: var(--size-body);
+        transition: all 0.2s;
+        width: 100%;
+        text-align: left;
+      }
+
+      .nav-item i {
+        color: #ffffff !important;
+      }
+      .nav-item:hover {
+        color: #ffffff !important;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .nav-item:hover i {
+        color: #ffffff !important;
+      }
+
+      .nav-item.active {
+        color: #ffffff !important;
+        background: var(--penn-red) !important;
+        outline: none;
+      }
+
+      .nav-item.active i {
+        color: #ffffff !important;
+      }
+
+      .sidebar-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .user-profile-bottom {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .user-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 4px;
+        background: var(--penn-red);
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .logout-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 0.65rem;
+        background: rgba(255, 255, 255, 0.05);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+
+      .logout-btn:hover {
+        background: #ef4444;
+        color: var(--text-light);
+        border-color: #ef4444;
+      }
+
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        background-color: var(--bg-main);
+      }
+
+      .topbar {
+        background: var(--bg-topbar);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      }
+
+      .topbar-main {
+        padding: 1.5rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .topbar h2 {
+        font-family: var(--font-serif);
+        font-size: var(--size-h1);
+        color: var(--penn-blue);
+        font-weight: 700;
+      }
+
+      .topbar-actions {
+        display: none;
+        padding: 0 3rem 1rem 3rem;
+        gap: 0.75rem;
+        align-items: center;
+        border-top: 1px solid var(--border-color);
+        padding-top: 0.9rem;
+      }
+
+      .topbar-actions.visible {
+        display: flex;
+      }
+
+      .topbar-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+        margin-right: 0.25rem;
+        white-space: nowrap;
+      }
+
+      .topbar-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0.45rem 1rem;
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition: all 0.18s;
+        background: #f1f5f9;
+        color: var(--penn-blue);
+        border-color: var(--border-color);
+      }
+
+      .topbar-chip:hover {
+        background: var(--penn-blue);
+        color: #ffffff;
+        border-color: var(--penn-blue);
+      }
+
+      .topbar-chip:hover i {
+        color: #ffffff;
+      }
+
+      .topbar-chip.chip-assessments {
+        background: #fffbeb;
+        color: #92400e;
+        border-color: #fde68a;
+      }
+
+      .topbar-chip.chip-assessments:hover {
+        background: var(--warning);
+        color: #ffffff;
+        border-color: var(--warning);
+      }
+
+      .topbar-chip.chip-performance {
+        background: #f0fdf4;
+        color: #166534;
+        border-color: #bbf7d0;
+      }
+
+      .topbar-chip.chip-performance:hover {
+        background: var(--success);
+        color: #ffffff;
+        border-color: var(--success);
+      }
+
+      .chip-count {
+        background: rgba(0, 0, 0, 0.08);
+        border-radius: 20px;
+        padding: 1px 7px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+
+      .search-box {
+        position: relative;
+        width: 280px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 0.6rem 1rem 0.6rem 2.5rem;
+        background: #f1f5f9;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        color: var(--text-primary);
+        font-size: var(--size-meta);
+        outline: none;
+        transition: all 0.2s;
+      }
+
+      .search-box input:focus {
+        background: #ffffff;
+        border-color: var(--penn-blue-bright);
+        box-shadow: 0 0 0 3px rgba(0, 44, 108, 0.1);
+      }
+
+      .search-box i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+      }
+
+      .content-panel {
+        padding: 3rem;
+        display: none;
+      }
+      .content-panel.active-panel {
+        display: block;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .stat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        background: #f1f5f9;
+        color: var(--penn-blue-bright);
+      }
+
+      .stat-info h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.2;
+      }
+      .stat-info p {
+        color: var(--text-muted);
+        font-size: var(--size-meta);
+        font-weight: 500;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1.4fr;
+        gap: 2rem;
+      }
+
+      @media (max-width: 1024px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      .card-panel h3 {
+        font-family: var(--font-serif);
+        font-size: var(--size-h2);
+        color: var(--penn-blue);
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        max-width: 550px;
+      }
+
+      .input-group label {
+        display: block;
+        font-size: var(--size-meta);
+        font-weight: 600;
+        color: var(--penn-blue);
+        margin-bottom: 0.4rem;
+      }
+
+      .input-group input,
+      .input-group select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        color: var(--text-primary);
+        font-size: var(--size-body);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .input-group input:focus,
+      .input-group select:focus {
+        border-color: var(--penn-blue-bright);
+      }
+
+      .file-input-wrapper {
+        position: relative;
+        background: #f1f5f9;
+        border: 2px dashed var(--border-color);
+        padding: 1.5rem;
+        text-align: center;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .file-input-wrapper input[type="file"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .custom-button {
+        padding: 0.75rem 1.5rem;
+        background: var(--penn-blue);
+        color: var(--text-light);
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: var(--size-body);
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .custom-button:hover {
+        background: var(--penn-blue-bright);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 20, 50, 0.2);
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        margin-top: 1rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border-color);
+        font-size: var(--size-body);
+      }
+
+      .data-table th {
+        background-color: #f8fafc;
+        color: var(--penn-blue);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      .attendance-matrix {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .matrix-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border: 1px solid var(--border-color);
+        background: #ffffff;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .matrix-btn[data-status="present"].active {
+        background: #16a34a;
+        color: #ffffff;
+        border-color: #16a34a;
+      }
+      .matrix-btn[data-status="absent"].active {
+        background: #dc2626;
+        color: #ffffff;
+        border-color: #dc2626;
+      }
+      .matrix-btn[data-status="permission"].active {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+      }
+
+      .item-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .item-row {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        padding: 1.1rem 1.25rem;
+        border-radius: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .item-row span.tag {
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 0.3rem 0.8rem;
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+      }
+
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        margin-top: 0.5rem;
+      }
+
+      .timeline-card {
+        padding: 1rem 1.25rem;
+        border-left: 4px solid var(--penn-blue);
+        background: #f8fafc;
+        border-radius: 0 4px 4px 0;
+        border-top: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .timeline-card.prime {
+        border-left-color: var(--penn-red);
+      }
+      .timeline-meta {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .progress-track {
+        background: #e2e8f0;
+        border-radius: 4px;
+        height: 10px;
+        width: 100%;
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--penn-blue) 0%,
+          var(--penn-red) 100%
+        );
+      }
+      .badge-status {
+        padding: 4px 10px;
+        border-radius: 2px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .bg-success {
+        background: #d1fae5;
+        color: var(--success);
+      }
+      .bg-warning {
+        background: #fef3c7;
+        color: var(--warning);
+      }
+
+      #panel-notes,
+      #panel-assignments,
+      #panel-assessments {
+        color: #ffffff !important;
+      }
+
+      #panel-notes .card-panel,
+      #panel-assignments .card-panel,
+      #panel-assessments .card-panel {
+        background: var(--penn-blue) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      }
+
+      #panel-notes h3,
+      #panel-notes h4,
+      #panel-assignments h3,
+      #panel-assignments h4,
+      #panel-assessments h3,
+      #panel-assessments h4 {
+        color: #ffffff !important;
+        border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+      }
+
+      #panel-notes .input-group label,
+      #panel-assignments .input-group label,
+      #panel-assessments .input-group label {
+        color: #ffffff !important;
+      }
+
+      #panel-notes .file-input-wrapper {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 2px dashed rgba(255, 255, 255, 0.2) !important;
+      }
+
+      #panel-notes #file-label-text {
+        color: #cbd5e1 !important;
+      }
+
+      #panel-notes .item-row,
+      #panel-assignments .item-row,
+      #panel-assessments .item-row {
+        background: rgba(255, 255, 255, 0.07) !important;
+        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      }
+
+      #panel-notes .item-row h5 {
+        color: #ffffff !important;
+      }
+      #panel-notes .item-row span.tag {
+        background: #0e7490 !important;
+        color: #cffafe !important;
+        border: 1px solid #22d3ee !important;
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      #panel-notes .item-row span:not(.tag) {
+        color: #94a3b8 !important;
+      }
+      #panel-assignments .item-row span:not(.badge-status) {
+        color: #ffffff !important;
+      }
+      #panel-assignments .item-row .badge-status {
+        background: #f97316 !important;
+        color: #ffffff !important;
+        border-radius: 4px !important;
+      }
+      #panel-assessments .item-row span:not(.badge-status) {
+        color: #ffffff !important;
+      }
+      #panel-assessments .item-row .badge-status {
+        background: #4f46e5 !important;
+        color: #ffffff !important;
+        border-radius: 4px !important;
+      }
+
+      #panel-notes .custom-button,
+      #panel-assignments .custom-button,
+      #panel-assessments .custom-button {
+        background: var(--penn-red) !important;
+        color: #ffffff !important;
+      }
+
+      #panel-notes .custom-button:hover,
+      #panel-assignments .custom-button:hover,
+      #panel-assessments .custom-button:hover {
+        background: #b30000 !important;
+      }
+
+      .always-white,
+      .always-white *,
+      .always-white:hover,
+      .always-white:focus,
+      .always-white:active {
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+      }
+
+      .always-white select option {
+        color: #0f172a !important;
+        background: #ffffff !important;
+      }
+      .always-white select {
+        color: #0f172a !important;
+        background: #f8fafc !important;
+      }
+
+      .always-white input[type="date"] {
+        color: #0f172a !important;
+        background: #f8fafc !important;
+      }
+      .always-white input[type="date"]::-webkit-datetime-edit,
+      .always-white input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+      .always-white input[type="date"]::-webkit-datetime-edit-year-field,
+      .always-white input[type="date"]::-webkit-datetime-edit-month-field,
+      .always-white input[type="date"]::-webkit-datetime-edit-day-field {
+        color: #0f172a !important;
+      }
+      .always-white input[type="date"]::-webkit-datetime-edit-text {
+        color: #64748b !important;
+      }
+      .always-white input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(0) !important;
+      }
+
+      #panel-notes input[type="text"],
+      #panel-assignments input[type="text"],
+      #panel-assessments input[type="text"] {
+        background: transparent !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      }
+      #panel-notes input[type="text"]::placeholder,
+      #panel-assignments input[type="text"]::placeholder,
+      #panel-assessments input[type="text"]::placeholder {
+        color: #cbd5e1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-menu">
+          <div class="logo">
+            <a
+              href="https://www.upenn.edu/visitors"
+              target="_blank"
+              title="Explore Campus Visitors Hub"
+            >
+              <i class="fa-solid fa-building-columns"></i> Mentor<span>.</span>
+            </a>
+          </div>
+          <ul class="nav-links">
+            <li>
+              <button
+                type="button"
+                class="nav-item active"
+                onclick="switchTab('overview', this)"
+              >
+                <i class="fa-solid fa-chart-pie"></i> Overview
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="nav-item"
+                onclick="switchTab('notes', this)"
+              >
+                <i class="fa-solid fa-book-bookmark"></i> Upload Notes
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="nav-item"
+                onclick="switchTab('assignments', this)"
+              >
+                <i class="fa-solid fa-file-arrow-up"></i> Assignments
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="nav-item"
+                onclick="switchTab('assessments', this)"
+              >
+                <i class="fa-solid fa-laptop-code"></i> Assessments
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="nav-item"
+                onclick="switchTab('attendance', this)"
+              >
+                <i class="fa-solid fa-calendar-check"></i> Attendance
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="nav-item"
+                onclick="switchTab('performance', this)"
+              >
+                <i class="fa-solid fa-chart-line"></i> Performance
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-profile-bottom">
+            <div class="user-avatar">{{ avatar_initials }}</div>
+            <div>
+              <h4
+                style="font-size: 0.9rem; font-weight: 600; margin-bottom: 2px"
+              >
+                {{ trainer_email }}
+              </h4>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logoutSession()">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-main">
+            <h2 id="panel-title">Overview</h2>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="global-search"
+                placeholder="Search academic record..."
+                oninput="handleSearch(this.value)"
+              />
+            </div>
+          </div>
+
+          <div id="topbar-actions" class="topbar-actions visible">
+            <span class="topbar-label">Quick Access</span>
+            <button class="topbar-chip" onclick="triggerTabChange(1)">
+              Notes
+            </button>
+            <button class="topbar-chip" onclick="triggerTabChange(2)">
+              Assignments
+            </button>
+            <button
+              class="topbar-chip chip-assessments"
+              onclick="triggerTabChange(3)"
+            >
+              Assessments
+              <span class="chip-count" id="chip-count-assessments"
+                >{{ count_assessments }}</span
+              >
+            </button>
+            <button
+              class="topbar-chip chip-performance"
+              onclick="triggerTabChange(5)"
+            >
+              Performance
+              <span class="chip-count" id="chip-count-performance"
+                >{{ count_students }}</span
+              >
+            </button>
+          </div>
+        </header>
+
+        <section id="panel-overview" class="content-panel active-panel">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="color: var(--info); background: #eff6ff"
+              >
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-students">{{ count_students }}</h3>
+                <p>Students Enrolled</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-notes">{{ count_notes }}</h3>
+                <p>Notes Published</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="color: var(--penn-red); background: #fef2f2"
+              >
+                <i class="fa-solid fa-scroll"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-assignments">{{ count_assignments }}</h3>
+                <p>Active Courseworks</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="color: #d97706; background: #fffbeb"
+              >
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-assessments">{{ count_assessments }}</h3>
+                <p>Assessments Active</p>
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              onclick="triggerTabChange(3)"
+              style="cursor: pointer"
+            >
+              <div
+                class="stat-icon"
+                style="color: #7c3aed; background: #f5f3ff"
+              >
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-assessments-2">{{ count_assessments }}</h3>
+                <p>Assessments</p>
+              </div>
+            </div>
+            <div
+              class="stat-card"
+              onclick="triggerTabChange(5)"
+              style="cursor: pointer"
+            >
+              <div
+                class="stat-icon"
+                style="color: var(--success); background: #f0fdf4"
+              >
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div class="stat-info">
+                <h3 id="count-performance">{{ count_students }}</h3>
+                <p>Performance</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card-panel">
+              <h3>
+                <i class="fa-solid fa-timeline"></i> Upcoming Curriculum Roadmap
+              </h3>
+              <div class="timeline" id="upcoming-courses-timeline">
+                {% for course in upcoming_courses %}
+                <div
+                  class="timeline-card {% if forloop.first %}prime{% endif %}"
+                >
+                  <div class="timeline-meta">
+                    {{ course.timeline }} &bull; {{ course.date }}
+                  </div>
+                  <h4
+                    style="
+                      font-size: 1rem;
+                      font-weight: 700;
+                      color: var(--penn-blue);
+                      margin-bottom: 4px;
+                    "
+                  >
+                    {{ course.title }}
+                  </h4>
+                  <span
+                    class="tag"
+                    style="
+                      font-size: 0.7rem;
+                      font-weight: 700;
+                      color: var(--penn-red);
+                      background: rgba(153, 0, 0, 0.06);
+                      padding: 2px 6px;
+                      border-radius: 2px;
+                    "
+                    >{{ course.type }}</span
+                  >
+                </div>
+                {% empty %}
+                <p
+                  style="color: var(--text-muted); font-size: var(--size-meta)"
+                >
+                  No upcoming curriculum roadmaps assigned.
+                </p>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div
+              class="card-panel"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+              "
+            >
+              <div>
+                <h3><i class="fa-solid fa-bolt"></i> Shortcut Console</h3>
+                <p
+                  style="
+                    color: var(--text-muted);
+                    font-size: var(--size-meta);
+                    margin-bottom: 1.5rem;
+                  "
+                >
+                  Immediate structural functions for managing running classes.
+                </p>
+                <button
+                  class="custom-button"
+                  style="width: 100%; margin-bottom: 0.75rem"
+                  onclick="triggerTabChange(1)"
+                >
+                  <i class="fa-solid fa-plus"></i> Publish Material Note
+                </button>
+                <button
+                  class="custom-button"
+                  style="
+                    width: 100%;
+                    background: #f1f5f9;
+                    color: var(--penn-blue);
+                    border: 1px solid var(--border-color);
+                  "
+                  onclick="triggerTabChange(4)"
+                >
+                  Track Roster Attendance
+                </button>
+              </div>
+              <div
+                style="
+                  margin-top: 2rem;
+                  border-top: 1px solid var(--border-color);
+                  padding-top: 1rem;
+                "
+              >
+                <h4
+                  style="
+                    font-family: var(--font-serif);
+                    font-size: 1.1rem;
+                    color: var(--penn-blue);
+                    margin-bottom: 0.5rem;
+                  "
+                >
+                  System Log Matrix
+                </h4>
+                <ul
+                  class="item-list"
+                  id="activity-stream"
+                  style="max-height: 120px; overflow-y: auto"
+                ></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-notes" class="content-panel always-white">
+          <div class="card-panel">
+            <h3>Course Material Distribution</h3>
+            <form class="form-container" onsubmit="addNote(event)">
+              <div class="input-group">
+                <label for="note-title">Academic Topic Title</label>
+                <input
+                  type="text"
+                  id="note-title"
+                  placeholder="e.g., Advanced Fluid Dynamics Architectures"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="note-category">Knowledge Discipline Domain</label>
+                <select
+                  id="note-category"
+                  style="
+                    color: #0f172a !important;
+                    background: #f8fafc !important;
+                  "
+                  required
+                >
+                  <option value="Web Development">Web Development</option>
+                  <option value="Product Design">Product Design</option>
+                  <option value="Interaction Design">Interaction Design</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label>Syllabus Asset File attachment</label>
+                <div class="file-input-wrapper">
+                  <i
+                    class="fa-solid fa-cloud-arrow-up"
+                    style="font-size: 1.5rem; margin-bottom: 0.5rem"
+                  ></i>
+                  <p id="file-label-text">
+                    Click to browse files or drop structural asset document here
+                  </p>
+                  <input
+                    type="file"
+                    id="note-file"
+                    onchange="updateFileLabel(this)"
+                    required
+                  />
+                </div>
+              </div>
+              <button type="submit" class="custom-button">
+                <i class="fa-solid fa-paper-plane"></i> Release to Syllabus
+              </button>
+            </form>
+            <hr
+              style="
+                border: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin: 2.5rem 0;
+              "
+            />
+            <h4>Current Published Syllabus Notes</h4>
+            <ul
+              class="item-list"
+              id="notes-list"
+              style="margin-top: 1.25rem"
+            ></ul>
+          </div>
+        </section>
+
+        <section id="panel-assignments" class="content-panel always-white">
+          <div class="card-panel">
+            <h3>Deploy Coursework Assignments</h3>
+            <form class="form-container" onsubmit="addAssignment(event)">
+              <div class="input-group">
+                <label for="assign-title">Assignment Title Descriptor</label>
+                <input
+                  type="text"
+                  id="assign-title"
+                  placeholder="Assignment Title Descriptor"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="assign-date">Target Due Date Deadline</label>
+                <input
+                  type="date"
+                  id="assign-date"
+                  style="
+                    color: #0f172a !important;
+                    background: #f8fafc !important;
+                  "
+                  required
+                />
+              </div>
+              <button type="submit" class="custom-button">
+                <i class="fa-solid fa-plus"></i> Launch Task Roster
+              </button>
+            </form>
+            <hr
+              style="
+                border: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin: 2.5rem 0;
+              "
+            />
+            <h4>Tracked Coursework Deadlines</h4>
+            <ul
+              class="item-list"
+              id="assignments-list"
+              style="margin-top: 1.25rem"
+            >
+              {% for assignment in my_assignments %}
+              <li
+                class="item-row"
+                style="
+                  background: rgba(255, 255, 255, 0.07);
+                  border: 1px solid rgba(255, 255, 255, 0.15);
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <span style="font-weight: 600; color: #ffffff"
+                    >{{ assignment.title }}</span
+                  >
+                  <span
+                    style="font-size: 0.8rem; color: #94a3b8; margin-left: 10px"
+                    ><i class="fa-solid fa-book"></i> {{
+                    assignment.course.course_name }}</span
+                  >
+                </div>
+                <span
+                  class="badge-status"
+                  style="
+                    background: #f97316;
+                    color: #ffffff;
+                    padding: 6px 12px;
+                    border-radius: 4px;
+                  "
+                >
+                  <i class="fa-regular fa-clock"></i> Due: {{
+                  assignment.due_date|date:"M d, Y" }}
+                </span>
+              </li>
+              {% empty %}
+              <li
+                class="item-row"
+                style="
+                  justify-content: center;
+                  background: rgba(255, 255, 255, 0.03);
+                "
+              >
+                <span style="color: #cbd5e1; font-style: italic"
+                  >No assignments created yet.</span
+                >
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+
+        <section id="panel-assessments" class="content-panel always-white">
+          <div class="card-panel">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+                padding-bottom: 0.5rem;
+              "
+            >
+              <h3
+                style="border-bottom: none; margin-bottom: 0; padding-bottom: 0"
+              >
+                <i class="fa-solid fa-laptop-code"></i> Live Interactive Quizzes
+              </h3>
+
+              <!-- Links Trainer to Django Admin to add actual questions & quizzes -->
+              <a
+                href="/admin/assessments/quiz/add/"
+                target="_blank"
+                class="custom-button"
+                style="text-decoration: none"
+              >
+                <i class="fa-solid fa-plus"></i> Create New Quiz
+              </a>
+            </div>
+
+            <h4 style="margin-bottom: 1rem">My Deployed Course Assessments</h4>
+            <ul class="item-list">
+              <!-- Dynamically loops through the quizzes we passed from trainers/views.py -->
+              {% for quiz in my_quizzes %}
+              <li
+                class="item-row"
+                style="
+                  background: rgba(255, 255, 255, 0.07);
+                  border: 1px solid rgba(255, 255, 255, 0.15);
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <h5
+                    style="
+                      font-size: 1.1rem;
+                      font-weight: 700;
+                      color: #ffffff;
+                      margin-bottom: 4px;
+                    "
+                  >
+                    {{ quiz.title }}
+                  </h5>
+                  <div style="display: flex; gap: 15px">
+                    <span style="font-size: 0.85rem; color: #cbd5e1"
+                      ><i class="fa-solid fa-book"></i> Course: {{
+                      quiz.course.course_name }}</span
+                    >
+                    <span style="font-size: 0.85rem; color: #cbd5e1"
+                      ><i class="fa-solid fa-bullseye"></i> Pass Threshold: {{
+                      quiz.passing_score }}%</span
+                    >
+                  </div>
+                </div>
+                <span
+                  class="badge-status"
+                  style="
+                    background: #4f46e5;
+                    color: #ffffff;
+                    padding: 6px 12px;
+                    border-radius: 4px;
+                  "
+                  >Active</span
+                >
+              </li>
+              {% empty %}
+              <li
+                class="item-row"
+                style="
+                  justify-content: center;
+                  background: rgba(255, 255, 255, 0.03);
+                "
+              >
+                <span style="color: #cbd5e1; font-style: italic"
+                  >No quizzes uploaded yet. Click 'Create New Quiz' to configure
+                  an assessment.</span
+                >
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+
+        <section id="panel-attendance" class="content-panel">
+          <div class="card-panel">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+              "
+            >
+              <div>
+                <h3>Roster Presence Sheet</h3>
+                <div
+                  class="input-group"
+                  style="
+                    margin-top: 0.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                  "
+                >
+                  <label
+                    for="attendance-date"
+                    style="margin-bottom: 0; white-space: nowrap"
+                    >Session Roll Date:</label
+                  >
+                  <input
+                    type="date"
+                    id="attendance-date"
+                    style="padding: 0.4rem 0.75rem"
+                    onchange="handleDateChange(this.value)"
+                  />
+                </div>
+              </div>
+              <button
+                class="custom-button"
+                style="background: var(--penn-red)"
+                onclick="saveAttendance()"
+              >
+                <i class="fa-solid fa-floppy-disk"></i> Submit Attendance
+              </button>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 1.5rem">
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="color: var(--success); background: #f0fdf4"
+                >
+                  <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="stat-info">
+                  <h3 id="present-count">0</h3>
+                  <p>Present</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="color: var(--danger); background: #fef2f2"
+                >
+                  <i class="fa-solid fa-user-xmark"></i>
+                </div>
+                <div class="stat-info">
+                  <h3 id="absent-count">0</h3>
+                  <p>Absent</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div
+                  class="stat-icon"
+                  style="color: var(--info); background: #eff6ff"
+                >
+                  <i class="fa-solid fa-user-clock"></i>
+                </div>
+                <div class="stat-info">
+                  <h3 id="permission-count">0</h3>
+                  <p>Permission</p>
+                </div>
+              </div>
+            </div>
+
+            {% for batch_name, batch_students in students_by_batch.items %} {%
+            if batch_students %}
+            <div style="margin-bottom: 2rem">
+              <h4
+                style="
+                  color: var(--penn-blue);
+                  margin-bottom: 1rem;
+                  font-family: var(--font-serif);
+                "
+              >
+                <i class="fa-solid fa-users-rectangle"></i>
+                Batch: {{ batch_name }} ({{ batch_students|length }} students)
+              </h4>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student Identity</th>
+                    <th>Email ID Reference</th>
+                    <th style="text-align: center; width: 280px">
+                      Presence Verification Registry
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="attendance-batch-body"
+                  data-batch="{{ batch_name }}"
+                >
+                  {% for student in batch_students %}
+                  <tr>
+                    <td style="font-weight: 600; color: var(--penn-blue)">
+                      {{ student.user.first_name }} {{ student.user.last_name }}
+                    </td>
+                    <td
+                      style="
+                        color: var(--text-muted);
+                        font-size: var(--size-meta);
+                      "
+                    >
+                      {{ student.user.email }}
+                    </td>
+                    <td>
+                      <div class="attendance-matrix">
+                        <button
+                          class="matrix-btn"
+                          data-status="present"
+                          data-student-id="{{ student.id }}"
+                          onclick="setAttendanceStatus('{{ student.id }}', 'present')"
+                        >
+                          Present
+                        </button>
+                        <button
+                          class="matrix-btn"
+                          data-status="absent"
+                          data-student-id="{{ student.id }}"
+                          onclick="setAttendanceStatus('{{ student.id }}', 'absent')"
+                        >
+                          Absent
+                        </button>
+                        <button
+                          class="matrix-btn"
+                          data-status="permission"
+                          data-student-id="{{ student.id }}"
+                          onclick="setAttendanceStatus('{{ student.id }}', 'permission')"
+                        >
+                          Permission
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% endif %} {% endfor %} {% if not students_by_batch %}
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student Identity</th>
+                  <th>Email ID Reference</th>
+                  <th style="text-align: center; width: 280px">
+                    Presence Verification Registry
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="attendance-table-body">
+                <tr>
+                  <td
+                    colspan="3"
+                    style="
+                      text-align: center;
+                      color: var(--text-muted);
+                      padding: 2rem;
+                    "
+                  >
+                    No students enrolled in your courses yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            {% endif %}
+          </div>
+        </section>
+
+        <section id="panel-performance" class="content-panel">
+          <div class="card-panel">
+            <h3>Cohort Performance Metrics</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student Identity</th>
+                  <th>Attendance Factor</th>
+                  <th style="width: 35%">Academic Completion Track</th>
+                </tr>
+              </thead>
+              <tbody id="performance-table-body">
+                {% for student in students %}
+                <tr>
+                  <td style="font-weight: 600; color: var(--penn-blue)">
+                    {{ student.name }}
+                  </td>
+                  <td>
+                    <span
+                      class="badge-status bg-success"
+                      style="border-radius: 12px; padding: 2px 8px"
+                      >{{ student.attendance }}</span
+                    >
+                  </td>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <div class="progress-track">
+                        <div
+                          class="progress-bar"
+                          style="width: {{ student.progress }}%;"
+                        ></div>
+                      </div>
+                      <span
+                        style="
+                          font-size: 0.8rem;
+                          font-weight: 700;
+                          color: var(--text-primary);
+                          min-width: 30px;
+                        "
+                        >{{ student.progress }}%</span
+                      >
+                    </div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td
+                    colspan="3"
+                    style="
+                      text-align: center;
+                      color: var(--text-muted);
+                      padding: 2rem;
+                    "
+                  >
+                    No roster logs linked.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Store trainer profile data for JavaScript use
+      const trainerProfileData = {{ trainer_profile_json|default:"{}" }};
+
+      // Client-Side Virtual State Engine Store Syncing
+      const store = {
+          notes: [
+              { title: "Grid Alignment Reference Sheets", type: "Web Development", filename: "grid_spec_v2.pdf" },
+              { title: "Figma Component Best Practices", type: "Product Design", filename: "figma_ui_kit.fig" },
+              { title: "Micro-interactions Principles", type: "Interaction Design", filename: "interaction_curves.json" }
+          ],
+          assignments: [
+              { title: "Responsive Portfolio Site Construct", due: "2026-06-20" },
+              { title: "Design High-Fi Checkout Funnel", due: "2026-06-25" }
+          ],
+          assessments: [
+              { title: "Vanilla JS Logic Matrix", complete: true }
+          ],
+          // SAFE HYDRATION LOOP: Maps backend dataset values securely down into browser JS space rows
+          students: [
+              {% for student in students %}
+              { id: "{{ student.id }}", name: "{{ student.name }}", email: "{{ student.email }}", grade: "{{ student.grade }}", attendance: "{{ student.attendance }}", progress: {{ student.progress }} },
+              {% endfor %}
+          ],
+          logs: [
+              { text: "System console synchronized successfully", time: "Just Now" },
+              { text: "Roster matrix metrics loaded from server instance", time: "5m ago" }
+          ],
+          attendanceData: {}
+      };
+
+      // Student data is rendered directly in HTML via Django template
+      // Attendance functions will work with the HTML table directly
+
+      document.addEventListener('DOMContentLoaded', () => {
+          const today = new Date().toISOString().split('T')[0];
+          const attDateInput = document.getElementById('attendance-date');
+          if(attDateInput) attDateInput.value = today;
+          initializeAttendanceForDate(today);
+          renderAllData();
+      });
+
+      function renderAllData() {
+          renderActivityLogs();
+          renderNotesList();
+          renderAssignmentsList();
+          renderAssessmentsList();
+          renderAttendanceTable();
+          updateAttendanceSummary();
+      }
+
+      function updateTopbarActions(tabId) {
+          const strip = document.getElementById('topbar-actions');
+          if (!strip) return;
+          if (tabId === 'overview') {
+              strip.classList.add('visible');
+          } else {
+              strip.classList.remove('visible');
+          }
+      }
+
+      function switchTab(tabId, element) {
+          try {
+              console.log('Switching to tab:', tabId);
+
+              // Remove active class from all panels
+              const allPanels = document.querySelectorAll('.content-panel');
+              allPanels.forEach(panel => {
+                  panel.classList.remove('active-panel');
+              });
+
+              // Remove active class from all nav items
+              const allNavItems = document.querySelectorAll('.nav-item');
+              allNavItems.forEach(btn => {
+                  btn.classList.remove('active');
+              });
+
+              // Add active class to target panel
+              const targetPanel = document.getElementById(`panel-${tabId}`);
+              if (targetPanel) {
+                  targetPanel.classList.add('active-panel');
+                  console.log('Panel shown:', targetPanel.id);
+              } else {
+                  console.error('Panel not found:', `panel-${tabId}`);
+              }
+
+              // Add active class to clicked nav item
+              if (element) {
+                  element.classList.add('active');
+              }
+
+              // Update title
+              const titleHeader = document.getElementById('panel-title');
+              if(titleHeader) {
+                  titleHeader.innerText = tabId.charAt(0).toUpperCase() + tabId.slice(1);
+              }
+
+              updateTopbarActions(tabId);
+
+              console.log('Tab switch complete');
+          } catch (error) {
+              console.error('Error switching tabs:', error);
+          }
+      }
+
+      function triggerTabChange(navIndex) {
+          const navButtons = document.querySelectorAll('.nav-links .nav-item');
+          if (navButtons[navIndex]) navButtons[navIndex].click();
+      }
+
+      function renderActivityLogs() {
+          const container = document.getElementById('activity-stream');
+          if(!container) return;
+          container.innerHTML = store.logs.map(log => `
+              <li style="display:flex; justify-content:space-between; font-size:var(--size-meta); border-bottom:1px solid #f1f5f9; padding-bottom:6px;">
+                  <span style="color:var(--text-primary); font-weight:500;">${log.text}</span>
+                  <span style="color:var(--text-muted);">${log.time}</span>
+              </li>
+          `).join('');
+      }
+
+      function renderNotesList() {
+          const container = document.getElementById('notes-list');
+          if(!container) return;
+          container.innerHTML = store.notes.map(note => `
+              <li class="item-row" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);">
+                  <div>
+                      <h5 style="font-size:0.95rem; font-weight:600; color:#ffffff;">${note.title}</h5>
+                      <span style="font-size:0.8rem; color:#94a3b8;"><i class="fa-solid fa-paperclip"></i> ${note.filename}</span>
+                  </div>
+                  <span class="tag" style="background:#0e7490 !important; color:#cffafe !important; border:1px solid #22d3ee !important;">${note.type}</span>
+              </li>
+          `).join('');
+      }
+
+        // Assignments are rendered directly in HTML via Django template
+
+      function renderAssessmentsList() {
+          const container = document.getElementById('assessments-list');
+          if(!container) return;
+          container.innerHTML = store.assessments.map(assess => `
+              <li class="item-row">
+                  <span style="font-weight:600;">${assess.title}</span>
+                  <span class="badge-status bg-success">Active Deployment</span>
+              </li>
+          `).join('');
+      }
+
+      function initializeAttendanceForDate(date) {
+          if (!store.attendanceData[date]) {
+              store.attendanceData[date] = {};
+              store.students.forEach(s => {
+                  store.attendanceData[date][s.id] = 'present';
+              });
+          }
+      }
+
+      function handleDateChange(selectedDate) {
+          initializeAttendanceForDate(selectedDate);
+          renderAttendanceTable();
+      }
+
+      function setAttendanceStatus(studentId, status) {
+          const currentDate = document.getElementById('attendance-date').value;
+          if (!store.attendanceData[currentDate]) store.attendanceData[currentDate] = {};
+          store.attendanceData[currentDate][studentId] = status;
+          renderAttendanceTable();
+      }
+
+      function updateAttendanceSummary() {
+          const dateInput = document.getElementById('attendance-date');
+          if(!dateInput) return;
+          const currentDate = dateInput.value;
+          const records = store.attendanceData[currentDate] || {};
+          let present = 0, absent = 0, permission = 0;
+
+          store.students.forEach(student => {
+              const status = records[student.id] || 'present';
+              if (status === 'present') present++;
+              else if (status === 'absent') absent++;
+              else if (status === 'permission') permission++;
+          });
+
+          const pCount = document.getElementById('present-count');
+          const aCount = document.getElementById('absent-count');
+          const permCount = document.getElementById('permission-count');
+
+          if(pCount) pCount.innerText = present;
+          if(aCount) aCount.innerText = absent;
+          if(permCount) permCount.innerText = permission;
+      }
+
+      function renderAttendanceTable() {
+          const container = document.getElementById('attendance-table-body');
+          const dateInput = document.getElementById('attendance-date');
+          if(!container || !dateInput) return;
+          const currentDate = dateInput.value;
+
+          container.innerHTML = store.students.map(s => {
+              const activeStatus = (store.attendanceData[currentDate] && store.attendanceData[currentDate][s.id]) || 'present';
+
+              return `
+                  <tr>
+                      <td style="font-weight: 600; color: var(--penn-blue);">${s.name}</td>
+                      <td style="color: var(--text-muted); font-size: var(--size-meta);">${s.email}</td>
+                      <td>
+                          <div class="attendance-matrix">
+                              <button class="matrix-btn ${activeStatus === 'present' ? 'active' : ''}" data-status="present" onclick="setAttendanceStatus('${s.id}', 'present')">Present</button>
+                              <button class="matrix-btn ${activeStatus === 'absent' ? 'active' : ''}" data-status="absent" onclick="setAttendanceStatus('${s.id}', 'absent')">Absent</button>
+                              <button class="matrix-btn ${activeStatus === 'permission' ? 'active' : ''}" data-status="permission" onclick="setAttendanceStatus('${s.id}', 'permission')">Permission</button>
+                          </div>
+                      </td>
+                  </tr>
+              `;
+          }).join('');
+
+          updateAttendanceSummary();
+      }
+
+      function saveAttendance() {
+          const currentDate = document.getElementById('attendance-date').value;
+          updateAttendanceSummary();
+          pushActivityLog(`Archived roll call registry grid for (${currentDate})`);
+          alert(`Roster sheet records for ${currentDate} safely saved down.`);
+      }
+
+      function updateFileLabel(input) {
+          const fileName = input.files[0]?.name || "Click to browse files or drop structural asset document here";
+          document.getElementById('file-label-text').innerText = fileName;
+      }
+
+      // Replace your existing addNote function in dashboard.html
+async function addNote(e) {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append('title', document.getElementById('note-title').value);
+    formData.append('category', document.getElementById('note-category').value);
+    formData.append('file', document.getElementById('note-file').files[0]);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+    const response = await fetch("{% url 'trainers:upload_note' %}", {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+
+    if (response.ok) {
+        alert("Note uploaded successfully!");
+        location.reload(); // Refresh to show new note in the list
+    }
+}
+
+      function addAssignment(e) {
+          e.preventDefault();
+          const title = document.getElementById('assign-title').value;
+          const due = document.getElementById('assign-date').value;
+          store.assignments.unshift({ title, due });
+          pushActivityLog(`Deployed assignment roster: "${title}"`);
+          e.target.reset();
+          renderAllData();
+      }
+
+      function addAssessment(e) {
+          e.preventDefault();
+          const title = document.getElementById('assess-title').value;
+          store.assessments.unshift({ title, complete: false });
+          pushActivityLog(`Initialized assessment cluster: "${title}"`);
+          e.target.reset();
+          renderAllData();
+      }
+
+      function pushActivityLog(text) {
+          store.logs.unshift({ text, time: "Just Now" });
+          renderActivityLogs();
+      }
+
+      function handleSearch(query) {
+          const q = query.toLowerCase();
+          if (!q) {
+              renderAttendanceTable();
+              return;
+          }
+
+          const filteredStudents = store.students.filter(s => s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q));
+          const attendanceContainer = document.getElementById('attendance-table-body');
+          const currentDate = document.getElementById('attendance-date').value;
+
+          if(!attendanceContainer) return;
+          attendanceContainer.innerHTML = filteredStudents.map(s => {
+              const activeStatus = (store.attendanceData[currentDate] && store.attendanceData[currentDate][s.id]) || 'present';
+              return `
+                  <tr>
+                      <td style="font-weight: 600; color: var(--penn-blue);">${s.name}</td>
+                      <td style="color: var(--text-muted); font-size: var(--size-meta);">${s.email}</td>
+                      <td>
+                          <div class="attendance-matrix">
+                              <button class="matrix-btn ${activeStatus === 'present' ? 'active' : ''}" data-status="present" onclick="setAttendanceStatus('${s.id}', 'present')">Present</button>
+                              <button class="matrix-btn ${activeStatus === 'absent' ? 'active' : ''}" data-status="absent" onclick="setAttendanceStatus('${s.id}', 'absent')">Absent</button>
+                              <button class="matrix-btn ${activeStatus === 'permission' ? 'active' : ''}" data-status="permission" onclick="setAttendanceStatus('${s.id}', 'permission')">Permission</button>
+                          </div>
+                      </td>
+                  </tr>
+              `;
+          }).join('');
+      }
+
+      // Profile Edit Modal Functions
+      function showProfileModal() {
+          const modal = document.getElementById('profile-modal');
+          if (modal) {
+              modal.style.display = 'flex';
+              // Pre-fill with current user data
+              const profileData = window.trainerProfileData || {};
+              if (profileData && profileData.name) {
+                  document.getElementById('profile-name').value = profileData.name || '';
+                  document.getElementById('profile-email').value = profileData.email || '';
+                  document.getElementById('profile-specialization').value = profileData.specialization || '';
+              }
+          }
+      }
+
+      function closeProfileModal() {
+          const modal = document.getElementById('profile-modal');
+          if (modal) {
+              modal.style.display = 'none';
+          }
+      }
+
+      function saveProfile(e) {
+          e.preventDefault();
+          const name = document.getElementById('profile-name').value;
+          const email = document.getElementById('profile-email').value;
+          const specialization = document.getElementById('profile-specialization').value;
+
+          // Here you would typically make an AJAX call to save the profile
+          // For now, we'll just show an alert
+          alert('Profile update functionality would be implemented here.\n\nName: ' + name + '\nEmail: ' + email + '\nSpecialization: ' + specialization);
+          closeProfileModal();
+          pushActivityLog('Trainer profile update requested');
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function(event) {
+          const modal = document.getElementById('profile-modal');
+          if (event.target == modal) {
+              closeProfileModal();
+          }
+      }
+
+      // 🛡️ CRITICAL ACTION PIPELINE: Formulates form submission safely to bypass security context rules
+      function logoutSession() {
+          if (confirm("Terminate secure running academic workstation environment?")) {
+              const form = document.createElement('form');
+              form.method = 'POST';
+              form.action = "{% url 'trainers:trainer_logout' %}";
+
+              const csrfInput = document.createElement('input');
+              csrfInput.type = 'hidden';
+              csrfInput.name = 'csrfmiddlewaretoken';
+              csrfInput.value = '{{ csrf_token }}';
+
+              form.appendChild(csrfInput);
+              document.body.appendChild(form);
+              form.submit();
+          }
+      }
+    </script>
+
+    <!-- Profile Edit Modal -->
+    <div
+      id="profile-modal"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        class="card-panel"
+        style="
+          max-width: 500px;
+          width: 90%;
+          max-height: 90vh;
+          overflow-y: auto;
+          position: relative;
+        "
+      >
+        <button
+          onclick="closeProfileModal()"
+          style="
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+          "
+        >
+          &times;
+        </button>
+        <h3
+          style="
+            font-family: var(--font-serif);
+            color: var(--penn-blue);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.5rem;
+          "
+        >
+          <i class="fa-solid fa-user-pen"></i> Edit Trainer Profile
+        </h3>
+        <form class="form-container" onsubmit="saveProfile(event)">
+          <div class="input-group">
+            <label for="profile-name">Full Name</label>
+            <input
+              type="text"
+              id="profile-name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="profile-email">Email Address</label>
+            <input
+              type="email"
+              id="profile-email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="profile-specialization">Specialization</label>
+            <input
+              type="text"
+              id="profile-specialization"
+              placeholder="e.g., Python Django, Data Science"
+              required
+            />
+          </div>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem">
+            <button type="submit" class="custom-button" style="flex: 1">
+              <i class="fa-solid fa-check"></i> Save Changes
+            </button>
+            <button
+              type="button"
+              class="custom-button"
+              style="flex: 1; background: #64748b"
+              onclick="closeProfileModal()"
+            >
+              <i class="fa-solid fa-xmark"></i> Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

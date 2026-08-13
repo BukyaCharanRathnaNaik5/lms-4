@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Computer Vision</h1>
       <p class="hero-subtitle">Discover how computers gain high-level understanding from digital images or videos, from classical image processing to deep-learning visual systems.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'computervision' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -98,7 +99,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Introduction to Deep Learning with Python</h1>
       <p class="hero-subtitle">Master the fundamentals of neural networks, design advanced deep architectures, and solve complex computer vision and NLP challenges using Python and modern frameworks.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'deeplearning' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

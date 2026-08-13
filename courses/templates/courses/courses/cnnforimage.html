@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Convolutional Neural Networks for Image Processing</h1>
       <p class="hero-subtitle">Master the processing of visual data. Learn to implement custom convolutional layers, handle pixel representations, and design production-grade networks for computer vision tasks.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'cnnforimage' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

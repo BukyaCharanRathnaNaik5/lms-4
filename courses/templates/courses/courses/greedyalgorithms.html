@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -100,7 +101,7 @@
       <span class="category-badge">Algorithms</span>
       <h1>Greedy Algorithms</h1>
       <p class="hero-subtitle">Learn how greedy strategies solve optimization problems efficiently, from activity selection to coin change and beyond.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'greedyalgorithms' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.template.loader import get_template
+from django.contrib import messages
 from xhtml2pdf import pisa  
 
 # Central database models
@@ -27,9 +28,19 @@ def course_detail(request, course_name):
     # Add the extra 'courses/' step to match your exact file tree nesting layout
     template_path = f"courses/courses/{course_name}.html"
     
+    # Try to get the course object from database
+    course = None
+    for c in Course.objects.all():
+        if c.course_name.lower().replace(' ', '') == course_name.lower():
+            course = c
+            break
+    
     try:
         get_template(template_path)
-        return render(request, template_path, {'course_name': course_name})
+        context = {'course_name': course_name}
+        if course:
+            context['course'] = course
+        return render(request, template_path, context)
     except TemplateDoesNotExist:
         raise Http404("This course layout template does not exist.")
 
@@ -43,23 +54,94 @@ def course_list(request):
 
 
 
-@login_required
+@login_required(login_url='students:student_register')
 def my_courses(request):
     """
     Renders the custom student dashboard tracking courses the logged-in user belongs to.
     """
     try:
         student_profile = Student.objects.get(user=request.user)
-        enrolled_courses = student_profile.courses.all() if hasattr(student_profile, 'courses') else Course.objects.all()
+        enrolled_courses = student_profile.enrolled_courses.all() if hasattr(student_profile, 'enrolled_courses') else Course.objects.none()
     except Student.DoesNotExist:
-        enrolled_courses = None
+        enrolled_courses = Course.objects.none()
         
     return render(request, 'courses/my_courses.html', {
         'enrolled_courses': enrolled_courses
     })
 
 
-@login_required
+def enroll_with_login(request, course_name):
+    """
+    Handles enrollment with login redirect flow.
+    If user is not logged in, redirects to student login page.
+    After login, user is automatically enrolled in the course.
+    """
+    from django.utils.text import slugify
+    
+    # Try to find the course by matching the course_name slug
+    course = None
+    
+    # First try to find by matching the template name to course_name
+    for c in Course.objects.all():
+        # Match if the filename (course_name) matches the course name
+        if slugify(c.course_name).lower() == course_name.lower():
+            course = c
+            break
+    
+    # If course doesn't exist, create it automatically
+    if not course:
+        # Create a readable course name from the slug
+        readable_name = course_name.replace('_', ' ').replace('-', ' ').title()
+        
+        # Create the course if it doesn't exist
+        course, created = Course.objects.get_or_create(
+            course_name=readable_name,
+            defaults={
+                'duration': '3 Months',
+                'description': f'Course on {readable_name}'
+            }
+        )
+        
+        if created:
+            print(f"Created new course: {readable_name}")
+    
+    # Check if user is authenticated
+    if not request.user.is_authenticated:
+        # Store the enrollment intent in session
+        request.session['pending_enrollment'] = course.id
+        # Redirect to student login/register page with next parameter
+        return redirect(f'/students/register/?mode=signin&next=/courses/enroll/{course_name}/')
+    
+    # User is logged in, proceed with enrollment
+    try:
+        student_profile = Student.objects.get(user=request.user)
+        
+        # Check if student is already enrolled
+        if student_profile.enrolled_courses.filter(id=course.id).exists():
+            messages.info(request, f"You are already enrolled in {course.course_name}")
+            return redirect('courses:course_detail', course_name=course_name)
+        
+        # Safely associate this course with the student's enrollment tracks
+        if hasattr(student_profile, 'enrolled_courses'):
+            student_profile.enrolled_courses.add(course)
+            messages.success(request, f"Successfully enrolled in {course.course_name}!")
+        
+        # Clear the pending enrollment from session
+        if 'pending_enrollment' in request.session:
+            del request.session['pending_enrollment']
+            
+    except Student.DoesNotExist:
+        messages.error(request, "You need a student account to enroll in courses.")
+        return redirect('students:student_register')
+    
+    # Redirect to my courses page or course detail
+    next_url = request.GET.get('next')
+    if next_url and next_url.startswith('/courses/'):
+        return redirect(next_url)
+    return redirect('courses:my_courses')
+
+
+@login_required(login_url='students:student_register')
 def enroll_in_course(request, course_id):
     """
     FIX: Handles student enrollment actions into a target course curriculum block.
@@ -68,13 +150,13 @@ def enroll_in_course(request, course_id):
     try:
         student_profile = Student.objects.get(user=request.user)
         # Safely associate this course with the student's enrollment tracks
-        if hasattr(student_profile, 'courses'):
-            student_profile.courses.add(course)
+        if hasattr(student_profile, 'enrolled_courses'):
+            student_profile.enrolled_courses.add(course)
     except Student.DoesNotExist:
         # Pass a fallback warning stream if an admin account attempts actions
         return HttpResponse("Admin/Trainer accounts cannot enroll in course rosters.", status=400)
         
-    return redirect('my_courses')
+    return redirect('courses:my_courses')
 
 
 @login_required

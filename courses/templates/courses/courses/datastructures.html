@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -102,7 +103,7 @@
       <span class="category-badge">Computer Science</span>
       <h1>Data Structures with Python</h1>
       <p class="hero-subtitle">Master the fundamentals of data organization, manipulation, and efficiency using Python through hands-on coding and problem-solving.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'datastructures' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

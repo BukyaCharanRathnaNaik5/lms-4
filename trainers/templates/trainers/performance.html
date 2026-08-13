@@ -1,0 +1,75 @@
+{% extends 'trainers/base.html' %}
+
+{% block content %}
+<div class="card-panel">
+    <h3>Cohort Progress Overview</h3>
+    <canvas id="cohortChart" style="max-height: 250px;"></canvas>
+
+    <div class="performance-container" style="display: flex; gap: 2rem; margin-top: 30px;">
+        <div class="left-panel" style="flex: 1;">
+            <h3>Student Roster</h3>
+            <div class="student-list">
+                {% for student in students %}
+                <a href="?student_id={{ student.id }}" class="student-box {% if selected_student.id == student.id %}active{% endif %}">
+                    {{ student.user.first_name }} {{ student.user.last_name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="right-panel" style="flex: 1; background: #fdfdfd; padding: 25px; border: 1px solid #ddd; border-radius: 12px; height: fit-content;">
+            {% if selected_student %}
+                <h3>{{ selected_student.user.first_name }}'s Profile</h3>
+                <p><strong>Course:</strong> {{ selected_student.course_name|default:"General" }}</p>
+                <hr>
+                <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+    <div class="stat-item"><strong>Attendance:</strong> {{ selected_student.attendance_records.count }}</div>
+    <div class="stat-item"><strong>Submitted:</strong> {{ selected_student.submitted_count }}</div>
+    <div class="stat-item"><strong>Pending:</strong> {{ selected_student.pending_count }}</div>
+    <div class="stat-item"><strong>Assessments:</strong> {{ selected_student.quizattempt.count }}</div>
+</div>
+            {% else %}
+                <div style="text-align: center; color: #888; padding: 40px;">
+                    <p>Select a student from the list to view their detailed performance analytics.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .student-list { display: flex; flex-direction: column; gap: 10px; }
+    .student-box {
+        border: 2px solid #001432;
+        padding: 15px;
+        border-radius: 8px;
+        background-color: #fff;
+        text-decoration: none;
+        color: #333;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+    .student-box:hover, .student-box.active {
+        background-color: #001432;
+        color: #fff;
+    }
+    .stat-item { background: #eee; padding: 10px; border-radius: 5px; font-size: 0.9em; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('cohortChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [{% for s in students %}'{{ s.user.first_name }}',{% endfor %}],
+            datasets: [{
+                label: 'Progress %',
+                data: [{% for s in students %}{{ s.progress|default:0 }},{% endfor %}],
+                backgroundColor: '#001432'
+            }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+    });
+</script>
+{% endblock %}

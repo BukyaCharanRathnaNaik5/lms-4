@@ -9,4 +9,5 @@ urlpatterns = [
     # Update this line to point to your actual view function name
     path('register/', views.student_auth_handler, name='student_register'),
     path('auth/', views.student_auth_handler, name='auth_handler'),
+    path('logout/', views.logout_view, name='logout'),
 ]

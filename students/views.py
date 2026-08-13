@@ -2,10 +2,18 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import Student
-from courses.models import Batch
 from django.contrib.auth.decorators import login_required
-from assessments.models import Quiz # <--- ADDED: Import the Quiz model
+
+from .models import Student
+from courses.models import Batch, Course
+from assessments.models import Quiz 
+from attendance.models import Attendance  # <--- IMPORTED: To fetch real-time attendance metrics
+
+from django.contrib.auth import logout
+from django.shortcuts import redirect
+from django.contrib import messages
+
+
 
 def student_auth_handler(request):
     if request.method == 'POST':
@@ -83,7 +91,26 @@ def student_auth_handler(request):
                 if hasattr(user, 'student'):
                     auth_login(request, user)  # Securely log them in
                     messages.success(request, f"Welcome back, {user.first_name}!")
-                    return redirect('students:student_dashboard') 
+                    
+                    # Check if there's a pending enrollment from session
+                    if 'pending_enrollment' in request.session:
+                        try:
+                            course_id = request.session['pending_enrollment']
+                            course = Course.objects.get(id=course_id)
+                            student_profile = user.student
+                            student_profile.enrolled_courses.add(course)
+                            messages.success(request, f"You have been enrolled in {course.course_name}!")
+                            del request.session['pending_enrollment']
+                            return redirect('courses:course_detail', course_name=get_course_slug(course))
+                        except (Course.DoesNotExist, Student.DoesNotExist):
+                            pass
+                    
+                    # Check for next parameter
+                    next_url = request.GET.get('next')
+                    if next_url:
+                        return redirect(next_url)
+                    
+                    return redirect('students:student_dashboard')
                 else:
                     messages.error(request, "Account found, but you are not registered as a student.")
             else:
@@ -97,6 +124,12 @@ def student_auth_handler(request):
     return render(request, 'register.html', {'batches': batches})
 
 
+def get_course_slug(course):
+    """Helper to get slugified course name from Course object for URL routing"""
+    from django.utils.text import slugify
+    return slugify(course.course_name).lower()
+
+
 # ==========================================
 # SECURED DASHBOARD VIEW LINKED TO URLS.PY
 # ==========================================
@@ -106,20 +139,24 @@ def student_dashboard(request):
         # Get the profile of the logged-in student
         student_profile = request.user.student 
         
-        # 1. Dynamically count registered courses (FIXED to use enrolled_courses)
+        # 1. Dynamically count registered courses
         courses_count = student_profile.enrolled_courses.count()
         
-        # --- NEW LOGIC: FETCH ACTUAL QUIZZES ---
-        # Fetch quizzes for any course the student is currently enrolled in
+        # 2. Fetch quizzes for any course the student is currently enrolled in
         available_quizzes = Quiz.objects.filter(course__in=student_profile.enrolled_courses.all())
 
-        # 2. Get attendance metrics
-        present = getattr(student_profile, 'present_count', 0)
-        absent = getattr(student_profile, 'absent_count', 0)
-        total_classes = present + absent
+        # --- REAL-TIME ATTENDANCE LOGIC ROUTINE ---
+        # Query attendance metrics directly from Attendance model for accurate updates
+        student_records = Attendance.objects.filter(student=student_profile)
         
-        # Calculate overall attendance percentage safely
-        attendance_percentage = int((present / total_classes) * 100) if total_classes > 0 else 0
+        present = student_records.filter(status='Present').count()
+        absent = student_records.filter(status='Absent').count()
+        late = student_records.filter(status='Late').count()
+        
+        total_classes = student_records.count()
+        
+        # Calculate overall attendance percentage safely matching view_attendance.py pattern
+        attendance_percentage = round((present / total_classes) * 100, 1) if total_classes > 0 else 0
         
     except AttributeError:
         # Fallback if a user logs in but doesn't have a student profile created yet
@@ -128,16 +165,35 @@ def student_dashboard(request):
         attendance_percentage = 0
         present = 0
         absent = 0
+        late = 0
         available_quizzes = []
+        student_records = []
 
-    # Pass all real-time values to your HTML layout
+    if student_profile:
+        enrolled_courses_list = student_profile.enrolled_courses.all()
+        courses_count = enrolled_courses_list.count()
+    else:
+        enrolled_courses_list = Course.objects.none()
+        courses_count = 0
+    
     context = {
         'student': student_profile,
         'courses_count': courses_count,
         'attendance_percentage': attendance_percentage,
         'present_count': present,
         'absent_count': absent,
-        'quizzes': available_quizzes, # <--- NEW: Passed to HTML
+        'late_count': late,  # Accessible within dashboard if needed
+        'quizzes': available_quizzes,
+        'enrolled_courses': enrolled_courses_list,
+        'attendance_records': student_records,
     }
     
     return render(request, 'dashboard.html', context)
+
+def logout_view(request):
+    """
+    Clears the user session and redirects to the register page.
+    """
+    logout(request) # This actually terminates the session
+    # Redirect using the URL name defined in your app_name='students' namespace
+    return redirect('students:student_register')

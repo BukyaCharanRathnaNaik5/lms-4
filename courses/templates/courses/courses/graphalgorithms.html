@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -91,7 +92,7 @@
       <span class="category-badge">Algorithms</span>
       <h1>Graph Algorithms</h1>
       <p class="hero-subtitle">Explore fundamental graph algorithms including traversal, shortest paths, spanning trees, and network flows, with hands-on Python implementations.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'graphalgorithms' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

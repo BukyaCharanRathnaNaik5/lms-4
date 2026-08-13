@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Computer Science</span>
       <h1>Computational Geometry</h1>
       <p class="hero-subtitle">Design, analyze, and implement efficient algorithms for geometric problems underpinning computer graphics, robotics, and geographic information systems (GIS).</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'computationalgeometry' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

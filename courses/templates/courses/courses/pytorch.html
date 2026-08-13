@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -98,7 +99,7 @@
       <span class="category-badge">Computer Science</span>
       <h1>Introduction to PyTorch</h1>
       <p class="hero-subtitle">Learn to manipulate tensors, build neural network architectures, and harness the power of dynamic computation graphs using PyTorch.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'pytorch' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

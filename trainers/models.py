@@ -30,3 +30,15 @@ class Trainer(models.Model):
         Returns a human-readable string representation of the Trainer object.
         """
         return f"{self.name} ({self.specialization})"
+
+# LMS 3/trainers/models.py
+
+class Note(models.Model):
+    trainer = models.ForeignKey(Trainer, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    category = models.CharField(max_length=100)
+    file = models.FileField(upload_to='trainer_notes/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title

@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ethical Hacking | Titans Professional & Lifelong Learning</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@
             <p class="hero-subtitle">
                 Learn how hackers think and how to protect systems by identifying and fixing security vulnerabilities.
             </p>
-            <a href="#" class="enroll-btn">Enroll Now</a>
+            <a href="{% url 'courses:enroll_with_login' 'ethicalhacking' %}" class="enroll-btn">Enroll Now</a>
         </div>
     </section>
 
@@ -76,7 +77,7 @@ By the end of this course, students will be able to perform basic penetration te
 
             <div class="facts-card">
                 <div class="facts-banner">
-                    <img src="" alt="">
+                <img src="{% static 'courses/courses/pythonfordatascience/images/ethicalhacking.jpg' %}" alt="Ethical Hacking">    
                 </div>   
             </div>
 

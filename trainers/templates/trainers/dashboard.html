@@ -6,8 +6,9 @@
     <title>Mentor. - Ivy League Trainer Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        
         :root {
             --penn-blue: #001432;
             --penn-red: #990000;
@@ -598,7 +599,7 @@
             <div class="sidebar-menu">
                 <div class="logo">
                     <a href="https://www.upenn.edu/visitors" target="_blank" title="Explore Campus Visitors Hub">
-                        <i class="fa-solid fa-building-columns"></i> Mentor<span>.</span>
+                        <i class="fa-solid fa-building-columns"></i> Trainer<span></span>
                     </a>
                 </div>
                 <ul class="nav-links">
@@ -607,21 +608,23 @@
                     <li><button class="nav-item" onclick="switchTab('assignments', this)"><i class="fa-solid fa-file-arrow-up"></i> Assignments</button></li>
                     <li><button class="nav-item" onclick="switchTab('assessments', this)"><i class="fa-solid fa-laptop-code"></i> Assessments</button></li>
                     <li><button class="nav-item" onclick="switchTab('attendance', this)"><i class="fa-solid fa-calendar-check"></i> Attendance</button></li>
-                    <li><button class="nav-item" onclick="switchTab('performance', this)"><i class="fa-solid fa-chart-line"></i> Performance</button></li>
-                </ul>
+                    <button class="nav-item" onclick="window.location.href='{% url 'trainers:performance_dashboard' %}'">
+    <i class="fa-solid fa-chart-line"></i> Performance
+</button></ul>
             </div>
             
             <div class="sidebar-footer">
-                <div class="user-profile-bottom">
-                    <div class="user-avatar">{{ avatar_initials }}</div>
-                    <div>
-                        <h4 style="font-size:0.9rem; font-weight:600; margin-bottom: 2px;">{{ trainer_email }}</h4>
-                    </div>
-                </div>
-                <button class="logout-btn" onclick="logoutSession()">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </button>
-            </div>
+    <div class="user-profile-bottom">
+        <div class="user-avatar">{{ avatar_initials }}</div>
+        <div>
+            <h4 style="font-size:0.9rem; font-weight:600; margin-bottom: 2px;">{{ trainer_name }}</h4>
+            <p style="font-size:0.75rem; color: rgba(255, 255, 255, 0.6);">{{ trainer_email }}</p>
+        </div>
+    </div>
+    <button class="logout-btn" onclick="logoutSession()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </button>
+</div>
         </aside>
 
         <main class="main-content">
@@ -650,25 +653,29 @@
             <section id="panel-overview" class="content-panel active-panel">
                 <div class="stats-grid">
                     <div class="stat-card">
-                        <div class="stat-icon" style="color: var(--info); background: #eff6ff;"><i class="fa-solid fa-users"></i></div>
-                        <div class="stat-info"><h3 id="count-students">{{ count_students }}</h3><p>Students Enrolled</p></div>
-                    </div>
+    <div class="stat-icon" style="color: var(--info); background: #eff6ff;"><i class="fa-solid fa-users"></i></div>
+    <div class="stat-info"><h3 id="count-students">4</h3><p>Students Enrolled</p></div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    <div class="stat-info"><h3 id="count-notes">12</h3><p>Notes Published</p></div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon" style="color: var(--penn-red); background: #fef2f2;"><i class="fa-solid fa-scroll"></i></div>
+    <div class="stat-info"><h3 id="count-assignments">8</h3><p>Active Courseworks</p></div>
+</div>
+<div class="stat-card">
+    <div class="stat-icon" style="color: #d97706; background: #fffbeb;"><i class="fa-solid fa-star"></i></div>
+    <div class="stat-info"><h3 id="count-assessments">5</h3><p>Assessments Active</p></div>
+</div>
+                   
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <div class="stat-info"><h3 id="count-notes">{{ count_notes }}</h3><p>Notes Published</p></div>
+                        <div class="stat-info"><h3 id="count-notes">{{ count_notes }}</h3><p>Conduct Assessments</p></div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="color: var(--penn-red); background: #fef2f2;"><i class="fa-solid fa-scroll"></i></div>
-                        <div class="stat-info"><h3 id="count-assignments">{{ count_assignments }}</h3><p>Active Courseworks</p></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon" style="color: #d97706; background: #fffbeb;"><i class="fa-solid fa-star"></i></div>
-                        <div class="stat-info"><h3 id="count-assessments">{{ count_assessments }}</h3><p>Assessments Active</p></div>
-                    </div>
-                    <div class="stat-card" onclick="triggerTabChange(3)" style="cursor:pointer;">
-                        <div class="stat-icon" style="color: #7c3aed; background: #f5f3ff;"><i class="fa-solid fa-laptop-code"></i></div>
-                        <div class="stat-info"><h3 id="count-assessments-2">{{ count_assessments }}</h3><p>Assessments</p></div>
-                    </div>
+                    
+                    
+                    
                     <div class="stat-card" onclick="triggerTabChange(5)" style="cursor:pointer;">
                         <div class="stat-icon" style="color: var(--success); background: #f0fdf4;"><i class="fa-solid fa-chart-line"></i></div>
                         <div class="stat-info"><h3 id="count-performance">{{ count_students }}</h3><p>Performance</p></div>
@@ -760,116 +767,98 @@
 
             <section id="panel-assessments" class="content-panel always-white">
                 <div class="card-panel">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom: 2px solid rgba(255, 255, 255, 0.2); padding-bottom: 0.5rem;">
-                        <h3 style="border-bottom:none; margin-bottom:0; padding-bottom:0;"><i class="fa-solid fa-laptop-code"></i> Live Interactive Quizzes</h3>
-                        
-                        <!-- Links Trainer to Django Admin to add actual questions & quizzes -->
-                        <a href="/admin/assessments/quiz/add/" target="_blank" class="custom-button" style="text-decoration:none;">
-                            <i class="fa-solid fa-plus"></i> Create New Quiz
-                        </a>
-                    </div>
-                    
-                    <h4 style="margin-bottom: 1rem;">My Deployed Course Assessments</h4>
-                    <ul class="item-list">
-                        <!-- Dynamically loops through the quizzes we passed from trainers/views.py -->
-                        {% for quiz in my_quizzes %}
-                        <li class="item-row" style="background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h5 style="font-size:1.1rem; font-weight:700; color:#ffffff; margin-bottom: 4px;">{{ quiz.title }}</h5>
-                                <div style="display: flex; gap: 15px;">
-                                    <span style="font-size:0.85rem; color:#cbd5e1;"><i class="fa-solid fa-book"></i> Course: {{ quiz.course.course_name }}</span>
-                                    <span style="font-size:0.85rem; color:#cbd5e1;"><i class="fa-solid fa-bullseye"></i> Pass Threshold: {{ quiz.passing_score }}%</span>
-                                </div>
-                            </div>
-                            <span class="badge-status" style="background:#4f46e5; color:#ffffff; padding: 6px 12px; border-radius: 4px;">Active</span>
-                        </li>
-                        {% empty %}
-                        <li class="item-row" style="justify-content: center; background: rgba(255, 255, 255, 0.03);">
-                            <span style="color:#cbd5e1; font-style: italic;">No quizzes uploaded yet. Click 'Create New Quiz' to configure an assessment.</span>
-                        </li>
-                        {% endfor %}
-                    </ul>
+                    <h3>Live Interactive Examinations</h3>
+                    <form class="form-container" onsubmit="addAssessment(event)">
+                        <div class="input-group">
+                            <label for="assess-title">Examination Blueprint Header</label>
+                            <input type="text" id="assess-title" placeholder="Examination Title (e.g., Logic Execution Evaluation)" required>
+                        </div>
+                        <button type="submit" class="custom-button"><i class="fa-solid fa-bolt"></i> Initialize Assessment</button>
+                    </form>
+                    <hr style="border:0; border-top:1px solid rgba(255,255,255,0.15); margin:2.5rem 0;">
+                    <h4>Examination Status Matrix</h4>
+                    <ul class="item-list" id="assessments-list" style="margin-top:1.25rem;"></ul>
                 </div>
             </section>
 
             <section id="panel-attendance" class="content-panel">
                 <div class="card-panel">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap: wrap; gap: 1rem;">
-                        <div>
-                            <h3>Roster Presence Sheet</h3>
-                            <div class="input-group" style="margin-top: 0.5rem; display: flex; align-items: center; gap: 10px;">
-                                <label for="attendance-date" style="margin-bottom:0; white-space: nowrap;">Session Roll Date:</label>
-                                <input type="date" id="attendance-date" style="padding: 0.4rem 0.75rem;" onchange="handleDateChange(this.value)">
-                            </div>
-                        </div>
-                        <button class="custom-button" style="background:var(--penn-red);" onclick="saveAttendance()"><i class="fa-solid fa-floppy-disk"></i> Submit Attendance</button>
+                    <h3><i class="fa-solid fa-calendar-check"></i> Manage Roster Attendance</h3>
+                    <p style="color:var(--text-muted); font-size:var(--size-meta); margin-bottom:1.5rem;">Select an active batch to record today's attendance.</p>
+                    
+                    <div class="attendance-actions" style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+                        {% for batch in my_batches %}
+                            <a href="{% url 'mark_attendance_batch' batch.id %}" class="custom-button" style="text-decoration: none; padding: 12px 20px; border-radius: 6px;">
+                                <i class="fa-solid fa-users"></i> Take Attendance for {{ batch.batch_name }}
+                            </a>
+                        {% empty %}
+                            <p style="color: #64748b; font-style: italic; width: 100%;">You do not have any active batches assigned to your courses yet.</p>
+                        {% endfor %}
+                        
+                        <a href="{% url 'mark_attendance' %}" class="custom-button" style="background: #64748b; text-decoration: none; padding: 12px 20px; border-radius: 6px;">
+                            <i class="fa-solid fa-users-rectangle"></i> View Master Roster
+                        </a>
                     </div>
-
-                    <div class="stats-grid" style="margin-bottom: 1.5rem;">
-                        <div class="stat-card">
-                            <div class="stat-icon" style="color: var(--success); background: #f0fdf4;"><i class="fa-solid fa-user-check"></i></div>
-                            <div class="stat-info"><h3 id="present-count">0</h3><p>Present</p></div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon" style="color: var(--danger); background: #fef2f2;"><i class="fa-solid fa-user-xmark"></i></div>
-                            <div class="stat-info"><h3 id="absent-count">0</h3><p>Absent</p></div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-icon" style="color: var(--info); background: #eff6ff;"><i class="fa-solid fa-user-clock"></i></div>
-                            <div class="stat-info"><h3 id="permission-count">0</h3><p>Permission</p></div>
-                        </div>
-                    </div>
-
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Student Identity</th>
-                                <th>Email ID Reference</th>
-                                <th style="text-align: center; width: 280px;">Presence Verification Registry</th>
-                            </tr>
-                        </thead>
-                        <tbody id="attendance-table-body"></tbody>
-                    </table>
                 </div>
             </section>
 
             <section id="panel-performance" class="content-panel">
-                <div class="card-panel">
-                    <h3>Cohort Performance Metrics</h3>
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Student Identity</th>
-                                <th>Attendance Factor</th>
-                                <th style="width:35%;">Academic Completion Track</th>
-                            </tr>
-                        </thead>
-                        <tbody id="performance-table-body">
-                            {% for student in students %}
-                            <tr>
-                                <td style="font-weight: 600; color: var(--penn-blue);">{{ student.name }}</td>
-                                <td><span class="badge-status bg-success" style="border-radius:12px; padding: 2px 8px;">{{ student.attendance }}</span></td>
-                                <td>
-                                    <div style="display:flex; align-items:center; gap: 10px;">
-                                        <div class="progress-track"><div class="progress-bar" style="width: {{ student.progress }}%;"></div></div>
-                                        <span style="font-size:0.8rem; font-weight:700; color:var(--text-primary); min-width:30px;">{{ student.progress }}%</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 2rem;">No roster logs linked.</td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+    <div class="card-panel">
+        <h3>Cohort Progress Overview</h3>
+        <!-- Chart Container -->
+        <canvas id="cohortChart" style="max-height: 200px; margin-bottom: 2rem;"></canvas>
+
+        <h3>Select Student to View Details</h3>
+        <div id="student-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            {% for student in students %}
+            <button class="custom-button" style="background: #f1f5f9; color: var(--penn-blue);" onclick="showStudentDetails('{{ student.name }}', {{ student.progress }})">
+                {{ student.name }}
+            </button>
+            {% endfor %}
+        </div>
+        
+        <!-- Placeholder for Student Details -->
+        <div id="student-detail-view" style="margin-top: 2rem; padding: 1rem; border: 1px solid var(--border-color); display: none;">
+            <h4 id="detail-name">Student Name</h4>
+            <p>Overall Progress: <span id="detail-progress">0</span>%</p>
+            <div class="progress-track"><div id="detail-bar" class="progress-bar" style="width: 0%;"></div></div>
+        </div>
+    </div>
+</section>
         </main>
     </div>
 
     <script>
+        
         // Client-Side Virtual State Engine Store Syncing
+        // Render Chart
+const studentNames = [{% for student in students %}'{{ student.name }}',{% endfor %}];
+    const studentProgress = [{% for student in students %}{{ student.progress }},{% endfor %}];
+
+    const ctx = document.getElementById('cohortChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: studentNames,
+            datasets: [{
+                label: 'Completion %',
+                data: studentProgress,
+                backgroundColor: '#001432'
+            }]
+        },
+        options: { 
+            responsive: true, 
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100 } } // Assuming 0-100%
+        }
+    });
+
+    function showStudentDetails(name, progress) {
+        document.getElementById('student-detail-view').style.display = 'block';
+        document.getElementById('detail-name').innerText = name;
+        document.getElementById('detail-progress').innerText = progress;
+        document.getElementById('detail-bar').style.width = progress + '%';
+    }
         const store = {
             notes: [
                 { title: "Grid Alignment Reference Sheets", type: "Web Development", filename: "grid_spec_v2.pdf" },
@@ -1152,6 +1141,7 @@
                 form.submit();
             }
         }
+        
     </script>
 </body>
 </html>

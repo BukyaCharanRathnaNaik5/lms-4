@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-z1c4$u=@$4-i$cw*9rj%u-vta#y3^e4-=g@pla*aq!^7*#@t8f
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -130,6 +130,11 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
 # 2. Media files configuration (User-uploaded assignments, notes, certificates)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -138,6 +143,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:8000',
     'http://localhost:8000',
+    'http://127.0.0.1:8001',
+    'http://localhost:8001',
 ]
 
 # Relaxes CSRF cookie verification constraints strictly for local development

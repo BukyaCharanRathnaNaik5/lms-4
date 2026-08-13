@@ -34,9 +34,9 @@ class Course(models.Model):
     )
     
     enrolled_students = models.ManyToManyField(
-        'students.Student', 
-        blank=True, 
-        related_name='enrolled_courses',
+        'students.Student',
+        blank=True,
+        related_name='course_enrollments',
         db_table='course_enrollments'
     )
 

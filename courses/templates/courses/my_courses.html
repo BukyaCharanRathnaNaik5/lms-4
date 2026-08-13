@@ -10,7 +10,7 @@
     <div class="container my-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="mb-0">My Enrolled Courses</h2>
-            <a href="{% url 'course_list' %}" class="btn btn-primary">Browse Catalog</a>
+            <a href="{% url 'courses:course_list' %}" class="btn btn-primary">Browse Catalog</a>
         </div>
         <hr>
 
@@ -28,7 +28,7 @@
                         
                         <div class="pt-3 border-top d-flex justify-content-between align-items-center">
                             <span class="small text-secondary">Trainer: <strong>{{ course.trainer.name }}</strong></span>
-                            <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-outline-secondary">
+                            <a href="{% url 'courses:course_detail' course.id %}" class="btn btn-sm btn-outline-secondary">
                                 Study Portal &rarr;
                             </a>
                         </div>
@@ -39,7 +39,7 @@
             <div class="col-12 text-center py-5 bg-white rounded shadow-sm border">
                 <h4 class="text-secondary mb-3">You aren't enrolled in any courses yet!</h4>
                 <p class="text-muted mb-4">Unlock learning paths by choosing a course track from our public catalog framework.</p>
-                <a href="{% url 'course_list' %}" class="btn btn-success btn-lg">Explore Available Courses</a>
+                <a href="{% url 'courses:course_list' %}" class="btn btn-success btn-lg">Explore Available Courses</a>
             </div>
             {% endfor %}
         </div>

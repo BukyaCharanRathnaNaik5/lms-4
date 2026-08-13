@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Backpropagation & Gradient Optimization</h1>
       <p class="hero-subtitle">Master the mathematical engine of deep learning. Deconstruct the chain rule, manage computational graphs, and program automatic differentiation from the ground up.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'backpropogation' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

@@ -1,0 +1,4 @@
+django>=5.0
+gunicorn
+xhtml2pdf
+pillow

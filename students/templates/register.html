@@ -340,7 +340,13 @@
         }
 
         // Initialize state view routing
-        toggleAuthMode('register');
+        // Check URL parameter for sign-in mode
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('mode') === 'signin') {
+            toggleAuthMode('signin');
+        } else {
+            toggleAuthMode('register');
+        }
     </script>
 </body>
 </html>

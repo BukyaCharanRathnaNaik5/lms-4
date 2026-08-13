@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from datetime import date
 from students.models import Student
 from .models import Attendance
+from django.contrib import messages
 
 @login_required
 def mark_attendance(request):
@@ -27,18 +28,18 @@ def mark_attendance(request):
                     date=today_date,
                     defaults={'status': status_value}
                 )
-        return redirect('mark_attendance_success') # Redirect to a confirmation screen or dashboard
+        messages.success(request, "Attendance submitted successfully!")
+        
+        return redirect('mark_attendance') 
         
     return render(request, 'attendance/mark_attendance.html', {
         'students': all_students,
         'today': today_date
     })
+        # Redirect to a confirmation screen or dashboard
+        
+    
 
-
-from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
-from students.models import Student
-from .models import Attendance
 
 @login_required
 def view_attendance(request):

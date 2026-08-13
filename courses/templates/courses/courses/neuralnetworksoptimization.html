@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Neural Networks Optimization & Loss Mechanics</h1>
       <p class="hero-subtitle">Master the science of training stability. Navigate high-dimensional loss landscapes, implement modern adaptive optimizers, and eliminate convergence bottlenecks.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'neuralnetworksoptimization' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

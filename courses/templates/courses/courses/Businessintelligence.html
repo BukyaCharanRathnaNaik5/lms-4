@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Introduction to Neural Networks and Deep Learning with Python | Harvard University</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +30,7 @@
             <span class="category-badge">Data Science</span>
             <h1>Business Intelligence</h1>
             <p class="hero-subtitle">Build practical deep learning skills for Python-savvy data and technical professionals through hands-on optimization frameworks.</p>
-               <a href="#" class="enroll-btn">Enroll Now</a>
+               <a href="{% url 'courses:enroll_with_login' 'Businessintelligence' %}" class="enroll-btn">Enroll Now</a>
         </div>
     </section>
 

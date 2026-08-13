@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -97,7 +98,7 @@
       <span class="category-badge">Artificial Intelligence</span>
       <h1>Deep Learning Fundamentals</h1>
       <p class="hero-subtitle">Demystify the foundational mechanics of artificial neural networks. Learn backpropagation, loss optimization, and multi-layer structural model configurations from scratch.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'deeplearningfundamentals' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

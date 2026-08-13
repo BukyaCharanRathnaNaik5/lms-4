@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Excellence Certificate</title>
+    <style>
+        /* --- లగ్జరీ రాయల్ థీమ్ కలర్స్ --- */
+        :root {
+            --obsidian: #090d16;
+            --slate-matte: #111827;
+            --gold-foil: linear-gradient(135deg, #e1b869 0%, #fbf3d5 30%, #c2933a 70%, #edd49a 100%);
+            --text-gold: #e1b869;
+            --text-white: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--obsidian);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(225, 184, 105, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(17, 24, 39, 0.8) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* --- మెయిన్ సర్టిఫికెట్ ఫ్రేమ్ --- */
+        #certificateWrapper {
+            width: 100%;
+            max-width: 950px;
+            position: relative;
+        }
+
+        .certificate-container {
+            background-color: var(--slate-matte);
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 20px 20px;
+            width: 100%;
+            aspect-ratio: 1.414 / 1; 
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(225, 184, 105, 0.15);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+        }
+
+        /* --- అంచున ఉండే గోల్డ్ లైన్స్ & బోర్డర్స్ --- */
+        .frame-line {
+            position: absolute;
+            background: var(--gold-foil);
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .line-top { top: 30px; left: 30px; right: 30px; height: 1px; }
+        .line-bottom { bottom: 30px; left: 30px; right: 30px; height: 1px; }
+        .line-left { top: 30px; bottom: 30px; left: 30px; width: 1px; }
+        .line-right { top: 30px; bottom: 30px; right: 30px; width: 1px; }
+
+        .corner-inset {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--text-gold);
+            pointer-events: none;
+        }
+        .ci-tl { top: 40px; left: 40px; border-right: none; border-bottom: none; }
+        .ci-tr { top: 40px; right: 40px; border-left: none; border-bottom: none; }
+        .ci-bl { bottom: 40px; left: 40px; border-right: none; border-top: none; }
+        .ci-br { bottom: 40px; right: 40px; border-left: none; border-top: none; }
+
+        /* --- లోపల ఉండే కంటెంట్ లేఅవుట్ --- */
+        .cert-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cert-header {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .token-badge {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--text-gold);
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--text-white);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .cert-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .divider-diamond {
+            width: 6px;
+            height: 6px;
+            background: var(--gold-foil);
+            transform: rotate(45deg);
+        }
+        .divider-line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-gold), transparent);
+            margin: 0 10px;
+        }
+
+        .subtitle {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* --- పేరు వచ్చే ప్లేస్ --- */
+        .recipient-frame {
+            margin: 15px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .recipient-name {
+            font-size: 3.3rem;
+            font-weight: 400;
+            color: transparent;
+            background: var(--gold-foil);
+            -webkit-background-clip: text;
+            background-clip: text;
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+
+        .field-underline {
+            width: 250px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-gold), transparent);
+            margin: 8px auto 0 auto;
+        }
+
+        /* --- డిస్క్రిప్షన్ టెక్స్ట్ --- */
+        .cert-statement {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.88rem;
+            line-height: 2;
+            color: var(--text-muted);
+            max-width: 650px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .cert-statement strong {
+            color: var(--text-white);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* --- రాయల్ సీల్ (గోల్డ్ లోగో) --- */
+        .architect-seal {
+            width: 75px;
+            height: 75px;
+            border: 1px solid var(--text-gold);
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(9, 13, 22, 0.6);
+        }
+
+        .seal-inner-text {
+            transform: rotate(-45deg);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.55rem;
+            font-weight: bold;
+            color: var(--text-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* --- సిగ్నేచర్ & డేట్ సెక్షన్ --- */
+        .cert-footer {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 20px;
+        }
+
+        .meta-block {
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .meta-value {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-white);
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(225, 184, 105, 0.2);
+            width: 100%;
+            text-align: center;
+            height: 30px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .meta-label {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* --- ప్రింట్ బటన్ స్టైల్ --- */
+        .print-btn {
+            background: var(--gold-foil);
+            color: var(--obsidian);
+            border: none;
+            padding: 15px 45px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(225, 184, 105, 0.15);
+        }
+
+        .print-btn:hover {
+            letter-spacing: 3px;
+            box-shadow: 0 15px 30px rgba(225, 184, 105, 0.3);
+            background: #fbf3d5;
+        }
+
+        /* --- ప్రింటింగ్ సెట్టింగ్స్ (ప్రింట్ చేసేటప్పుడు బటన్ కనిపించదు) --- */
+        @media print {
+            body {
+                background: none !important;
+                padding: 0;
+                margin: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .certificate-container {
+                box-shadow: none;
+                border: 1px solid #e1b869;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="certificateWrapper">
+        <div class="certificate-container" id="certificate">
+            
+            <div class="frame-line line-top"></div>
+            <div class="frame-line line-bottom"></div>
+            <div class="frame-line line-left"></div>
+            <div class="frame-line line-right"></div>
+
+            <div class="corner-inset ci-tl"></div>
+            <div class="corner-inset ci-tr"></div>
+            <div class="corner-inset ci-bl"></div>
+            <div class="corner-inset ci-br"></div>
+
+            <div class="cert-content">
+                
+                <div class="cert-header">
+                    <span class="token-badge">Attestation of Excellence</span>
+                    <h1 class="main-title">Diploma</h1>
+                    <div class="cert-divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-diamond"></div>
+                        <div class="divider-line"></div>
+                    </div>
+                    <p class="subtitle">This executive credential document is officially awarded to</p>
+                </div>
+
+                <div class="recipient-frame">
+                    <h2 class="recipient-name" id="certStudentName">{{ student_name }}</h2>
+                    <div class="field-underline"></div>
+                </div>
+
+                <div class="cert-statement">
+                    for outstanding performance metrics, cross-functional project execution, and continuous criteria compliance demonstrated during the advanced technical specialization curriculum of <strong>Systems Engineering & Cloud Architecture</strong>.
+                </div>
+
+                <div class="cert-footer">
+                    <div class="meta-block">
+                        <div class="meta-value" id="certDate">{{ completion_date }}</div>
+                        <div class="meta-label">Date Issued</div>
+                    </div>
+
+                    <div class="architect-seal">
+                        <div class="seal-inner-text">Global<br>Verified</div>
+                    </div>
+
+                    <div class="meta-block">
+                        <div class="meta-value" id="certSignature">H. Vanguard</div>
+                        <div class="meta-label">Authorized Dean</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <button class="print-btn" onclick="window.print()">Print Diploma / Save PDF</button>
+    </div>
+
+</body>
+</html>

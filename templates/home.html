@@ -9,6 +9,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    .demo-box {
+    display: inline-block;
+    padding: 15px; /* Adjust spacing inside the white box */
+    border: 2px solid #ffffff; /* White border */
+    background-color: rgba(255, 255, 255, 0.1); /* Slight white tint */
+    border-radius: 8px; /* Rounded corners */
+}
+
+.demo-btn {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-decoration: none; 
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s;
+}
+
+.demo-btn:hover {
+    opacity: 0.9;
+}
     body {
       font-family: 'Inter', sans-serif;
     }
@@ -233,13 +257,16 @@
           </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-  <a href="login.html" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
-    Login
+<div class="flex items-center space-x-2">
+  <a href="{% url 'students:student_register' %}" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
+    Login Student
+  </a>
+  <a href="{% url 'trainers:trainer_login' %}" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
+    Login Trainer
   </a>
   <a href="{% url 'portal_select' %}" class="bg-red-700 hover:bg-red-800 transition px-4 py-2 uppercase tracking-wider text-xs font-semibold rounded-sm shadow-md duration-300 cursor-pointer">
-  Register
-</a>
+    Register
+  </a>
 </div>
 
       </div>
@@ -293,9 +320,12 @@
           <a href="/courses/" class="bg-red-700 hover:bg-red-800 text-white transition px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-xs shadow-md transform active:scale-95 hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900 duration-300 cursor-pointer">
             View all courses
           </a>
-          <a href="#" class="bg-transparent hover:bg-white/10 text-white border border-white/50 hover:border-white transition px-6 py-3.5 text-xs font-semibold uppercase tracking-widest rounded-xs transform active:scale-95 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-900 duration-300 cursor-pointer">
-            Request a demo
-          </a>
+          <a href="https://chat.whatsapp.com/ET4w0BnOIqcAUq6z7rn3Zv" 
+   target="_blank" 
+   class="demo-btn"
+   aria-label="Request a demo via WhatsApp community">
+   Request a Demo
+</a>
         </div>
       </div>
     </div>

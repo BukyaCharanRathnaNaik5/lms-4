@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,7 +91,7 @@
       <span class="category-badge">Algorithms</span>
       <h1>Dynamic Programming</h1>
       <p class="hero-subtitle">Learn how to solve complex optimization problems by breaking them into overlapping subproblems and storing solutions for efficiency.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'dynamic' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

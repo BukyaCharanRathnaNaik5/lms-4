@@ -1,129 +1,180 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction to Neural Networks and Deep Learning with Python | Harvard University</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Introduction to Neural Networks and Deep Learning with Python | Harvard
+      University
+    </title>
+    <link
+      rel="stylesheet"
+      href="{% static 'courses/style.css' %}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
     <header class="main-header">
-        <div class="container header-flex">
-            <div class="logo">
-                <span class="harvard-text">Titans</span> <span class="pll-text">Professional & Lifelong Learning</span>
-            </div>
-            <nav class="main-nav">
-                <a href="#">Browse Courses</a>
-                <a href="#">About</a>
-                <a href="#">Support</a>
-            </nav>
+      <div class="container header-flex">
+        <div class="logo">
+          <span class="harvard-text">Titans</span>
+          <span class="pll-text">Professional & Lifelong Learning</span>
         </div>
+        <nav class="main-nav">
+          <a href="#">Browse Courses</a>
+          <a href="#">About</a>
+          <a href="#">Support</a>
+        </nav>
+      </div>
     </header>
 
     <section class="hero-section">
-        <div class="container">
-            <span class="category-badge">Data Science</span>
-            <h1>Python for Data Science</h1>
-            <p class="hero-subtitle">Build practical deep learning skills for Python-savvy data and technical professionals through hands-on optimization frameworks.</p>
-               <a href="#" class="enroll-btn">Enroll Now</a>
-        </div>
+      <div class="container">
+        <span class="category-badge">Data Science</span>
+        <h1>Python for Data Science</h1>
+        <p class="hero-subtitle">
+          Build practical deep learning skills for Python-savvy data and
+          technical professionals through hands-on optimization frameworks.
+        </p>
+        <a href="{% url 'courses:enroll_with_login' 'pythonfordatascience' %}" class="enroll-btn">Enroll Now</a>
+      </div>
     </section>
 
     <main class="container main-layout">
-        <article class="content-body">
-            <h2>Course Description</h2>
-            <p>Every single minute, computers across the world collect millions of gigabytes of data. What can you do to make sense of this mountain of data? How do data scientists use this data for the applications that power our modern world?
+      <article class="content-body">
+        <h2>Course Description</h2>
+        <p>
+          Every single minute, computers across the world collect millions of
+          gigabytes of data. What can you do to make sense of this mountain of
+          data? How do data scientists use this data for the applications that
+          power our modern world? Data science is an ever-evolving field, using
+          algorithms and scientific methods to parse complex data sets. Data
+          scientists use a range of programming languages, such as Python and R,
+          to harness and analyze data. This course focuses on using Python in
+          data science. By the end of the course, you’ll have a fundamental
+          understanding of machine learning models and basic concepts around
+          Machine Learning (ML) and Artificial Intelligence (AI). Using Python,
+          learners will study regression models (Linear, Multilinear, and
+          Polynomial) and classification models (kNN, Logistic), utilizing
+          popular libraries such as sklearn, Pandas, matplotlib, and numPy.
+        </p>
+        <p>
+          The course will cover key concepts of machine learning such as:
+          picking the right complexity, preventing overfitting, regularization,
+          assessing uncertainty, weighing trade-offs, and model evaluation.
+          Participation in this course will build your confidence in using
+          Python, preparing you for more advanced study in Machine Learning (ML)
+          and Artificial Intelligence (AI), and advancement in your career.
+          Learners must have a minimum baseline of programming knowledge
+          (preferably in Python) and statistics in order to be successful in
+          this course. Python prerequisites can be met with an introductory
+          Python course offered through CS50’s Introduction to Programming with
+          Python, and statistics prerequisites can be met via Fat Chance or with
+          Stat110 offered through HarvardX.
+        </p>
 
-Data science is an ever-evolving field, using algorithms and scientific methods to parse complex data sets. Data scientists use a range of programming languages, such as Python and R, to harness and analyze data. This course focuses on using Python in data science. By the end of the course, you’ll have a fundamental understanding of machine learning models and basic concepts around Machine Learning (ML) and Artificial Intelligence (AI). 
+        <h2>What You'll Learn</h2>
+        <ul>
+          <li>
+            Gain hands-on experience and practice using Python to solve real
+            data science challenges
+          </li>
+          <br />
+          <li>
+            Practice Python coding for modeling, statistics, and storytelling
+          </li>
+          <br />
+          <li>
+            Utilize popular libraries such as Pandas, numPy, matplotlib, and
+            SKLearn
+          </li>
+          <br />
+          <li>
+            Run basic machine learning models using Python, evaluate how those
+            models are performing, and apply those models to real-world problems
+          </li>
+          <br />
+          <li>
+            Build a foundation for the use of Python in machine learning and
+            artificial intelligence, preparing you for future Python study
+          </li>
+        </ul>
 
-Using Python, learners will study regression models (Linear, Multilinear, and Polynomial) and classification models (kNN, Logistic), utilizing popular libraries such as sklearn, Pandas, matplotlib, and numPy.</p><p> The course will cover key concepts of machine learning such as: picking the right complexity, preventing overfitting, regularization, assessing uncertainty, weighing trade-offs, and model evaluation. Participation in this course will build your confidence in using Python, preparing you for more advanced study in Machine Learning (ML) and Artificial Intelligence (AI), and advancement in your career.
+        <h2>Prerequisites</h2>
+        <p>
+          Learners should have prior operational experience with Python
+          programming, foundational machine learning concepts (such as
+          regression or classification basic loops), and basic introductory
+          statistics.
+        </p>
+      </article>
 
-Learners must have a minimum baseline of programming knowledge (preferably in Python) and statistics in order to be successful in this course. Python prerequisites can be met with an introductory Python course offered through CS50’s Introduction to Programming with Python, and statistics prerequisites can be met via Fat Chance or with Stat110 offered through HarvardX.</p>
-            
-            <h2>What You'll Learn</h2>
-            <ul>
-                <li>Gain hands-on experience and practice using Python to solve real data science challenges</li><br>
-                 <li>
-
-Practice Python coding for modeling, statistics, and storytelling</li><br>
-                 <li>
-
-Utilize popular libraries such as Pandas, numPy, matplotlib, and SKLearn</li><br>                 <li>
-
-Run basic machine learning models using Python, evaluate how those models are performing, and apply those models to real-world problems</li><br>
-                 <li>
-
-Build a foundation for the use of Python in machine learning and artificial intelligence, preparing you for future Python study </li>
-            </ul>
-
-            <h2>Prerequisites</h2>
-            <p>Learners should have prior operational experience with Python programming, foundational machine learning concepts (such as regression or classification basic loops), and basic introductory statistics.</p>
-        </article>
-
-        <aside class="sidebar-cta">
-
-    <div class="facts-card">
-        <div class="facts-banner">
-            <img src="images/pythonfordatascience.png" alt="Python for Data Science">
+      <aside class="sidebar-cta">
+        <div class="facts-card">
+          <div class="facts-banner">
+            <img src="{% static 'courses/courses/pythonfordatascience/images/pythonimage.jpg' %}" alt="Ethical Hacking">
+          </div>
         </div>
-    </div>
 
-    <div class="info-table">
-
-        <div class="info-row">
+        <div class="info-table">
+          <div class="info-row">
             <div class="info-label">
-                <span>DURATION</span>
+              <span>DURATION</span>
             </div>
             <div class="info-value">12 weeks long</div>
-        </div>
+          </div>
 
-        <div class="info-row">
+          <div class="info-row">
             <div class="info-label">
-                <span>TIME COMMITMENT</span>
+              <span>TIME COMMITMENT</span>
             </div>
             <div class="info-value">3 - 5 hours per week</div>
-        </div>
+          </div>
 
-        <div class="info-row">
+          <div class="info-row">
             <div class="info-label">
-                <span>PACE</span>
+              <span>PACE</span>
             </div>
             <div class="info-value">Self-paced</div>
-        </div>
+          </div>
 
-        <div class="info-row">
+          <div class="info-row">
             <div class="info-label">
-                <span>SUBJECT</span>
+              <span>SUBJECT</span>
             </div>
             <div class="info-value">Computer Science</div>
-        </div>
+          </div>
 
-        <div class="info-row">
+          <div class="info-row">
             <div class="info-label">
-                <span>DIFFICULTY</span>
+              <span>DIFFICULTY</span>
             </div>
             <div class="info-value">Intermediate, Advanced</div>
-        </div>
+          </div>
 
-        <div class="info-row">
+          <div class="info-row">
             <div class="info-label">
-                <span>CREDIT</span>
+              <span>CREDIT</span>
             </div>
             <div class="info-value">Add a Verified Certificate for $299</div>
+          </div>
         </div>
-    </div>
-</aside>
+      </aside>
     </main>
 
     <footer class="main-footer">
-        <div class="container text-center">
-            <p>&copy; 2026 President and Fellows of Harvard College. All rights reserved.</p>
-        </div>
+      <div class="container text-center">
+        <p>
+          &copy; 2026 President and Fellows of Harvard College. All rights
+          reserved.
+        </p>
+      </div>
     </footer>
-
-</body>
+  </body>
 </html>

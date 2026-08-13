@@ -1,3 +1,4 @@
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -91,7 +92,7 @@
       <span class="category-badge">Algorithms</span>
       <h1>Divide and Conquer</h1>
       <p class="hero-subtitle">Master the divide and conquer paradigm to solve complex problems efficiently, from sorting and searching to matrix multiplication.</p>
-      <a href="#" class="enroll-btn">Enroll Now</a>
+      <a href="{% url 'courses:enroll_with_login' 'divideandconquer' %}" class="enroll-btn">Enroll Now</a>
     </div>
   </section>
 

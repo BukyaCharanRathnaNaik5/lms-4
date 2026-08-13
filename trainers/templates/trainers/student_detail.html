@@ -1,0 +1,45 @@
+{% extends 'trainers/base.html' %}
+{% block content %}
+<div class="card-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>{{ student.user.get_full_name|default:student.user.username }}</h2>
+        <span class="badge-status bg-success">Batch: {{ student.batch.batch_name|default:"Unassigned" }}</span>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0;">
+        <div class="stat-card"><div class="stat-info"><h3>{{ student.attendance_records.count }}</h3><p>Sessions Logged</p></div></div>
+        <div class="stat-card"><div class="stat-info"><h3>{{ student.submissions.count }}</h3><p>Assignments Submitted</p></div></div>
+        <div class="stat-card"><div class="stat-info"><h3>{{ student.quizattempt_set.count }}</h3><p>Quizzes Attempted</p></div></div>
+    </div>
+
+    <h4>Recent Assignment Submissions</h4>
+    <table class="data-table">
+        <thead>
+            <tr><th>Assignment Title</th><th>Submission Date</th><th>Remarks</th></tr>
+        </thead>
+        <tbody>
+            {% for sub in student.submissions.all %}
+            <tr>
+                <td>{{ sub.assignment.title }}</td>
+                <td>{{ sub.submitted_at|date:"M d, Y" }}</td>
+                <td>{{ sub.remarks|default:"No remarks" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">No assignment submissions yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h4>Assessment Results</h4>
+    <ul class="item-list">
+        {% for attempt in student.quizattempt_set.all %}
+        <li class="item-row">
+            <span>{{ attempt.quiz.title }}</span>
+            <span class="badge-status {% if attempt.is_passed %}bg-success{% else %}bg-danger{% endif %}">{{ attempt.score }}% ({% if attempt.is_passed %}Passed{% else %}Failed{% endif %})</span>
+        </li>
+        {% empty %}
+        <li class="item-row"><span>No quiz attempts logged.</span></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

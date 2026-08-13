@@ -20,6 +20,16 @@ class Student(models.Model):
         help_text="Establish a One-to-Many relationship pointing to the Batch table"
     )
 
+    # --- CRITICAL FIX FOR YOUR DASHBOARD ---
+    # Your views.py uses: Student.objects.filter(enrolled_courses__in=trainer_courses)
+    # This requires a ManyToManyField named exactly 'enrolled_courses' linking to the Course model.
+    enrolled_courses = models.ManyToManyField(
+        'courses.Course',
+        blank=True,
+        related_name='student_enrollments',
+        help_text="Select the courses this student is enrolled in."
+    )
+
     def __str__(self):
         # Checks if a batch link exists safely
         if self.batch:

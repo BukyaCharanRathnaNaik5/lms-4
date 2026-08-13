@@ -1,0 +1,20 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 10,
+    "fields": {
+      "username": "aarav_mehta",
+      "first_name": "Aarav",
+      "last_name": "Mehta",
+      "email": "aarav@example.com"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 1,
+    "fields": {
+      "user": 10,
+      "mobile": "9876543210"
+    }
+  }
+]

@@ -34,7 +34,7 @@ def upload_assignment(request):
                 file_brief=file_brief,
                 due_date=due_date
             )
-            return redirect('courses') # Direct back to catalog view upon success
+            return redirect('courses:course_list') # Direct back to catalog view upon success
             
     return render(request, 'assignments/upload_assignment.html', {'courses': courses})
 
@@ -66,6 +66,6 @@ def submit_solution(request, assignment_id):
                     'submitted_at': timezone.now() # Manually overwrite timestamp on re-upload
                 }
             )
-            return redirect('my_courses') # Redirect back to the student study dashboard portal
+            return redirect('courses:my_courses') # Redirect back to the student study dashboard portal
             
     return render(request, 'assignments/submit_solution.html', {'assignment': assignment})
